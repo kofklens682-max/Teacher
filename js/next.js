@@ -107,7 +107,7 @@ function scSProf(f) {
   const ask = C.ask ? `<div class="nx-ask"><b>Is ${esc(st.name)} one person?</b><p>${C.twins.map((x) => esc(x.g.solo ? 'Individual lessons' : x.g.name)).join(' and ')} both have “${esc(st.name)}”.</p><div><button class="nx-btn" data-nxsame="${esc(keyOf(st.name))}|1">Yes, one person</button><button class="nx-btn soft" data-nxsame="${esc(keyOf(st.name))}|0">No, two people</button></div></div>` : '';
   const ym = ymOf(TODAY), mon = [-5, -4, -3, -2, -1, 0].map((k) => ymAdd(ym, k));
   const cls = C.all.map(({ g: x, st: s }) => {
-    const single = isSingle(x), p = planOf(x) || {}, price = single ? (S.pay.stuFee[s.id] ?? p.rate ?? 0) : (S.pay.stuFee[s.id] ?? p.fee ?? 0), cur = hasFee(x) ? ledger(x, s, ym) : null;
+    const sym0 = f.ym || ym, single = x.solo ? isSingle(x, sym0) : isSingle(x), p = planOf(x) || {}, price = x.solo && typeof f19PriceAt === 'function' ? f19PriceAt(x, s, sym0) : single ? (S.pay.stuFee[s.id] ?? p.rate ?? 0) : (S.pay.stuFee[s.id] ?? p.fee ?? 0), cur = hasFee(x) ? ledger(x, s, ym) : null; // 30 Nov: an individual's way of paying is the one of the month on screen
     let body = '';
     // 16 Nov (user): attendance only for individual students: their calendar sits right here (paid per lesson or by the month)
     const sym = f.ym || ym, sc = x.solo && typeof soloCount === 'function' ? soloCount(x, sym) : null, att = sc ? soloCal(x, sym) : '';

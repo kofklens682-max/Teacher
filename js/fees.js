@@ -39,7 +39,8 @@ function feeStu(g, ym, debtors) { // who is in the group in a month; with debtor
 
 /* ---------- the payment rules ---------- */
 const planOf = (g) => S.pay.plan[g.id] || null;
-const isSingle = (g) => (planOf(g) || {}).kind === 'single';
+// 30 Nov 2026: an individual student's own way of paying (by the lesson / by the month, per month, see fix19.js f19Mode) decides; a group's plan decides for everyone else
+const isSingle = (g, ym) => { const st = g && g.solo && (g.students[0] || (g.left || [])[0]); if (st && typeof f19Mode === 'function') { try { return f19Mode(g, st, typeof ym === 'string' ? ym : undefined) === 'single'; } catch (e) { /* the plan */ } } return (planOf(g) || {}).kind === 'single'; };
 const hasFee = (g) => { const p = planOf(g); return !!p && (p.kind === 'single' ? p.rate > 0 : p.fee > 0); };
 const feeGroups = () => S.groups.filter(hasFee);
 function lessonsCame(g, s, ym) { return savedDates(g).filter((k) => k.startsWith(ym) && rec(g, fromIso(k)).get(s.id) !== 'absent').length; }

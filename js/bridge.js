@@ -79,17 +79,18 @@ const f18Roster = (g) => g.students.concat((g.left || []).filter((s) => { try { 
 function publishRoster() {
   clearTimeout(rosterT); rosterT = 0;
   try {
-    const cur = ymOf(TODAY), to = ymAdd(cur, FUTURE), near = ymAdd(cur, 3), groups = [], charges = {}, cov = {}, paid = {}, st = {}, mem = {}, seen = new Set();
+    const cur = ymOf(TODAY), to = ymAdd(cur, FUTURE), near = ymAdd(cur, 3), groups = [], charges = {}, cov = {}, paid = {}, st = {}, mem = {}, pm = {}, seen = new Set();
     S.groups.forEach((g) => {
       const p = planOf(g) || {};
       groups.push({ id: g.id, name: typeof f19Label === 'function' ? f19Label(g) : g.name, color: grpColor(g), kind: p.kind === 'single' ? 'single' : 'group', fee: p.kind === 'single' ? 0 : p.fee || 0, rate: p.kind === 'single' ? p.rate || 0 : 0, students: f18Roster(g).map((s) => ({ id: s.id, name: s.name, ...(s.until ? { left: 1 } : {}) })),
         // 30 Oct (user): the lessons too; Budget paints them into its schedule and they can be changed only here
-        slots: slotsOf(g) });
+        slots: lsSlots(g) });
       if (!hasFee(g)) return;
       { const mm = mem[g.id] = {}; for (let m = [S.pay.start, ymAdd(cur, -12)].sort().pop(); m <= near; m = ymAdd(m, 1)) mm[m] = feeStu(g, m, true).map((s) => s.id); }
       f18Roster(g).forEach((s) => {
         const o = charges[s.id] = {}, pd = paid[s.id] = {}, first = firstMonth(g, s), rows = payRows(s.id);
         for (let m = first; m <= to; m = ymAdd(m, 1)) o[m] = chargeOf(g, s, m);
+        try { if (typeof f19Mode === 'function') for (let m = first; m <= near; m = ymAdd(m, 1)) if (f19Mode(g, s, m) === 'single') (pm[s.id] = pm[s.id] || {})[m] = 1; } catch (e) { /* by the plan */ } // 30 Nov: by the lesson in these months
         rows.forEach((x) => { if (YM.test(x.m || '')) pd[x.m] = (pd[x.m] || 0) + +x.amount; });
         // everything ledger() reads for this student: today's month, the first month, the kind of fee, the charges, the payments
         const sig = JSON.stringify([cur, first, isSingle(g), (S.pay.smode || {})[s.id] || '', o, rows.map((x) => [x.id, x.m || '', +x.amount, x.date])]);
@@ -107,7 +108,7 @@ function publishRoster() {
     // st = Teacher's own answer for each month (paid / part / unpaid / free, as on Home: a month counts as paid only when
     // nothing is owed up to it); cov = how much of each month is covered; paid = the money marked for each month.
     // Budget shows these, so both apps always say the same thing.
-    const json = JSON.stringify({ v: 2, at: Date.now(), start: S.pay.start, groups, charges, cov, paid, st, mem });
+    const json = JSON.stringify({ v: 2, at: Date.now(), start: S.pay.start, groups, charges, cov, paid, st, mem, pm });
     if (json !== localStorage.getItem(RS_KEY)) localStorage.setItem(RS_KEY, json);
   } catch (e) { /* the app still works; Budget keeps the last list */ }
 }
@@ -131,7 +132,11 @@ const LS_KEY = 'lesson-sync';
 const lsRead = () => { try { const o = JSON.parse(localStorage.getItem(LS_KEY) || ''); return o && o.g && typeof o.g === 'object' ? o : { v: 1, g: {} }; } catch (e) { return { v: 1, g: {} }; } };
 const hhmm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 const slotsOf = (g) => [...g.days].sort((a, b) => a - b).map((d) => ({ d, from: toMin((g.times && g.times[d]) || g.time), len: (g.lens && g.lens[d]) || g.len || 80 }));
-const lsSig = (g) => JSON.stringify([g.name, slotsOf(g)]);
+// 30 Nov 2026 (user): students moved to the archive still showed in Budget's schedule. A group that had students and has nobody
+// coming now sends no lessons (an empty new group, e.g. one made in Budget, keeps its lessons until students are added).
+const lsLive = (g) => { const cur = ymOf(TODAY); return g.students.some((s) => !s.until || s.until >= cur) || (!g.students.length && !(g.left || []).length); };
+const lsSlots = (g) => (lsLive(g) ? slotsOf(g) : []);
+const lsSig = (g) => JSON.stringify([g.name, lsSlots(g)]);
 function lsApply(g, e) { // a change made in Budget
   const sl = (e.slots || []).filter((x) => x.d >= 0 && x.d <= 6 && x.len > 0 && x.from >= 0 && x.from < 1440).sort((a, b) => a.d - b.d);
   if (e.name) g.name = String(e.name).slice(0, 60);
@@ -143,7 +148,7 @@ function lessonPush() { // Teacher -> Budget: what changed here
   const L = lsRead(); let wrote = false; S.lsm = S.lsm || {};
   S.groups.forEach((g) => {
     const cs = lsSig(g), m = S.lsm[g.id]; if (m && m.sig === cs) return;
-    const now = Date.now(); L.g[g.id] = { name: g.name, slots: slotsOf(g), at: now, by: 'T' }; S.lsm[g.id] = { at: now, sig: cs }; wrote = true;
+    const now = Date.now(); L.g[g.id] = { name: g.name, slots: lsSlots(g), at: now, by: 'T' }; S.lsm[g.id] = { at: now, sig: cs }; wrote = true;
   });
   Object.keys(S.lsm).forEach((id) => { // a group removed here
     if (S.groups.some((g) => g.id === id) || (L.g[id] && L.g[id].gone)) return;
@@ -163,7 +168,7 @@ function lessonPull(quiet) { // Budget -> Teacher: what changed there (quiet = t
     if (!g) { if (m) { S.lsm[id] = { at: e.at, sig: '' }; return; } // removed here earlier
       g = { id, name: String(e.name || 'Group').slice(0, 60), lvl: 'own', book: 'Own book', days: [], time: '15:00', len: 80, week: 1, les: 1, students: [], color: '', gone: [], created: Date.now(), ci: newCi() };
       S.groups.push(g); ch = true; }
-    if (JSON.stringify([e.name || g.name, e.slots]) !== lsSig(g) || !m) { lsApply(g, e); ch = true; }
+    if ((JSON.stringify([e.name || g.name, e.slots]) !== lsSig(g) || !m) && (lsLive(g) || (e.slots || []).length)) { lsApply(g, e); ch = true; }
     S.lsm[id] = { at: e.at, sig: lsSig(g) };
   });
   if (ch) { save(); if (!quiet && typeof draw === 'function') draw(); }

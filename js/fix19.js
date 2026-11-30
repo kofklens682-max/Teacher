@@ -18,12 +18,14 @@ const f19GK = (g) => ((planOf(g) || {}).kind === 'single' ? 'single' : 'group');
 function f19At(s, ym) { const h = (S.pay.shist || {})[s.id]; if (!h || !h.length) return null; let e = h[0], last = true; for (let i = 0; i < h.length; i++) if (h[i].from <= ym) e = h[i]; last = e === h[h.length - 1]; return { mode: e.mode, price: e.price, last }; }
 const f19Mode = (g, st, ym) => { const e = f19At(st, ym || f19Cur()); return e ? e.mode : f19GK(g); };
 const f19Price = (g, st) => { const p = planOf(g) || {}, m = f19Mode(g, st); return S.pay.stuFee[st.id] ?? (m === f19GK(g) ? (m === 'single' ? p.rate : p.fee) : 0) ?? 0; };
+// 30 Nov 2026: the price of any month (each month can be by the lesson or by the month, with its own price)
+function f19PriceAt(g, st, ym) { const e = f19At(st, ym || f19Cur()); if (!e) return f19Price(g, st); const p = planOf(g) || {}, pr = e.price != null ? e.price : e.last ? S.pay.stuFee[st.id] : null; return pr ?? (e.mode === f19GK(g) ? (e.mode === 'single' ? p.rate : p.fee) : 0) ?? 0; }
 {
   const base = chargeOf;
   chargeOf = function (g, s, ym) { // eslint-disable-line no-global-assign
     const e = f19At(s, ym); if (!e) return base(g, s, ym);
     const P = S.pay, p = planOf(g) || {}, k = s.id + '|' + ym; if (s.until && ym > s.until) return 0;
-    const price = e.last ? P.stuFee[s.id] : e.price, dflt = e.mode === f19GK(g) ? (e.mode === 'single' ? p.rate : p.fee) : 0;
+    const price = e.price != null ? e.price : e.last ? P.stuFee[s.id] : null, dflt = e.mode === f19GK(g) ? (e.mode === 'single' ? p.rate : p.fee) : 0;
     if (e.mode === 'single') {
       const came = lessonsCame(g, s, ym), fr = P.sfree && P.sfree[k], free = fr === 'all' ? came : Math.min(came, +fr || 0);
       return Math.max(0, (came - free) * (price ?? dflt ?? 0) - ((P.sdisc && P.sdisc[k]) || 0));
@@ -33,18 +35,31 @@ const f19Price = (g, st) => { const p = planOf(g) || {}, m = f19Mode(g, st); ret
     return Math.max(0, (price ?? dflt ?? 0) - (skip ? 0 : (P.disc || {})[g.id + '|' + ym] || 0) - ((P.sdisc || {})[k] || 0));
   };
 }
-function f19SetPay(g, st, mode, price) { // returns an undo function when something changed
-  const P = S.pay, was = f19Mode(g, st), gk = f19GK(g), p = planOf(g) || {}, base = mode === gk ? ((gk === 'single' ? p.rate : p.fee) || 0) : 0;
-  const curPrice = f19Price(g, st), newPrice = price || base;
-  if (mode === was && newPrice === curPrice) return null;
-  const snap = JSON.stringify([P.shist && P.shist[st.id], P.stuFee[st.id]]), now = f19Cur();
+// 30 Nov 2026 (user): "some months they pay by the lesson and some months a fixed price". from = the month; only = just that month
+// (the month after goes on as it was), else from that month on. Every month keeps its own price; the entry that covers this month
+// and is the last one follows S.pay.stuFee (so the old "own fee" stays in one place), the others carry their price.
+function f19SetPayAt(g, st, mode, price, from, only) {
+  const P = S.pay, gk = f19GK(g), p = planOf(g) || {}, dflt = (m) => (m === gk ? ((m === 'single' ? p.rate : p.fee) || 0) : 0), cur = f19Cur();
+  const snap = JSON.stringify([P.shist ? P.shist[st.id] || null : null, P.stuFee[st.id] ?? null]);
+  const old = (P.shist && P.shist[st.id] && P.shist[st.id].length) ? P.shist[st.id].map((x) => ({ ...x })) : [{ from: '0000-00', mode: gk, price: null }];
+  old.forEach((x, i) => { if (x.price == null && i === old.length - 1) x.price = P.stuFee[st.id] ?? null; if (x.price == null) x.price = dflt(x.mode); });
+  const at = (h, m) => { let e = h[0]; h.forEach((x) => { if (x.from <= m) e = x; }); return e; };
+  const was = at(old, from), newPrice = price || dflt(mode);
+  if (was.mode === mode && was.price === newPrice) return null;
+  const after = only ? { ...at(old, ymAdd(from, 1)) } : null;
+  let h = old.filter((x) => x.from !== from && (only || x.from < from));
+  h.push({ from, mode, price: newPrice });
+  if (only && !h.some((x) => x.from === ymAdd(from, 1))) h.push({ ...after, from: ymAdd(from, 1) });
+  h.sort((a, b) => (a.from < b.from ? -1 : 1));
+  h = h.filter((x, i) => i === 0 || x.mode !== h[i - 1].mode || x.price !== h[i - 1].price); // the same as the month before: one entry
+  const now = at(h, cur), last = h[h.length - 1];
+  if (now.mode === gk && now.price === dflt(now.mode)) delete P.stuFee[st.id]; else P.stuFee[st.id] = now.price;
+  if (last === now) last.price = null; // follows S.pay.stuFee
   P.shist = P.shist || {};
-  let h = P.shist[st.id] || [{ from: '0000-00', mode: was, price: P.stuFee[st.id] ?? null }];
-  h[h.length - 1].price = P.stuFee[st.id] ?? null; // what "now" was, kept for the months before
-  h = h.filter((x) => x.from < now); h.push({ from: now, mode, price: null }); P.shist[st.id] = h;
-  if (!price || (mode === gk && price === base)) delete P.stuFee[st.id]; else P.stuFee[st.id] = price;
-  return () => { const [hh, f] = JSON.parse(snap); if (hh) P.shist[st.id] = hh; else { delete P.shist[st.id]; if (!Object.keys(P.shist).length) delete P.shist; } if (f == null) delete P.stuFee[st.id]; else P.stuFee[st.id] = f; };
+  if (h.length === 1 && h[0].mode === gk && h[0].from === '0000-00') { delete P.shist[st.id]; if (!Object.keys(P.shist).length) delete P.shist; } else P.shist[st.id] = h;
+  return () => { const [hh, f] = JSON.parse(snap); P.shist = P.shist || {}; if (hh) P.shist[st.id] = hh; else { delete P.shist[st.id]; if (!Object.keys(P.shist).length) delete P.shist; } if (f == null) delete P.stuFee[st.id]; else P.stuFee[st.id] = f; };
 }
+function f19SetPay(g, st, mode, price) { return f19SetPayAt(g, st, mode, price, f19Cur(), false); }
 // every lesson he came to, oldest first, and whether the money paid so far covers it
 function f19Days(g, st) {
   const cur = f19Cur(), out = []; let money = S.pay.pays.filter((p) => p.sid === st.id).reduce((a, p) => a + p.amount, 0);
@@ -131,26 +146,41 @@ PUSH.owe2 = function () {
 };
 
 /* ---------- Edit student: by the month / by the lesson + the price ---------- */
+function f19Note(g, st, m, mon, only) {
+  const M = MONTHS[+mon.slice(5) - 1], nx = ymAdd(mon, 1), nm = MONTHS[+nx.slice(5) - 1], how = m === 'single' ? 'pays for the lessons they came to' : 'pays one price for the month';
+  if (only) return `${M} only: ${how}. ${nm} stays ${f19Mode(g, st, nx) === 'single' ? 'by the lesson' : 'by the month'}.`;
+  return `From ${M} on: ${how}. Months before ${M} stay as they were.`;
+}
 {
   const ed = SHEETS.nxedit;
   SHEETS.nxedit = function (s) {
     let h = ed.apply(this, arguments); const g = gById(s.g), st = g && stuOf(g, s.sid); if (!st) return h;
     h = h.replace('data-f18save=', 'data-f19save=');
     if (!planOf(g)) return h;
-    const mode = f19Mode(g, st), price = f19Price(g, st);
-    const lab = (m) => (m === 'single' ? 'Price for one lesson (so\'m)' : 'Price for a month (so\'m)'), note = (m) => (m === 'single' ? 'He pays for the lessons he came to. Months before stay as they were.' : 'Counts from this month on. Months before stay as they were.');
-    const block = `<div class="tp-f"><span>Pays</span><div class="nx-seg" id="f19-mode" data-noswipe><button class="${mode === 'group' ? 'on' : ''}" data-f19mode="group">By the month</button><button class="${mode === 'single' ? 'on' : ''}" data-f19mode="single">By the lesson</button></div></div>
+    const cur = f19Cur(), mode = f19Mode(g, st), price = f19PriceAt(g, st, cur), M0 = MONTHS[+cur.slice(5) - 1];
+    const first = [S.pay.start || cur, firstMonth(g, st)].sort().pop(), mons = [-3, -2, -1, 0, 1, 2].map((k) => ymAdd(cur, k)).filter((m) => m >= first || m >= cur);
+    const lab = (m) => (m === 'single' ? 'Price for one lesson (so\'m)' : 'Price for a month (so\'m)'), note = (m) => f19Note(g, st, m, cur, false);
+    const block = `<div class="tp-f"><span>Month</span><div class="f19-mons" id="f19-mon" data-noswipe>${mons.map((m) => `<button class="${m === cur ? 'on' : ''}" data-f19mon="${m}"><b>${f19Mon(m)}</b><small>${f19Mode(g, st, m) === 'single' ? 'Lesson' : 'Month'}</small></button>`).join('')}</div></div>
+    <div class="tp-f"><span>Pays</span><div class="nx-seg" id="f19-mode" data-noswipe><button class="${mode === 'group' ? 'on' : ''}" data-f19mode="group">By the month</button><button class="${mode === 'single' ? 'on' : ''}" data-f19mode="single">By the lesson</button></div></div>
     <label class="tp-f"><span id="f19-pl">${lab(mode)}</span><input id="f18-price" inputmode="numeric" value="${price ? fmtSum(price) : ''}" placeholder="0" autocomplete="off"></label>
-    <p class="tp-small" id="f19-pn" style="margin-top:-4px">${note(mode)}</p>`;
+    <div class="nx-seg f19-span" id="f19-span" data-noswipe><button data-f19span="only">Only ${M0}</button><button class="on" data-f19span="on">From ${M0} on</button></div>
+    <p class="tp-small" id="f19-pn" style="margin-top:4px">${note(mode)}</p>`;
     const re = /<label class="tp-f"><span>Price for[\s\S]*?<\/label>\s*<p class="tp-small"[^>]*>[\s\S]*?<\/p>/;
     return re.test(h) ? h.replace(re, () => block) : h;
   };
   document.addEventListener('click', (e) => {
-    const b = e.target.closest && e.target.closest('[data-f19mode],[data-f19save]'); if (!b) return;
+    const b = e.target.closest && e.target.closest('[data-f19mode],[data-f19save],[data-f19mon],[data-f19span]'); if (!b) return;
     e.preventDefault(); e.stopPropagation();
-    if (b.dataset.f19mode) { const m = b.dataset.f19mode; b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
-      const l = document.getElementById('f19-pl'), n = document.getElementById('f19-pn'); if (l) l.textContent = m === 'single' ? 'Price for one lesson (so\'m)' : 'Price for a month (so\'m)';
-      if (n) n.textContent = m === 'single' ? 'He pays for the lessons he came to. Months before stay as they were.' : 'Counts from this month on. Months before stay as they were.'; return; }
+    const pick = (sel) => { const x = document.querySelector(sel + ' .on'); return x ? x.dataset : {}; };
+    { const S2 = T.sheet || {}, g0 = gById(S2.g), st0 = g0 && stuOf(g0, S2.sid);
+      const paint = () => { const m = pick('#f19-mode').f19mode || 'group', mon = pick('#f19-mon').f19mon || f19Cur(), only = pick('#f19-span').f19span === 'only', MN = MONTHS[+mon.slice(5) - 1];
+        const l = document.getElementById('f19-pl'), n = document.getElementById('f19-pn'); if (l) l.textContent = m === 'single' ? 'Price for one lesson (so\'m)' : 'Price for a month (so\'m)';
+        if (n && st0) n.textContent = f19Note(g0, st0, m, mon, only);
+        const o = document.querySelector('[data-f19span="only"]'), a = document.querySelector('[data-f19span="on"]'); if (o) o.textContent = 'Only ' + MN; if (a) a.textContent = 'From ' + MN + ' on'; };
+      if (b.dataset.f19mon) { b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+        if (st0) { const mon = b.dataset.f19mon, md = f19Mode(g0, st0, mon), pr = f19PriceAt(g0, st0, mon); document.querySelectorAll('#f19-mode button').forEach((x) => x.classList.toggle('on', x.dataset.f19mode === md)); const pi = document.getElementById('f18-price'); if (pi) pi.value = pr ? fmtSum(pr) : ''; }
+        paint(); return; }
+      if (b.dataset.f19span || b.dataset.f19mode) { b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); paint(); return; } }
     const [gid, sid] = b.dataset.f19save.split('|'), g = gById(gid), st = g && stuOf(g, sid); if (!st) return;
     const val = (id) => ((document.getElementById(id) || {}).value || '').trim(), name = val('f18-name').replace(/\s+/g, ' ');
     if (!name) { toast('Type a name'); return; }
@@ -158,10 +188,11 @@ PUSH.owe2 = function () {
     if (mode && mode !== f19GK(g) && !price) { toast('Type the price'); return; }
     const gEl = document.querySelector('#nx-g .on'), bd = val('nx-bday');
     f18Rename(st, name);
-    const undo = mode ? f19SetPay(g, st, mode, price) : null;
+    const mon = pick('#f19-mon').f19mon || f19Cur(), only = pick('#f19-span').f19span === 'only';
+    const undo = mode ? f19SetPayAt(g, st, mode, price, mon, only) : null;
     profSet(sid, { g: gEl ? gEl.dataset.nxg : '', phone: val('nx-phone'), parent: val('nx-parent'), bday: bd ? bd.slice(5) : '', note: val('nx-note') });
     save(); closeSheetNow(); draw();
-    if (undo) setTimeout(() => payToast(`${st.name}: ${mode === 'single' ? 'pays by the lesson' : 'pays by the month'} · ${fmtSum(f19Price(g, st))} so'm`, () => { undo(); save(); draw(); }), 350); else toast('Saved');
+    if (undo) setTimeout(() => payToast(`${st.name}: ${only ? MONTHS[+mon.slice(5) - 1] + ' only' : 'from ' + MONTHS[+mon.slice(5) - 1]} by the ${mode === 'single' ? 'lesson' : 'month'} · ${fmtSum(f19PriceAt(g, st, mon))} so'm`, () => { undo(); save(); draw(); }), 350); else toast('Saved');
   }, true);
 }
 
@@ -205,15 +236,15 @@ PUSH.owe2 = function () {
       const g = gById(s.g), st = g && stuOf(g, s.sid); if (!st || f19Mode(g, st) !== 'single') return h;
       h = h.replace(/(<div class="nx-payh2"[\s\S]*?<span>[^<]*? · )[^<]*(<\/span>)/, (all, a, b) => `${a}${fmtSum(f19Price(g, st))} a lesson${b}`);
       const left = f19Days(g, st).filter((d) => d.st === 'part' || d.st === 'no'); if (!left.length) return h;
-      const amt = +((h.match(/id="nx-amt"[^>]*value="([^"]*)"/) || [])[1] || '').replace(/\D/g, '') || 0; let cum = 0;
+      const amt = (+((h.match(/id="nx-amt"[^>]*value="([^"]*)"/) || [])[1] || '').replace(/\D/g, '') || 0) + (s.mode === 'disc' ? s.disc || 0 : 0); let cum = 0;
       const chips = left.slice(0, 12).map((d) => { cum += d.rem; const c = Math.round(cum); return `<button class="${c <= amt + 1 ? 'will' : ''}" data-f19day="${c}"><b>${dayLab(d.k)}</b><small>${c <= amt + 1 ? 'Paid by this' : 'Not yet'}</small></button>`; }).join('');
       const block = `<div class="nx-lab">Lesson days this pays for</div><div class="f19-days pay" data-noswipe>${chips}</div>`;
       return h.replace('<div class="nx-seg" data-noswipe><button class="', () => block + '<div class="nx-seg" data-noswipe><button class="');
     } catch (e) { return h; }
   };
-  const paint = () => { const i = document.getElementById('nx-amt'); if (!i) return; const amt = +String(i.value).replace(/\D/g, '') || 0;
+  const paint = () => { const i = document.getElementById('nx-amt'); if (!i) return; const amt = (+String(i.value).replace(/\D/g, '') || 0) + (T.sheet && T.sheet.mode === 'disc' ? T.sheet.disc || 0 : 0);
     document.querySelectorAll('.f19-days.pay [data-f19day]').forEach((b) => { const on = +b.dataset.f19day <= amt + 1; b.classList.toggle('will', on); const sm = b.querySelector('small'); if (sm) sm.textContent = on ? 'Paid by this' : 'Not yet'; }); };
-  document.addEventListener('input', (e) => { if (e.target && e.target.id === 'nx-amt') paint(); });
+  document.addEventListener('input', (e) => { if (e.target && (e.target.id === 'nx-amt' || e.target.id === 'nx-disc')) setTimeout(paint, 0); });
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-f19day]'); if (!b) return; e.preventDefault(); e.stopPropagation();
     const i = document.getElementById('nx-amt'); if (!i) return; i.value = fmtSum(+b.dataset.f19day); if (T.sheet) T.sheet.amt = +b.dataset.f19day; paint(); }, true);
 }

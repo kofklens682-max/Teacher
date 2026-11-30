@@ -63,7 +63,7 @@
 .tp-tabs button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:600;color:#8A8FA3;transition:color .25s;text-align:center}
 .tp-tabs button svg{width:25px;height:25px;transition:transform .35s var(--ease-spring)}
 .tp-tabs button.on svg{transform:translateY(-1px) scale(1.08)}
-.tp-toast{position:absolute;z-index:40;left:22px;right:22px;color:#fff;border-radius:16px;padding:12px 14px;font-size:13px;font-weight:500;animation:tp-pop .3s var(--ease-spring) both}
+.tp-toast{position:absolute;z-index:60;left:22px;right:22px;color:#fff;border-radius:16px;padding:12px 14px;font-size:13px;font-weight:500;animation:tp-pop .3s var(--ease-spring) both}
 @keyframes tp-pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
 /* 11 Nov 2026: the "reduce motion" switch-off was removed. Battery Saver on the phone reports "reduce motion", and then every page and pop-up appeared at once with no slide. The app always moves the same way now. */
 /* side notes next to the phone */

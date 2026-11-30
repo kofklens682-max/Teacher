@@ -1,0 +1,20 @@
+/* fix30 (30 Nov 2026): the month row in Edit student, Share all while the files come */
+.f19-mons{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.f19-mons::-webkit-scrollbar{display:none}
+.f19-mons > button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:54px;padding:7px 8px;border-radius:12px;border:0;font:inherit;background:rgba(120,120,128,.1);color:#1C1C1E}
+.f19-mons b{font-size:14px;font-weight:600;white-space:nowrap}
+.f19-mons small{font-size:10px;font-weight:700;color:#8E8E93;white-space:nowrap}
+.f19-mons > button.on{background:#007AFF;color:#fff}
+.f19-mons > button.on small{color:rgba(255,255,255,.85)}
+.f19-span{margin-top:8px}
+.f19-span button{white-space:nowrap}
+.pk-all.f30-wait{opacity:.75;pointer-events:none}
+.pk-all.f30-ready{animation:f30-pulse 1.2s ease-in-out infinite}
+@keyframes f30-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.f30-day{gap:12px}
+.f30-day[disabled]{opacity:1}
+.f30-tick{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:2px solid #C7C7CC;display:grid;place-items:center;color:#fff}
+.f30-tick svg{width:15px;height:15px}
+.f30-tick.on{background:#34C759;border-color:#34C759}
+.f30-day[disabled] .f30-tick{visibility:hidden;width:0;border:0}
+.f30-day small.f30ok{color:#248A3D;background:none}.f30-day small.f30no{color:#FF3B30;background:none}
