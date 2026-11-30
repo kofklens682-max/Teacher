@@ -248,3 +248,18 @@ html body .r30-pkbtns .r30-wbtn{justify-content:flex-start;min-width:0;width:100
 .r30-lr b{width:74px}
 .r30-pksub{margin:10px 2px 0;font-size:14px;color:#6D6D72;line-height:1.35}
 .nx-seg.r30-pf{margin:0 0 18px}.nx-seg.r30-pf button em{font-style:normal;font-weight:500;color:#8E8E93;margin-left:4px}
+
+/* speed meter */
+.r30-meter{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);left:50%;transform:translateX(-50%);z-index:9999;border:0;border-radius:999px;padding:4px 10px;font:600 12px/1.2 system-ui,sans-serif;background:rgba(52,199,89,.92);color:#fff;font-variant-numeric:tabular-nums;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.r30-meter.bad{background:rgba(255,59,48,.92)}
+.r30-mpanel{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 40px);z-index:9999;max-height:70vh;overflow:auto;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 20px 50px -10px rgba(0,0,0,.35);font:14px/1.35 system-ui,sans-serif;color:#1C1C1E}
+.r30-mh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.r30-mh b{flex:1;font-size:17px}
+.r30-mh button{border:0;background:rgba(0,122,255,.1);color:#007AFF;font:600 13px system-ui;padding:6px 12px;border-radius:999px}
+.r30-mtip{color:#8E8E93;font-size:13px;margin:0 0 8px}
+.r30-mrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:.5px solid rgba(60,60,67,.18)}
+.r30-mrow span{color:#34C759;font-weight:600;white-space:nowrap}.r30-mrow.mid span{color:#FF9500}.r30-mrow.bad span{color:#FF3B30}
+.r30-mcode{margin:10px 0 0;font:12px/1.4 ui-monospace,monospace;color:#6D6D72;word-break:break-all}
+
+/* one iPhone motion (30 Nov, speed round): every spring in the app uses the same gentle iOS spring (a little overshoot, no wobble);
+   every glide uses the iOS sheet curve. Before: three different springs (1.35, 1.5 and 1.25 overshoot). */
+html:root,html.glass{--ease:cubic-bezier(.32,.72,0,1);--ease-spring:cubic-bezier(.34,1.18,.64,1);--spring:cubic-bezier(.34,1.18,.64,1);--spring-soft:cubic-bezier(.34,1.12,.64,1)}

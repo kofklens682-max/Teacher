@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#F2F2F7">
+  <meta name="color-scheme" content="only light">
+  <script>try { if (localStorage.getItem("teacher-theme") === "auto") document.querySelector("meta[name=color-scheme]").content = "light dark"; else document.documentElement.setAttribute("data-theme", "light"); } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }</script>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Teacher</title>
+  <script>try { var pm = location.search.match(/[?&]pal=([a-f])/); if (pm) document.documentElement.setAttribute("data-pal", pm[1]); } catch (e) {}</script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="next.css">
+  <link rel="stylesheet" href="next3.css">
+  <link rel="stylesheet" href="bounce.css">
+  <link rel="stylesheet" href="next4.css">
+  <link rel="stylesheet" href="glass.css">
+  <link rel="stylesheet" href="next5.css">
+  <link rel="stylesheet" href="next6.css">
+  <link rel="stylesheet" href="fix17.css">
+  <link rel="stylesheet" href="fix18.css">
+<link rel="stylesheet" href="fix19.css">
+<link rel="stylesheet" href="fix20.css">
+<link rel="stylesheet" href="birthday.css">
+<link rel="stylesheet" href="fix21.css">
+<link rel="stylesheet" href="hold.css">
+<link rel="stylesheet" href="f22.css">
+<link rel="stylesheet" href="fix30.css">
+<link rel="stylesheet" href="r30.css">
+  <script>try { screen.orientation.lock('portrait-primary').catch(function () {}); } catch (e) {}</script>
+</head>
+<body>
+  <div class="tp" id="tp"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/sficons.js"></script>
+  <script src="data/course.js"></script>
+  <script src="data/packs.js"></script>
+  <script src="data/kids.js"></script>
+  <script src="data/kids3.js"></script>
+  <script src="data/kids4.js"></script>
+  <script src="data/kids5.js"></script>
+  <script src="data/kidsx.js"></script>
+  <script src="data/roundup.js"></script>
+  <script src="data/turbo.js"></script>
+  <script src="data/ffsys.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/lessonfiles.js"></script>
+  <script src="js/fees.js"></script>
+  <script src="js/home2.js"></script>
+  <script src="js/bridge.js"></script>
+  <script src="js/turbo.js"></script>
+  <script src="js/lights.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/people.js"></script>
+  <script src="js/discount.js"></script>
+  <script src="js/leave.js"></script>
+  <script src="js/ffsys.js"></script>
+  <script src="js/ffcharts.js"></script>
+  <script src="js/ffhome.js"></script>
+  <script src="js/ffpolish.js"></script>
+  <script src="js/ffliquid.js"></script>
+  <script src="js/ffunits3.js"></script>
+  <script src="js/ffwk.js"></script>
+  <script src="js/ffv71.js"></script>
+  <script src="js/ffv72.js"></script>
+  <script src="liquid.js"></script>
+  <script src="js/next.js"></script>
+  <script src="js/bio.js"></script>
+  <script src="js/next3.js"></script>
+  <script src="js/bounce.js"></script>
+  <script src="js/palette.js"></script>
+  <script src="js/glass.js"></script>
+  <script src="js/library.js"></script>
+  <script src="js/groupform.js"></script>
+  <script src="js/datepick.js"></script>
+  <script src="js/tabshrink.js"></script>
+  <script src="js/final.js"></script>
+  <script src="js/glassbend.js"></script>
+  <script src="js/fix17.js"></script>
+  <script src="js/fix18.js"></script>
+<script src="js/segdrag.js"></script>
+<script src="js/fix19.js"></script>
+<script src="js/fix20.js"></script>
+<script src="js/library2.js"></script>
+<script src="js/birthday.js"></script>
+<script src="js/wcolors.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/updatenow.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/acct.js"></script>
+<script src="js/fix21.js"></script>
+<script src="js/hold.js"></script>
+<script src="js/press.js"></script>
+<script src="js/fix30.js"></script>
+<script src="js/r30.js"></script>
+  <script>
+    // Works offline: the service worker keeps the app on the phone (not on this computer's test server).
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+      // 9 Nov: an update installs quietly while you use the app; the app switches to it only when you leave it (never a reload in front of you).
+      // A sheet that is open is never cut: it waits for the next time you leave.
+      var hadController = !!navigator.serviceWorker.controller, updateReady = false, reloading = false;
+      var reloadSoon = function () { if (reloading) return; try { if (typeof T !== 'undefined' && T.sheet) return; } catch (e) { /* none */ } reloading = true; location.reload(); };
+      navigator.serviceWorker.addEventListener('controllerchange', function () { if (!hadController) return; updateReady = true; if (document.hidden) reloadSoon(); });
+      document.addEventListener('visibilitychange', function () { if (document.hidden && updateReady) reloadSoon(); });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) { try { navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); }); } catch (e) { /* none */ } } });
+    }
+  </script>
+  <script>
+    // Self-repair: if nothing was drawn after 6 seconds (a broken saved copy of the app files), clear that copy once and reload. Your data is not touched.
+    setTimeout(function () {
+      var r = document.getElementById("tp"); if (r && r.children.length) return;
+      try { if (sessionStorage.getItem("selfheal")) return; sessionStorage.setItem("selfheal", "1"); } catch (e) { return; }
+      (async function () {
+        try { var reg = await navigator.serviceWorker.getRegistration(); if (reg) await reg.unregister(); } catch (e) { /* none */ }
+        try { var ks = await caches.keys(); for (var k of ks) if (k.indexOf("teacher-") === 0 && k !== "teacher-media") await caches.delete(k); } catch (e) { /* none */ }
+        location.replace(location.pathname + "?fresh=" + Date.now());
+      })();
+    }, 6000);
+  </script>
+</body>
+</html>

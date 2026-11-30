@@ -596,6 +596,54 @@ NX.wkOpen = false;
   }, true);
 }
 
+/* ---------- 21. Speed meter (30 Nov, his "make it faster, every animation smooth") ----------
+   Settings > Look > Speed meter. When on: a small badge at the top shows frames per second and how many frames were slow.
+   It remembers each screen (Home, Units, a student page, a pop-up...). Tap the badge: the list of screens, the slowest first,
+   with a short code line to send. Off = nothing runs. */
+{
+  const KEY = 'r30-meter', on = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+  const TABN = { 0: 'Home', 1: 'Units', 2: 'Students', 3: 'Library', 4: 'Payments' };
+  const where = () => { const top = T.push && T.push[T.push.length - 1]; const s = T.sheet && T.sheet.s ? 'pop-up ' + T.sheet.s : top ? ({ sprof: 'student page', sgrp: 'group page', r30cls: 'class', r30lvl: 'course', set2: 'settings', lesson: 'lesson', week: 'week' }[top.s] || top.s) : TABN[T.tab] || 'tab ' + T.tab; return s; };
+  let run = false, last = 0, stat = {}, badge = null, win = [], panel = null;
+  const tick = (t) => {
+    if (!run) return;
+    if (last) { const d = t - last, k = where(), s = stat[k] || (stat[k] = { n: 0, slow: 0, bad: 0, worst: 0 });
+      if (d < 1000) { s.n++; if (d > 34) s.slow++; if (d > 70) s.bad++; if (d > s.worst) s.worst = d; win.push(d); } }
+    last = t; requestAnimationFrame(tick);
+  };
+  const paint = () => { if (!badge || !run) return; const w = win.splice(0), avg = w.length ? w.reduce((a, b) => a + b, 0) / w.length : 16.7, slow = w.filter((d) => d > 34).length;
+    badge.textContent = `${Math.min(120, Math.round(1000 / avg))} fps · ${slow} slow`; badge.classList.toggle('bad', slow > 2); setTimeout(paint, 700); };
+  const start = () => { if (run) return; run = true; last = 0; if (!badge) { badge = document.createElement('button'); badge.className = 'r30-meter'; badge.setAttribute('data-r30meter', ''); document.body.appendChild(badge); } badge.hidden = false; requestAnimationFrame(tick); paint(); };
+  const stop = () => { run = false; if (badge) badge.hidden = true; if (panel) { panel.remove(); panel = null; } };
+  const code = () => Object.entries(stat).filter(([, s]) => s.n > 20).sort((a, b) => b[1].slow / b[1].n - a[1].slow / a[1].n).map(([k, s]) => `${k}:${Math.round((s.slow / s.n) * 100)}%/${Math.round(s.worst)}`).join(' ');
+  const show = () => {
+    if (panel) { panel.remove(); panel = null; return; }
+    const rows = Object.entries(stat).filter(([, s]) => s.n > 20).sort((a, b) => b[1].slow / b[1].n - a[1].slow / a[1].n)
+      .map(([k, s]) => { const p = Math.round((s.slow / s.n) * 100); return `<div class="r30-mrow ${p >= 10 ? 'bad' : p >= 3 ? 'mid' : 'ok'}"><b>${esc(k)}</b><span>${p}% slow · worst ${Math.round(s.worst)} ms</span></div>`; }).join('') || '<p>Use the app for a minute, then look again.</p>';
+    panel = document.createElement('div'); panel.className = 'r30-mpanel';
+    panel.innerHTML = `<div class="r30-mh"><b>Speed meter</b><button data-r30mreset>Reset</button><button data-r30mclose>Close</button></div><p class="r30-mtip">Green = smooth. Red = jerky there. Take a screenshot and send it to me.</p>${rows}<p class="r30-mcode">${esc(code())}</p>`;
+    document.body.appendChild(panel);
+  };
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest && e.target.closest('[data-r30meter],[data-r30mreset],[data-r30mclose],[data-r30msw]'); if (!t) return;
+    e.preventDefault(); e.stopPropagation();
+    if (t.hasAttribute('data-r30meter')) return show();
+    if (t.hasAttribute('data-r30mreset')) { stat = {}; if (panel) { panel.remove(); panel = null; } return show(); }
+    if (t.hasAttribute('data-r30mclose')) { if (panel) { panel.remove(); panel = null; } return; }
+    const v = !on(); try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (er) { /* this time */ } if (v) start(); else stop();
+    t.setAttribute('aria-checked', String(v)); t.querySelectorAll('.ts-sw').forEach((s) => s.classList.toggle('on', v));
+  }, true);
+  if (typeof PUSH !== 'undefined' && PUSH.set2) {
+    const s2 = PUSH.set2;
+    PUSH.set2 = function () {
+      const v = on();
+      return s2.apply(this, arguments).replace('<div class="nx-sec">Look</div><div class="nx-list">', (m0) => `${m0}<button class="nx-row" data-r30msw role="switch" aria-checked="${v}"><span class="nx-tile" style="--c:#34C759">${ic('Gauge') || ic('Activity') || ''}</span><span class="nx-tx"><b>Speed meter</b><small>Shows where the app is not smooth</small></span><i class="ts-sw${v ? ' on' : ''}"></i></button>`);
+    };
+  }
+  if (on()) setTimeout(start, 500);
+}
+
+
 /* ---------- 19. Settings like iPhone Settings (his words: "badly organized, easy to get lost; something responsible for some pages") ----------
    The first page = your name card + a short list of places: Account and safety · Home · Lessons · Students · Payments ·
    Look · Backup and update, and About at the bottom. Each place opens its own page with only its settings.
