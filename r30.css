@@ -247,3 +247,4 @@ html body .r30-pkbtns .r30-wbtn{justify-content:flex-start;min-width:0;width:100
 .r30-pk.open-w .r30-wlist[data-for="w"],.r30-pk.open-l .r30-wlist[data-for="l"]{grid-template-rows:1fr}
 .r30-lr b{width:74px}
 .r30-pksub{margin:10px 2px 0;font-size:14px;color:#6D6D72;line-height:1.35}
+.nx-seg.r30-pf{margin:0 0 18px}.nx-seg.r30-pf button em{font-style:normal;font-weight:500;color:#8E8E93;margin-left:4px}

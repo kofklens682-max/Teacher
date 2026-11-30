@@ -132,7 +132,7 @@ payMonth = function (ym) { // eslint-disable-line no-global-assign
     <div class="r30-pc"><div class="r30-donut">${r30Pie(per, 112)}<div class="c"><b>${nPaid}</b><span>of ${n} paid</span></div></div>
       <div class="r30-gl">${per.map((x) => `<div><span class="nm"><i style="background:${x.col}"></i>${esc(x.name)}</span><b>${x.ok}/${x.n}</b><span class="br"><i style="width:${x.n ? ((x.ok / x.n) * 100).toFixed(1) : 0}%;background:${x.col}"></i></span></div>`).join('')}</div></div>
     <div class="r30-stats"><div><span>Still to collect</span><b class="${toGet ? 'red' : ''}">${fmtSum(toGet)}</b></div><div><span>Paid for ${mon(ym)}</span><b class="grn">${fmtSum(got)}</b></div></div></div>`;
-  const filt = `<div class="r30-seg two" data-noswipe>${[['due', 'To collect', nDue], ['paid', 'Paid', nPaid]].map(([v, t, c]) => `<button class="${f === v ? 'on' : ''}" data-r30pf="${v}">${t} <em>${c}</em></button>`).join('')}</div>`;
+  const filt = `<div class="nx-seg big r30-pf" data-noswipe>${[['due', 'To collect', nDue], ['paid', 'Paid', nPaid]].map(([v, t, c]) => `<button class="${f === v ? 'on' : ''}" data-r30pf="${v}">${t} <em>${c}</em></button>`).join('')}</div>`;
   const row = (r) => `<div class="r30-row"><button class="r30-who" data-nxpush="sprof" data-g="${r.g.id}" data-sid="${r.st.id}">${nxAv(r.st)}<span class="r30-tx"><b>${esc(r.st.name)}${r.left}</b><small class="${r.k}">${esc(r.sub)}</small></span></button>
     ${r.k === 'paid' ? `<button class="nx-tick done f20-un r30-ok" data-f20untick="${r.g.id}|${r.st.id}" aria-label="Paid. Tap to mark not paid">${ic('Check')}<span>Not paid?</span></button>` : `<button class="r30-pay" data-nxpay="${r.g.id}|${r.st.id}">Pay</button>`}</div>`;
   const body = secs.map((x) => {
@@ -208,7 +208,7 @@ document.addEventListener('click', (e) => {
    Units = YOUR CLASSES (each group: its week + next lesson, an Open button straight into that lesson)
          + COURSES (an iOS list of levels; tap one = its weeks on their own page with Back). */
 {
-  const lvPage = PAGES[1]; // the old page (level chips + one level) still builds the weeks of a level
+  const lvPage = PAGES[1]; window.r30LvPage = lvPage; // the old page (level chips + one level) still builds the weeks of a level
   const kidsNow = () => T.aud === 'kids' && KIDLV.length;
   const levelsNow = () => (kidsNow() ? KIDLV : UNIT_LV());
   const lvName = (l) => (kidsNow() ? l.name : LVNAME(l.id));
@@ -655,4 +655,35 @@ NX.wkOpen = false;
     e.preventDefault(); e.stopPropagation();
     T.push.push({ s: 'set2', cat: b.dataset.r30cat }); stepIn(); draw(true);
   }, true);
+}
+
+/* ---------- 20. Class = the course screen with this class's place; Course = the same screen, plain (his words, 30 Nov 22:47) ----------
+   "When I open a class I'd love to see this screen (the blue card + the weeks), there I see which is next." "Courses stay like a
+   default: nothing written there, no 'we are here', no next lesson - a backup for the core course plan."
+   One builder: the old course screen, drawn while only the chosen class (or no class at all) is at that level. */
+{
+  const levelScreen = (lvl, onlyG) => {
+    const kids = KIDLV.some((l) => l.id === lvl), a0 = T.aud, k0 = T.kidLvl, u0 = T.unitLvl, g0 = S.groups;
+    T.aud = kids ? 'kids' : 'teens'; if (kids) T.kidLvl = lvl; else T.unitLvl = lvl;
+    S.groups = g0.filter((x) => x.lvl !== lvl || x === onlyG); // the page shows the place of this one class, or of none
+    let h = '';
+    try { h = (window.r30LvPage || PAGES[1])(); } finally { S.groups = g0; T.aud = a0; T.kidLvl = k0; T.unitLvl = u0; }
+    const i = h.indexOf('<div class="lv-pane"');
+    return i >= 0 ? h.slice(i).replace(' data-lvpane', '') : '';
+  };
+  const nameOf = (g) => (g.solo && g.students[0] ? g.students[0].name : g.name);
+  PUSH.r30cls = function (f) {
+    const g = gById(f.g); if (!g) return scGone();
+    if (!planned(g.lvl)) return `${backBar('Units')}<div class="tp-inner"><div class="nx-title">${esc(nameOf(g))}</div><p class="nx-sub">${esc(LVNAME(g.lvl))} · no lesson plan for this level yet</p></div>`;
+    return `${backBar('Units')}<div class="tp-inner r30-lvp">${levelScreen(g.lvl, g)}</div>`;
+  };
+  PUSH.r30lvl = function (f) {
+    const pane = levelScreen(f.g, null).replace(/ · no group at this level yet/g, '');
+    return `${backBar('Units')}<div class="tp-inner r30-lvp">${pane}</div>`;
+  };
+  // Your classes: the row = the class screen; the blue Open = straight into the current lesson
+  const p1 = PAGES[1];
+  PAGES[1] = function () {
+    return p1.apply(this, arguments).replace(/<button class="r30-pay" data-nxpush="r30cls" data-g="([^"]+)">/g, (m, id) => { const g = gById(id); return g ? `<button class="r30-pay" ${openLessonAttr(g)}>` : m; });
+  };
 }
