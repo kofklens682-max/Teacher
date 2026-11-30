@@ -13,7 +13,10 @@ approvePay = function () { // eslint-disable-line no-global-assign
   const s = T.sheet, g = s && gById(s.g), st = g && stuOf(g, s.sid); if (!st) return;
   const amt = numOf('nx-amt'), sel = payMonthsOf(g, st).filter((x) => (s.months || []).includes(x.m));
   if (!sel.length) return toast('Choose a month first');
-  const disc = s.mode === 'disc' ? Math.max(0, s.disc || 0) : 0, free = amt <= 0 && disc > 0;
+  // 30 Nov (his phone): 0 so'm is allowed only when the discount covers everything still owed for the chosen months.
+  // Before, a 300 000 discount on a 900 000 month with the amount cleared to 0 saved the discount, paid nothing and said "free".
+  const owed = sel.reduce((a, x) => a + x.left, 0), disc = s.mode === 'disc' ? Math.max(0, s.disc || 0) : 0, free = amt <= 0 && disc > 0 && disc >= owed - 1;
+  if (amt <= 0 && disc > 0 && !free) return toast(`Type the amount (${fmtSum(Math.max(0, owed - disc))} so'm), or take off all ${fmtSum(owed)}`);
   if (amt <= 0 && !free) return toast('Type the amount first');
   const undo = [], made = [], gave = [];
   if (s.join) { const m = sel[0].m, was = S.pay.sfee[st.id + '|' + m]; applyFee(g, st, m, s.join, false); undo.push(() => { if (was == null) delete S.pay.sfee[st.id + '|' + m]; else S.pay.sfee[st.id + '|' + m] = was; }); }
@@ -120,6 +123,35 @@ document.addEventListener('click', (e) => {
   } else { const [, sid, k] = b.dataset.f30pk.split('|'), P = S.pay.pick[sid] || (S.pay.pick[sid] = { on: true, d: {} }); if (P.d[k]) delete P.d[k]; else P.d[k] = 1; }
   save(); draw();
 }, true);
+
+/* ---------- 6. Student page: a discount saved on a month is shown, and can be taken off (30 Nov, his phone) ----------
+   "Why is it 900 000 a month and he owes 600 000?" - a 300 000 discount was saved on November by the Payment sheet. Now the card says so. */
+{
+  const sp0 = PUSH.sprof;
+  PUSH.sprof = function (f) {
+    let h = sp0.apply(this, arguments);
+    try {
+      const g = gById(f.g), st = g && stuOf(g, f.sid); if (!st) return h;
+      const cur = ymOf(TODAY);
+      classesOf(st).all.forEach(({ g: x, st: s }) => {
+        if (!hasFee(x)) return;
+        const lines = [-5, -4, -3, -2, -1, 0, 1].map((k) => ymAdd(cur, k)).map((m) => ({ m, d: (S.pay.sdisc || {})[s.id + '|' + m] || 0 })).filter((r) => r.d > 0).map((r) => {
+          const c = chargeOf(x, s, r.m);
+          return `<div class="f30-disc"><span><b>${MONTHS[+r.m.slice(5) - 1]}</b> · <i>${fmtSum(c + r.d)}</i> − <i>${fmtSum(r.d)}</i> discount = <i class="t">${fmtSum(c)} so'm</i></span><button class="tp-pill" data-f30undisc="${s.id}|${r.m}|${x.id}">Remove discount</button></div>`;
+        }).join('');
+        if (lines) h = h.replace(`<button class="nx-btn" data-nxpay="${x.id}|${s.id}">`, (m0) => lines + m0);
+      });
+    } catch (e) { /* the page stays as it was */ }
+    return h;
+  };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-f30undisc]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const [sid, m, gid] = b.dataset.f30undisc.split('|'), k = sid + '|' + m, was = (S.pay.sdisc || {})[k], g = gById(gid), st = g && stuOf(g, sid); if (was == null) return;
+    delete S.pay.sdisc[k]; save(); draw();
+    payToast(`${st ? st.name + ' · ' : ''}${MONTHS[+m.slice(5) - 1]}: discount removed · ${fmtSum(g && st ? chargeOf(g, st, m) : 0)} so'm`, () => { S.pay.sdisc[k] = was; save(); draw(); });
+  }, true);
+}
 
 /* ---------- 4. Student page: how an individual pays, month by month ---------- */
 {
