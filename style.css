@@ -1623,7 +1623,18 @@ html .tp-tabs{border:0 !important}
 .at-mini .ho-bar i{background:var(--pa) !important}
 /* ===== CRISP CARDS + SOFT-GLASS BUTTONS (user, 9 Nov): every card is solid white with a hairline and a tight shadow (no blur, no gradient,
    same radius everywhere); glass is only for the controls you press: switches, month button, chips, the bars. ===== */
-html .tp-page:nth-child(n) :is(.ffc,.ffm,.tp-lrow,.tp-card2,.un-row2,.tl-sec,.at-mini,.tp-empty2,.ffnx,.tp-segs,.tp-shelf,.tp-media){background:#fff !important;border:1px solid rgba(15,70,50,.09) !important;border-radius:20px !important;box-shadow:0 1px 2px rgba(15,70,50,.06) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html .tp-page:nth-child(n) .ffc,
+html .tp-page:nth-child(n) .ffm,
+html .tp-page:nth-child(n) .tp-lrow,
+html .tp-page:nth-child(n) .tp-card2,
+html .tp-page:nth-child(n) .un-row2,
+html .tp-page:nth-child(n) .tl-sec,
+html .tp-page:nth-child(n) .at-mini,
+html .tp-page:nth-child(n) .tp-empty2,
+html .tp-page:nth-child(n) .ffnx,
+html .tp-page:nth-child(n) .tp-segs,
+html .tp-page:nth-child(n) .tp-shelf,
+html .tp-page:nth-child(n) .tp-media{background:#fff !important;border:1px solid rgba(15,70,50,.09) !important;border-radius:20px !important;box-shadow:0 1px 2px rgba(15,70,50,.06) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 html .tp-page:nth-child(n) .tp-lrow{border-radius:18px !important}
 html .tp-page:nth-child(n) .ffm{border-radius:18px !important}
 /* soft glass buttons: translucent, a light sky tint, a bright hairline on top */

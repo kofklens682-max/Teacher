@@ -231,15 +231,64 @@ html.glass .tp-tabs button.on{color:#007AFF !important}
 @keyframes nxGrowX{from{transform:scaleX(0)}}
 @keyframes nxGrowY{from{transform:scaleY(0)}}
 @keyframes nxRise{from{opacity:0;transform:translateY(14px)}}
-:is(.nx-play,.tp-push) :is(.nx-ring circle:last-child,.dr-donut svg circle+circle,.cring .fg,.ffrg circle.ffr-p){animation:nxRing 1s cubic-bezier(.25,.8,.25,1) both}
-:is(.nx-play,.tp-push) :is(.cbar i,.nx-hcard .bar i){transform-origin:left;animation:nxGrowX .9s cubic-bezier(.25,.8,.25,1) .15s both}
+html .nx-play .nx-ring circle:last-child,
+html:not(._s) .nx-play .dr-donut svg circle+circle,
+html .nx-play .cring .fg,
+html .nx-play .ffrg circle.ffr-p,
+html .tp-push .nx-ring circle:last-child,
+html:not(._s) .tp-push .dr-donut svg circle+circle,
+html .tp-push .cring .fg,
+html .tp-push .ffrg circle.ffr-p{animation:nxRing 1s cubic-bezier(.25,.8,.25,1) both}
+html:not(._s) .nx-play .cbar i,
+html .nx-play .nx-hcard .bar i,
+html:not(._s) .tp-push .cbar i,
+html .tp-push .nx-hcard .bar i{transform-origin:left;animation:nxGrowX .9s cubic-bezier(.25,.8,.25,1) .15s both}
 :is(.nx-play,.tp-push) .nx-pbar{transform-origin:left;animation:nxGrowX .8s cubic-bezier(.25,.8,.25,1) both}
 :is(.nx-play,.tp-push) .nx-col i{transform-origin:bottom;animation:nxGrowY .8s cubic-bezier(.25,.8,.25,1) both}
-:is(.nx-play,.tp-push) :is(.nx-card,.nx-gcard,.nx-list,.nx-hero,.nx-w2,.nx-ghero,.nx-phead,.nx-tiles,.nx-course,.nx-sum){animation:nxRise .55s cubic-bezier(.2,.8,.2,1) both}
-:is(.nx-play,.tp-push) :is(.nx-gcard,.nx-card,.nx-list):nth-child(2){animation-delay:.05s}
-:is(.nx-play,.tp-push) :is(.nx-gcard,.nx-card,.nx-list):nth-child(3){animation-delay:.1s}
-:is(.nx-play,.tp-push) :is(.nx-gcard,.nx-card,.nx-list):nth-child(4){animation-delay:.15s}
-:is(.nx-play,.tp-push) :is(.nx-gcard,.nx-card,.nx-list):nth-child(n+5){animation-delay:.2s}
+html .nx-play .nx-card,
+html .nx-play .nx-gcard,
+html .nx-play .nx-list,
+html .nx-play .nx-hero,
+html .nx-play .nx-w2,
+html .nx-play .nx-ghero,
+html .nx-play .nx-phead,
+html .nx-play .nx-tiles,
+html .nx-play .nx-course,
+html .nx-play .nx-sum,
+html .tp-push .nx-card,
+html .tp-push .nx-gcard,
+html .tp-push .nx-list,
+html .tp-push .nx-hero,
+html .tp-push .nx-w2,
+html .tp-push .nx-ghero,
+html .tp-push .nx-phead,
+html .tp-push .nx-tiles,
+html .tp-push .nx-course,
+html .tp-push .nx-sum{animation:nxRise .55s cubic-bezier(.2,.8,.2,1) both}
+html .nx-play .nx-gcard:nth-child(2),
+html .nx-play .nx-card:nth-child(2),
+html .nx-play .nx-list:nth-child(2),
+html .tp-push .nx-gcard:nth-child(2),
+html .tp-push .nx-card:nth-child(2),
+html .tp-push .nx-list:nth-child(2){animation-delay:.05s}
+html .nx-play .nx-gcard:nth-child(3),
+html .nx-play .nx-card:nth-child(3),
+html .nx-play .nx-list:nth-child(3),
+html .tp-push .nx-gcard:nth-child(3),
+html .tp-push .nx-card:nth-child(3),
+html .tp-push .nx-list:nth-child(3){animation-delay:.1s}
+html .nx-play .nx-gcard:nth-child(4),
+html .nx-play .nx-card:nth-child(4),
+html .nx-play .nx-list:nth-child(4),
+html .tp-push .nx-gcard:nth-child(4),
+html .tp-push .nx-card:nth-child(4),
+html .tp-push .nx-list:nth-child(4){animation-delay:.15s}
+html .nx-play .nx-gcard:nth-child(n+5),
+html .nx-play .nx-card:nth-child(n+5),
+html .nx-play .nx-list:nth-child(n+5),
+html .tp-push .nx-gcard:nth-child(n+5),
+html .tp-push .nx-card:nth-child(n+5),
+html .tp-push .nx-list:nth-child(n+5){animation-delay:.2s}
 .nin,.nin *{animation:none !important}
 /* the class card stays inside its own box: the other cards never cover the widgets or the buttons above (bug: the T button opened a lesson) */
 .nx-hero{overflow:hidden;border-radius:28px}

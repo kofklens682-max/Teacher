@@ -449,7 +449,13 @@ setTimeout(() => { try { const k = 'nx-pop'; if (localStorage.getItem(k) === iso
 
 /* ---------- opening animations: replay when a tab is opened ---------- */
 {
-  const play = (i) => { const p = R && R.pages[i]; if (!p) return; p.classList.remove('nx-play'); p.querySelectorAll('.nin').forEach((x) => x.classList.remove('nin')); void p.offsetWidth; p.classList.add('nx-play'); };
+  // 1 Dec (speed, quick taps): the same animations are restarted where they are; before, the class came off, the whole page was
+  // measured, and the class went back on (two full style passes + a layout on every tab tap, ~45 ms on the phone).
+  const play = (i) => { const p = R && R.pages[i]; if (!p) return;
+    p.querySelectorAll('.nin').forEach((x) => x.classList.remove('nin'));
+    if (!p.classList.contains('nx-play')) { p.classList.add('nx-play'); return; }
+    try { p.getAnimations({ subtree: true }).forEach((a) => { if (a.animationName && /^nx(Ring|GrowX|GrowY|Rise)$/.test(a.animationName)) { a.currentTime = 0; a.play(); } }); }
+    catch (e) { p.classList.remove('nx-play'); void p.offsetWidth; p.classList.add('nx-play'); } };
   const _go = goTab;
   goTab = function (i) { const r = _go.apply(this, arguments); requestAnimationFrame(() => play(i)); return r; };
   setTimeout(() => play(T.tab), 60);

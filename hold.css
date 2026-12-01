@@ -22,7 +22,8 @@
 .f22-menu button[data-f22="pay"] b{color:#000}
 .f22-src{visibility:hidden}
 /* a pressed row: the iPhone's soft gray highlight (instead of fading) */
-html :is(.nx-row:not(.still),.nx-prow):active{opacity:1 !important;background-color:rgba(120,120,128,.14) !important}
+html .nx-row:not(.still):active,
+html:not(._s) .nx-prow:active{opacity:1 !important;background-color:rgba(120,120,128,.14) !important}
 .f22-menu button.hov{background:rgba(120,120,128,.18)}
 /* 18 Nov (user: "blur everyone other than the one I selected, like the iPhone in Telegram"): everything behind the lifted row is
    blurred. The blur is a still layer that only fades in and out (nothing moves behind it while the menu is open). */

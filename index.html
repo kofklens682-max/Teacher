@@ -1642,7 +1642,18 @@ html .tp-tabs{border:0 !important}
 .at-mini .ho-bar i{background:var(--pa) !important}
 /* ===== CRISP CARDS + SOFT-GLASS BUTTONS (user, 9 Nov): every card is solid white with a hairline and a tight shadow (no blur, no gradient,
    same radius everywhere); glass is only for the controls you press: switches, month button, chips, the bars. ===== */
-html .tp-page:nth-child(n) :is(.ffc,.ffm,.tp-lrow,.tp-card2,.un-row2,.tl-sec,.at-mini,.tp-empty2,.ffnx,.tp-segs,.tp-shelf,.tp-media){background:#fff !important;border:1px solid rgba(15,70,50,.09) !important;border-radius:20px !important;box-shadow:0 1px 2px rgba(15,70,50,.06) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html .tp-page:nth-child(n) .ffc,
+html .tp-page:nth-child(n) .ffm,
+html .tp-page:nth-child(n) .tp-lrow,
+html .tp-page:nth-child(n) .tp-card2,
+html .tp-page:nth-child(n) .un-row2,
+html .tp-page:nth-child(n) .tl-sec,
+html .tp-page:nth-child(n) .at-mini,
+html .tp-page:nth-child(n) .tp-empty2,
+html .tp-page:nth-child(n) .ffnx,
+html .tp-page:nth-child(n) .tp-segs,
+html .tp-page:nth-child(n) .tp-shelf,
+html .tp-page:nth-child(n) .tp-media{background:#fff !important;border:1px solid rgba(15,70,50,.09) !important;border-radius:20px !important;box-shadow:0 1px 2px rgba(15,70,50,.06) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 html .tp-page:nth-child(n) .tp-lrow{border-radius:18px !important}
 html .tp-page:nth-child(n) .ffm{border-radius:18px !important}
 /* soft glass buttons: translucent, a light sky tint, a bright hairline on top */
@@ -2123,15 +2134,64 @@ html.glass .tp-tabs button.on{color:#007AFF !important}
 @keyframes nxGrowX{from{transform:scaleX(0)}}
 @keyframes nxGrowY{from{transform:scaleY(0)}}
 @keyframes nxRise{from{opacity:0;transform:translateY(14px)}}
-:is(.nx-play,.tp-push) :is(.nx-ring circle:last-child,.dr-donut svg circle+circle,.cring .fg,.ffrg circle.ffr-p){animation:nxRing 1s cubic-bezier(.25,.8,.25,1) both}
-:is(.nx-play,.tp-push) :is(.cbar i,.nx-hcard .bar i){transform-origin:left;animation:nxGrowX .9s cubic-bezier(.25,.8,.25,1) .15s both}
+html .nx-play .nx-ring circle:last-child,
+html:not(._s) .nx-play .dr-donut svg circle+circle,
+html .nx-play .cring .fg,
+html .nx-play .ffrg circle.ffr-p,
+html .tp-push .nx-ring circle:last-child,
+html:not(._s) .tp-push .dr-donut svg circle+circle,
+html .tp-push .cring .fg,
+html .tp-push .ffrg circle.ffr-p{animation:nxRing 1s cubic-bezier(.25,.8,.25,1) both}
+html:not(._s) .nx-play .cbar i,
+html .nx-play .nx-hcard .bar i,
+html:not(._s) .tp-push .cbar i,
+html .tp-push .nx-hcard .bar i{transform-origin:left;animation:nxGrowX .9s cubic-bezier(.25,.8,.25,1) .15s both}
 :is(.nx-play,.tp-push) .nx-pbar{transform-origin:left;animation:nxGrowX .8s cubic-bezier(.25,.8,.25,1) both}
 :is(.nx-play,.tp-push) .nx-col i{transform-origin:bottom;animation:nxGrowY .8s cubic-bezier(.25,.8,.25,1) both}
-:is(.nx-play,.tp-push) :is(.nx-card,.nx-gcard,.nx-list,.nx-hero,.nx-w2,.nx-ghero,.nx-phead,.nx-tiles,.nx-course,.nx-sum){animation:nxRise .55s cubic-bezier(.2,.8,.2,1) both}
-:is(.nx-play,.tp-push) :is(.nx-gcard,.nx-card,.nx-list):nth-child(2){animation-delay:.05s}
-:is(.nx-play,.tp-push) :is(.nx-gcard,.nx-card,.nx-list):nth-child(3){animation-delay:.1s}
-:is(.nx-play,.tp-push) :is(.nx-gcard,.nx-card,.nx-list):nth-child(4){animation-delay:.15s}
-:is(.nx-play,.tp-push) :is(.nx-gcard,.nx-card,.nx-list):nth-child(n+5){animation-delay:.2s}
+html .nx-play .nx-card,
+html .nx-play .nx-gcard,
+html .nx-play .nx-list,
+html .nx-play .nx-hero,
+html .nx-play .nx-w2,
+html .nx-play .nx-ghero,
+html .nx-play .nx-phead,
+html .nx-play .nx-tiles,
+html .nx-play .nx-course,
+html .nx-play .nx-sum,
+html .tp-push .nx-card,
+html .tp-push .nx-gcard,
+html .tp-push .nx-list,
+html .tp-push .nx-hero,
+html .tp-push .nx-w2,
+html .tp-push .nx-ghero,
+html .tp-push .nx-phead,
+html .tp-push .nx-tiles,
+html .tp-push .nx-course,
+html .tp-push .nx-sum{animation:nxRise .55s cubic-bezier(.2,.8,.2,1) both}
+html .nx-play .nx-gcard:nth-child(2),
+html .nx-play .nx-card:nth-child(2),
+html .nx-play .nx-list:nth-child(2),
+html .tp-push .nx-gcard:nth-child(2),
+html .tp-push .nx-card:nth-child(2),
+html .tp-push .nx-list:nth-child(2){animation-delay:.05s}
+html .nx-play .nx-gcard:nth-child(3),
+html .nx-play .nx-card:nth-child(3),
+html .nx-play .nx-list:nth-child(3),
+html .tp-push .nx-gcard:nth-child(3),
+html .tp-push .nx-card:nth-child(3),
+html .tp-push .nx-list:nth-child(3){animation-delay:.1s}
+html .nx-play .nx-gcard:nth-child(4),
+html .nx-play .nx-card:nth-child(4),
+html .nx-play .nx-list:nth-child(4),
+html .tp-push .nx-gcard:nth-child(4),
+html .tp-push .nx-card:nth-child(4),
+html .tp-push .nx-list:nth-child(4){animation-delay:.15s}
+html .nx-play .nx-gcard:nth-child(n+5),
+html .nx-play .nx-card:nth-child(n+5),
+html .nx-play .nx-list:nth-child(n+5),
+html .tp-push .nx-gcard:nth-child(n+5),
+html .tp-push .nx-card:nth-child(n+5),
+html .tp-push .nx-list:nth-child(n+5){animation-delay:.2s}
 .nin,.nin *{animation:none !important}
 /* the class card stays inside its own box: the other cards never cover the widgets or the buttons above (bug: the T button opened a lesson) */
 .nx-hero{overflow:hidden;border-radius:28px}
@@ -2173,7 +2233,13 @@ html.glass .tp-tabs button.on{color:#007AFF !important}
    Kept: pulling a page past its top or bottom (bounce.js), the class card stack, and pop-ups rising with a soft spring.
    Removed: the spring on every pressed button, row and card. A press now only dims a little, like iPhone. */
 :root{--spring:cubic-bezier(.3,1.5,.5,1);--spring-soft:cubic-bezier(.3,1.25,.5,1)}
-:is(.nx-row:not(.still),.nx-btn,.nx-mini,.nx-more,.nx-pname,.tp-lrow,.un-row2):active{opacity:.6}
+html .nx-row:not(.still):active,
+html:not(._s) .nx-btn:active,
+html:not(._s) .nx-mini:active,
+html:not(._s) .nx-more:active,
+html:not(._s) .nx-pname:active,
+html:not(._s) .tp-lrow:active,
+html:not(._s) .un-row2:active{opacity:.6}
 .tp-sheet.show .panel{transition:transform .6s var(--spring-soft) !important}
 
 </style>
@@ -2700,7 +2766,17 @@ html .tp-push.f20-out{z-index:16;pointer-events:none}
 html .tp-viewport .tp-page.f20-cur.f20-sink,html .tp-push.f20-sink{transform:translate3d(0,10px,0) scale(.94) !important;border-radius:16px;transform-origin:50% 0}
 html .tp-push{transition:transform var(--t-slow,.45s) var(--ease,cubic-bezier(.32,.72,0,1)),border-radius .3s ease}
 /* a zoomed screen arrives whole: its cards do not rise one by one on top of the zoom */
-html .tp-push.f20-z :is(.nx-card,.nx-gcard,.nx-list,.nx-hero,.nx-w2,.nx-ghero,.nx-phead,.nx-tiles,.nx-course,.nx-sum,.nx-wg){animation:none !important}
+html .tp-push.f20-z .nx-card,
+html .tp-push.f20-z .nx-gcard,
+html .tp-push.f20-z .nx-list,
+html .tp-push.f20-z .nx-hero,
+html .tp-push.f20-z .nx-w2,
+html .tp-push.f20-z .nx-ghero,
+html .tp-push.f20-z .nx-phead,
+html .tp-push.f20-z .nx-tiles,
+html .tp-push.f20-z .nx-course,
+html .tp-push.f20-z .nx-sum,
+html .tp-push.f20-z .nx-wg{animation:none !important}
 /* "Not paid?" on a paid tick, and Remove on the student's payments */
 html .nx-tick.done.f20-un.f20-arm{min-width:128px;gap:6px;background:#FF3B30;color:#fff;border:0}
 html .nx-tick.done.f20-un.f20-arm span{max-width:100px;opacity:1}
@@ -2834,9 +2910,47 @@ html.f21-sh.f21-sh.f21-sh body #tp > .tp-tabs.tp-tabs.tp-tabs,html.f21-sh body #
 /* 5) No text is ever cut with "..." (the user: "make sure every single text is visible"; names were already a rule). Every place that
       ended a line with "..." now continues on the next line. Not changed: the segmented buttons, the file viewer's title bar and the two
       small Home tiles (they shrink the font to fit instead, js/birthday.js). */
-html :is(.nx-tx b,.nx-tx small,.nx-row>em.v,.nx-yr .n,.nx-gcard .gl>small,.nx-ghero .cl,.nx-lvbtn small,.nx-sum2 .gl span,.nx-tiles small,.nx-tiles:not(.four) b,.nx-wg .nm,.nx-gfrow b,.nx-wlist small,
-  .tp-media .tx span,.tp-lrow .tx span,.tp-lesrow2 .tx span,.hist .n,.tp-lrow .tx>span,.tp-prof b,.dr-main .tx>span,.dr-stu .tx>span,.dr-gt>b,.dr-gt .l,.dr-gt .f,.dr-byg .nm,.h2-ex .tx>span,.h2-og .nm,
-  .ffnx-r .tx span,.pm span,.un-row2 .tx>span,.hn-x small,.io-nm,.tp-hdr .tp-eyebrow,.ffup .tx b,.ffup .tx span,.tp-sh-h>b,.rt-n b,.f17-pie .gl span){white-space:normal !important;overflow:visible !important;text-overflow:clip !important;overflow-wrap:break-word}
+/* 1 Dec (speed): this was one "html :is(...)" list, tried on EVERY element of the app on every style pass (the costliest rule in the
+   app). Written out one by one, each part is only tried on its own kind of element. Same weight as before (padded with :not(._s)
+   and body), so nothing on screen changes. */
+html:not(._s) .nx-tx b,
+html:not(._s) .nx-tx small,
+html .nx-row>em.v,
+html body .nx-yr .n,
+html .nx-gcard .gl>small,
+html body .nx-ghero .cl,
+html:not(._s) .nx-lvbtn small,
+html .nx-sum2 .gl span,
+html:not(._s) .nx-tiles small,
+html .nx-tiles:not(.four) b,
+html body .nx-wg .nm,
+html:not(._s) .nx-gfrow b,
+html:not(._s) .nx-wlist small,
+html .tp-media .tx span,
+html .tp-lrow .tx span,
+html .tp-lesrow2 .tx span,
+html body .hist .n,
+html .tp-lrow .tx>span,
+html:not(._s) .tp-prof b,
+html .dr-main .tx>span,
+html .dr-stu .tx>span,
+html:not(._s) .dr-gt>b,
+html body .dr-gt .l,
+html body .dr-gt .f,
+html body .dr-byg .nm,
+html .h2-ex .tx>span,
+html body .h2-og .nm,
+html .ffnx-r .tx span,
+html:not(._s) .pm span,
+html .un-row2 .tx>span,
+html:not(._s) .hn-x small,
+html:not(._s) body .io-nm,
+html body .tp-hdr .tp-eyebrow,
+html .ffup .tx b,
+html .ffup .tx span,
+html:not(._s) .tp-sh-h>b,
+html:not(._s) .rt-n b,
+html .f17-pie .gl span{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;overflow-wrap:break-word}
 
 /* 6) Tighter, like iPhone (measured with Tests/teacher-gaps.js: the biggest empty bands were 37 px under a page's subtitle and
       22-27 px around the tiles and section titles). Now about 16 px everywhere; nothing touches. */
@@ -2909,7 +3023,8 @@ html .ffm{background:var(--w1) !important}
 .f22-menu button[data-f22="pay"] b{color:#000}
 .f22-src{visibility:hidden}
 /* a pressed row: the iPhone's soft gray highlight (instead of fading) */
-html :is(.nx-row:not(.still),.nx-prow):active{opacity:1 !important;background-color:rgba(120,120,128,.14) !important}
+html .nx-row:not(.still):active,
+html:not(._s) .nx-prow:active{opacity:1 !important;background-color:rgba(120,120,128,.14) !important}
 .f22-menu button.hov{background:rgba(120,120,128,.18)}
 /* 18 Nov (user: "blur everyone other than the one I selected, like the iPhone in Telegram"): everything behind the lifted row is
    blurred. The blur is a still layer that only fades in and out (nothing moves behind it while the menu is open). */
@@ -5287,7 +5402,7 @@ document.addEventListener('DOMContentLoaded', () => { if (typeof SHEETS !== 'und
 /* The teacher app: Home (group tiles) · Units (the course) · Attendance ("everyone is here, tap who isn't") · Books.
    Built from the model the user approved in the Teen Course Plan page. C = the course (data/course.js), S = your data (store.js). */
 
-const VERSION_LABEL = 'Teacher 10.18';
+const VERSION_LABEL = 'Teacher 10.19';
 const GRAD = { A1: ['#34C759', '#248A3D'], A2: ['#32ADE6', '#007AFF'], B1: ['#5856D6', '#5856D6'], 'B1+': ['#5856D6', '#5856D6'], B2: ['#AF52DE', '#8944AB'], I1: ['#FF2D55', '#FF2D55'], I2: ['#FF9500', '#FF3B30'], IT: ['#FF3B30', '#D30F45'], K2: ['#FF9500', '#FF2D55'], K3: ['#00C7BE', '#0C817B'], K4: ['#32ADE6', '#0071A4'], K5: ['#AF52DE', '#8944AB'], own: ['#FF9500', '#FF9500'] };
 const TOPIC = ['#34C759', '#248A3D', '#FF9500', '#FF2D55', '#32ADE6', '#007AFF', '#5856D6', '#5856D6', '#FF9500', '#FF3B30', '#5856D6', '#5856D6', '#00C7BE', '#0C817B', '#32ADE6', '#0071A4', '#FF9500', '#FF9500'];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -8509,7 +8624,13 @@ setTimeout(() => { try { const k = 'nx-pop'; if (localStorage.getItem(k) === iso
 
 /* ---------- opening animations: replay when a tab is opened ---------- */
 {
-  const play = (i) => { const p = R && R.pages[i]; if (!p) return; p.classList.remove('nx-play'); p.querySelectorAll('.nin').forEach((x) => x.classList.remove('nin')); void p.offsetWidth; p.classList.add('nx-play'); };
+  // 1 Dec (speed, quick taps): the same animations are restarted where they are; before, the class came off, the whole page was
+  // measured, and the class went back on (two full style passes + a layout on every tab tap, ~45 ms on the phone).
+  const play = (i) => { const p = R && R.pages[i]; if (!p) return;
+    p.querySelectorAll('.nin').forEach((x) => x.classList.remove('nin'));
+    if (!p.classList.contains('nx-play')) { p.classList.add('nx-play'); return; }
+    try { p.getAnimations({ subtree: true }).forEach((a) => { if (a.animationName && /^nx(Ring|GrowX|GrowY|Rise)$/.test(a.animationName)) { a.currentTime = 0; a.play(); } }); }
+    catch (e) { p.classList.remove('nx-play'); void p.offsetWidth; p.classList.add('nx-play'); } };
   const _go = goTab;
   goTab = function (i) { const r = _go.apply(this, arguments); requestAnimationFrame(() => play(i)); return r; };
   setTimeout(() => play(T.tab), 60);
@@ -9989,13 +10110,14 @@ try { if (typeof publishRoster === 'function') publishRoster(); } catch (e) { /*
   const _go = goTab;
   goTab = function () {
     const r = _go.apply(this, arguments);
-    try {
-      const bar = document.querySelector('.ffnav'), pg = R.pages[T.tab]; if (!bar || !pg) return r;
+    // 1 Dec (speed): read the page in the next frame, not inside the tap (reading scrollTop here forced a full style pass)
+    requestAnimationFrame(() => { try {
+      const bar = document.querySelector('.ffnav'), pg = R.pages[T.tab]; if (!bar || !pg) return;
       const t = pg.querySelector('.tp-lt'), want = !!t && pg.scrollTop > 52 && !T.sheet && !T.push.length;
       if (t && bar.firstChild && bar.firstChild.textContent !== t.textContent) bar.firstChild.textContent = t.textContent;
       bar.classList.toggle('on', want);
       pg.dispatchEvent(new Event('scroll')); // ffhome.js re-reads the new page too, so its own "is it on" note stays right
-    } catch (e) { /* the bar stays as it was */ }
+    } catch (e) { /* the bar stays as it was */ } });
     return r;
   };
 })();
@@ -12208,17 +12330,7 @@ document.addEventListener('click', (e) => {
   m._d2t = setTimeout(() => { if (m.classList.contains('open')) { m.classList.remove('d2-pick'); return; } m.style.transition = 'none'; m.classList.remove('d2-pick'); void m.offsetWidth; m.style.transition = ''; }, 700);
 }, true);
 
-/* ---------- 1 Dec evening: "Bend while scrolling" is gone ----------
-   His phone (Redmi Note, Chrome) draws the bending lens as blue blocks while the page moves (17 Nov and again in his 1 Dec
-   screenshots), and it costs the graphics chip a full redraw of the bar on every picture. His 18:34 screenshot still said
-   bend:on although he had tried to switch it off. So the switch is removed and the bar always bends only when the page
-   stands still (the "Off" behaviour, safe on every phone). */
-try { localStorage.setItem('glass-live', '0'); } catch (e) { /* private mode */ }
-document.documentElement.classList.remove('g2-live');
-if (window.GlassBend && GlassBend.html) {
-  const _gb = GlassBend.html;
-  GlassBend.html = function () { return _gb.apply(this, arguments).replace(/<button class="gb-live" data-glasslive[\s\S]*?<\/button>/, ''); };
-}
+/* (1 Dec: 10.17 removed the "Bend while scrolling" switch; he wanted it back the same night, so it is back as it was.) */
 
 </script>
   <script>

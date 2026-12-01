@@ -254,13 +254,14 @@
   const _go = goTab;
   goTab = function () {
     const r = _go.apply(this, arguments);
-    try {
-      const bar = document.querySelector('.ffnav'), pg = R.pages[T.tab]; if (!bar || !pg) return r;
+    // 1 Dec (speed): read the page in the next frame, not inside the tap (reading scrollTop here forced a full style pass)
+    requestAnimationFrame(() => { try {
+      const bar = document.querySelector('.ffnav'), pg = R.pages[T.tab]; if (!bar || !pg) return;
       const t = pg.querySelector('.tp-lt'), want = !!t && pg.scrollTop > 52 && !T.sheet && !T.push.length;
       if (t && bar.firstChild && bar.firstChild.textContent !== t.textContent) bar.firstChild.textContent = t.textContent;
       bar.classList.toggle('on', want);
       pg.dispatchEvent(new Event('scroll')); // ffhome.js re-reads the new page too, so its own "is it on" note stays right
-    } catch (e) { /* the bar stays as it was */ }
+    } catch (e) { /* the bar stays as it was */ } });
     return r;
   };
 })();

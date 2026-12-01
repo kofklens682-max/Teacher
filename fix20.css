@@ -22,7 +22,17 @@ html .tp-push.f20-out{z-index:16;pointer-events:none}
 html .tp-viewport .tp-page.f20-cur.f20-sink,html .tp-push.f20-sink{transform:translate3d(0,10px,0) scale(.94) !important;border-radius:16px;transform-origin:50% 0}
 html .tp-push{transition:transform var(--t-slow,.45s) var(--ease,cubic-bezier(.32,.72,0,1)),border-radius .3s ease}
 /* a zoomed screen arrives whole: its cards do not rise one by one on top of the zoom */
-html .tp-push.f20-z :is(.nx-card,.nx-gcard,.nx-list,.nx-hero,.nx-w2,.nx-ghero,.nx-phead,.nx-tiles,.nx-course,.nx-sum,.nx-wg){animation:none !important}
+html .tp-push.f20-z .nx-card,
+html .tp-push.f20-z .nx-gcard,
+html .tp-push.f20-z .nx-list,
+html .tp-push.f20-z .nx-hero,
+html .tp-push.f20-z .nx-w2,
+html .tp-push.f20-z .nx-ghero,
+html .tp-push.f20-z .nx-phead,
+html .tp-push.f20-z .nx-tiles,
+html .tp-push.f20-z .nx-course,
+html .tp-push.f20-z .nx-sum,
+html .tp-push.f20-z .nx-wg{animation:none !important}
 /* "Not paid?" on a paid tick, and Remove on the student's payments */
 html .nx-tick.done.f20-un.f20-arm{min-width:128px;gap:6px;background:#FF3B30;color:#fff;border:0}
 html .nx-tick.done.f20-un.f20-arm span{max-width:100px;opacity:1}

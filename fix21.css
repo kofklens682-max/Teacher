@@ -34,9 +34,47 @@ html.f21-sh.f21-sh.f21-sh body #tp > .tp-tabs.tp-tabs.tp-tabs,html.f21-sh body #
 /* 5) No text is ever cut with "..." (the user: "make sure every single text is visible"; names were already a rule). Every place that
       ended a line with "..." now continues on the next line. Not changed: the segmented buttons, the file viewer's title bar and the two
       small Home tiles (they shrink the font to fit instead, js/birthday.js). */
-html :is(.nx-tx b,.nx-tx small,.nx-row>em.v,.nx-yr .n,.nx-gcard .gl>small,.nx-ghero .cl,.nx-lvbtn small,.nx-sum2 .gl span,.nx-tiles small,.nx-tiles:not(.four) b,.nx-wg .nm,.nx-gfrow b,.nx-wlist small,
-  .tp-media .tx span,.tp-lrow .tx span,.tp-lesrow2 .tx span,.hist .n,.tp-lrow .tx>span,.tp-prof b,.dr-main .tx>span,.dr-stu .tx>span,.dr-gt>b,.dr-gt .l,.dr-gt .f,.dr-byg .nm,.h2-ex .tx>span,.h2-og .nm,
-  .ffnx-r .tx span,.pm span,.un-row2 .tx>span,.hn-x small,.io-nm,.tp-hdr .tp-eyebrow,.ffup .tx b,.ffup .tx span,.tp-sh-h>b,.rt-n b,.f17-pie .gl span){white-space:normal !important;overflow:visible !important;text-overflow:clip !important;overflow-wrap:break-word}
+/* 1 Dec (speed): this was one "html :is(...)" list, tried on EVERY element of the app on every style pass (the costliest rule in the
+   app). Written out one by one, each part is only tried on its own kind of element. Same weight as before (padded with :not(._s)
+   and body), so nothing on screen changes. */
+html:not(._s) .nx-tx b,
+html:not(._s) .nx-tx small,
+html .nx-row>em.v,
+html body .nx-yr .n,
+html .nx-gcard .gl>small,
+html body .nx-ghero .cl,
+html:not(._s) .nx-lvbtn small,
+html .nx-sum2 .gl span,
+html:not(._s) .nx-tiles small,
+html .nx-tiles:not(.four) b,
+html body .nx-wg .nm,
+html:not(._s) .nx-gfrow b,
+html:not(._s) .nx-wlist small,
+html .tp-media .tx span,
+html .tp-lrow .tx span,
+html .tp-lesrow2 .tx span,
+html body .hist .n,
+html .tp-lrow .tx>span,
+html:not(._s) .tp-prof b,
+html .dr-main .tx>span,
+html .dr-stu .tx>span,
+html:not(._s) .dr-gt>b,
+html body .dr-gt .l,
+html body .dr-gt .f,
+html body .dr-byg .nm,
+html .h2-ex .tx>span,
+html body .h2-og .nm,
+html .ffnx-r .tx span,
+html:not(._s) .pm span,
+html .un-row2 .tx>span,
+html:not(._s) .hn-x small,
+html:not(._s) body .io-nm,
+html body .tp-hdr .tp-eyebrow,
+html .ffup .tx b,
+html .ffup .tx span,
+html:not(._s) .tp-sh-h>b,
+html:not(._s) .rt-n b,
+html .f17-pie .gl span{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;overflow-wrap:break-word}
 
 /* 6) Tighter, like iPhone (measured with Tests/teacher-gaps.js: the biggest empty bands were 37 px under a page's subtitle and
       22-27 px around the tiles and section titles). Now about 16 px everywhere; nothing touches. */
