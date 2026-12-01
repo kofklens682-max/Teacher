@@ -16,3 +16,15 @@ document.addEventListener('click', (e) => {
   clearTimeout(m._d2t);
   m._d2t = setTimeout(() => { if (m.classList.contains('open')) { m.classList.remove('d2-pick'); return; } m.style.transition = 'none'; m.classList.remove('d2-pick'); void m.offsetWidth; m.style.transition = ''; }, 700);
 }, true);
+
+/* ---------- 1 Dec evening: "Bend while scrolling" is gone ----------
+   His phone (Redmi Note, Chrome) draws the bending lens as blue blocks while the page moves (17 Nov and again in his 1 Dec
+   screenshots), and it costs the graphics chip a full redraw of the bar on every picture. His 18:34 screenshot still said
+   bend:on although he had tried to switch it off. So the switch is removed and the bar always bends only when the page
+   stands still (the "Off" behaviour, safe on every phone). */
+try { localStorage.setItem('glass-live', '0'); } catch (e) { /* private mode */ }
+document.documentElement.classList.remove('g2-live');
+if (window.GlassBend && GlassBend.html) {
+  const _gb = GlassBend.html;
+  GlassBend.html = function () { return _gb.apply(this, arguments).replace(/<button class="gb-live" data-glasslive[\s\S]*?<\/button>/, ''); };
+}
