@@ -10,7 +10,7 @@
   const BTN = 'button,[role="button"],[data-nxpush],[data-push],[data-sheet],[data-tab]';
   const ROW = '.nx-row,.tp-lrow,.nx-card,.nx-gcard,.nx-wg,.nx-hcard,.tp-wrow,.lb-row,.nx-orow,.bk,.tp-card2';
   let cur = null, x0 = 0, y0 = 0, down = null;
-  const anim = (el, to, ms, ease) => { try { el.animate([{ scale: getComputedStyle(el).scale === 'none' ? '1' : getComputedStyle(el).scale, opacity: getComputedStyle(el).opacity }, to], { duration: ms, easing: ease, fill: 'forwards' }); } catch (e) { /* old browser: no press look */ } };
+  const anim = (el, to, ms, ease) => { try { el.animate([to], { duration: ms, easing: ease, fill: 'forwards' }); } catch (e) { /* old browser: no press look */ } };
   const release = () => {
     const el = cur; cur = null; clearTimeout(down); if (!el) return;
     anim(el, { scale: '1', opacity: '1' }, 320, 'cubic-bezier(.32,1.25,.5,1)'); // a small spring back

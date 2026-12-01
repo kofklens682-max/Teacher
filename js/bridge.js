@@ -269,7 +269,8 @@ const oweLine = (g, st, L, n) => { const ms = L.rows.filter((r) => r.charge - r.
 const latestPaid = (sid) => S.pay.pays.reduce((m, p) => (p.sid === sid && p.m > m ? p.m : m), '');
 const unpayBtn = (g, st) => { const m = latestPaid(st.id); return m ? `<button class="pl-unpay" data-unarm="${st.id}|${g.id}|${m}" aria-label="${esc(st.name)}: not paid for ${ymName(m)}">Not paid</button>` : ''; };
 const HOW = '<p class="tp-small pm-how">Tap a month, then the green <b>Yes</b> = that month is paid. The tick, then <b>Yes, paid</b> = everything on the row is paid. Tap a name to see every month.</p>';
-const abc = (sts) => [...sts].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+const abcColl = new Intl.Collator(undefined, { sensitivity: 'base' }); // 1 Dec: built once (same order, much faster)
+const abc = (sts) => [...sts].sort((a, b) => abcColl.compare(a.name, b.name));
 
 /* ---------- the group's page: numbered lists, who has not paid and who paid ---------- */
 function sheetOweGrp(s) {

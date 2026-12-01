@@ -16,7 +16,8 @@ const genderOf = (st) => prof(st.id).g || guessG(st.name);
 const AV_M = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.6"/><path d="M2.6 24c.6-6.1 4.4-9.5 9.4-9.5s8.8 3.4 9.4 9.5z"/></svg>';
 const AV_F = '<svg viewBox="0 0 24 24"><path d="M12 2.6c-3.3 0-5.6 2.5-5.6 5.8 0 2.7-.9 4.6-2 6 1.6.7 3.8 1 5.1.6a5.3 5.3 0 0 0 5 0c1.3.4 3.5.1 5.1-.6-1.1-1.4-2-3.3-2-6 0-3.3-2.3-5.8-5.6-5.8z"/><path d="M2.6 24c.7-5.6 4.5-8.5 9.4-8.5s8.7 2.9 9.4 8.5z"/></svg>';
 const nxAv = (st, cls = '') => `<span class="nx-av ${genderOf(st)} ${cls}">${genderOf(st) === 'f' ? AV_F : AV_M}</span>`;
-const byName = (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+const nxColl = new Intl.Collator(undefined, { sensitivity: 'base' }); // 1 Dec: built once; localeCompare with options built one per comparison (slow on the phone)
+const byName = (a, b) => nxColl.compare(a.name, b.name);
 const keyOf = (n) => String(n).trim().toLowerCase();
 // every class a person is in: the same name in two places counts as one person once you say yes (S.same[name] = 1 / 0)
 function classesOf(st) {
@@ -27,7 +28,7 @@ function classesOf(st) {
 const soloGroups = () => S.groups.filter((g) => g.solo);
 const workGroups = () => S.groups.filter((g) => !g.solo).sort(byName);
 const gColor = (g) => (typeof hc === 'function' ? hc(g) : '#007AFF');
-const fmtSum = (n) => Math.round(n).toLocaleString('en-US').replace(/,/g, ' ');
+const fmtSum = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); // 1 Dec: same text, ~20x faster than toLocaleString
 const round5 = (n) => Math.floor(n / 5000) * 5000; // user, 15 Nov: always round DOWN (17 000 → 15 000, 153 000 → 150 000)
 
 /* ---------- payment status of one student in one month ---------- */

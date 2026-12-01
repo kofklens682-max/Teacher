@@ -21,16 +21,17 @@
   window.addEventListener('storage', bump); // Budget wrote a payment
   document.addEventListener('visibilitychange', bump);
   window.d1Bump = bump;
+  let minFor = -2; // which page the minute counts for (set by renderPage)
   const keyNow = () => {
     let t = '', n = '';
     try { t = JSON.stringify(T, (k, v) => (k === 'push' || k === 'sheet' || k === 'tab' ? undefined : v)); } catch (e) { t = String(Math.random()); }
     try { n = typeof NX === 'object' ? JSON.stringify(NX) : ''; } catch (e) { n = String(Math.random()); }
-    return ver + '|' + Math.floor(Date.now() / 60000) + '|' + (typeof TODAY !== 'undefined' ? +TODAY : '') + '|' + t + '|' + n;
+    return ver + '|' + (minFor === -2 || minFor === T.tab ? Math.floor(Date.now() / 60000) : '') + '|' + (typeof TODAY !== 'undefined' ? +TODAY : '') + '|' + t + '|' + n;
   };
   const built = {}; // page index -> key it was built with
   const _rp = renderPage;
   renderPage = function (i) { // eslint-disable-line no-global-assign
-    const k = keyNow();
+    minFor = i; const k = keyNow(); minFor = -2;
     if (built[i] === k && R && R.pages && R.pages[i] && R.pages[i].childElementCount) { if (R.stale) R.stale.delete(i); return; }
     built[i] = k;
     return _rp.apply(this, arguments);
