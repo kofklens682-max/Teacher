@@ -172,14 +172,14 @@ document.addEventListener('click', (e) => {
         const L = ledger(x, s, cur), owed = L.rows.filter((r) => r.charge - r.covered > 0), single = x.solo ? isSingle(x, cur) : isSingle(x);
         const price = typeof f19PriceAt === 'function' ? f19PriceAt(x, s, cur) : 0, last = L.mine && L.mine.length ? L.mine[L.mine.length - 1] : null;
         const name = x.solo ? 'Individual · ' + LVNAME(x.lvl) : x.name, col = x.solo ? '#A2845E' : gColor(x);
-        const big = L.debt > 0 ? `Owes ${fmtSum(L.debt)} so'm` : L.credit > 0 ? `Paid ahead · ${fmtSum(L.credit)}` : 'All paid';
+        const big = L.debt > 0 ? `<em class="d1-cap">Owes</em>${fmtSum(L.debt)}<u> so'm</u>` : L.credit > 0 ? `<em class="d1-cap">Paid ahead</em>${fmtSum(L.credit)}<u> so'm</u>` : 'All paid';
         const small = L.debt > 0 ? `${owed.map((r) => mon(r.m)).join(', ')} · ${fmtSum(price)} a ${single ? 'lesson' : 'month'}` : `${fmtSum(price)} a ${single ? 'lesson' : 'month'}${last && last.date ? ' · last paid ' + +last.date.slice(8, 10) + ' ' + mon(last.date.slice(0, 7)) : ''}`;
         // the class card gives its bills to the money card and loses its own owe line + Pay button
         const card = [...inner.querySelectorAll('.nx-card')].find((c) => c.querySelector(`[data-nxpay="${x.id}|${s.id}"]`));
         let bills = '';
         if (card) { card.querySelectorAll('.r30-bill').forEach((b) => { bills += b.outerHTML; b.remove(); }); card.querySelectorAll('.nx-owe,.nx-ok').forEach((p) => p.remove()); const pb = card.querySelector(`button.nx-btn[data-nxpay="${x.id}|${s.id}"]`); if (pb) pb.remove(); }
         return `<div class="r30-money ${L.debt > 0 ? 'no' : 'ok'}"><div class="r30-mt"><span class="r30-cls"><i style="background:${col}"></i>${esc(name)}</span></div>
-          <div class="r30-mm"><div><b>${L.debt > 0 ? '' : ic('Check')}${big}</b><small>${esc(small)}</small></div><button class="r30-pay big" data-nxpay="${x.id}|${s.id}">Pay</button></div>${bills}</div>`;
+          <div class="r30-mm"><div class="d1-amt"><b>${L.debt > 0 ? '' : ic('Check')}${big}</b><small>${esc(small)}</small></div><button class="r30-pay big" data-nxpay="${x.id}|${s.id}">Pay</button></div>${bills}</div>`;
       }).join('');
       if (money) head.insertAdjacentHTML('afterend', money);
       // 6. details + facts go below the payments

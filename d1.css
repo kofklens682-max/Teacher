@@ -1,0 +1,42 @@
+/* 1 Dec 2026 round. Loaded last. See js/d1.js. */
+
+/* Tab bar under a pop-up: its blur is switched off for speed (fix21.css), which left it SEE-THROUGH (his screenshot: the blue week
+   tiles showed through the bar while the + pop-up opened and for ~0.5 s after it closed). Now it is a near-solid white instead,
+   the same brightness as the glass, so switching the blur off / on cannot be seen. */
+html.f21-sh body #tp > .tp-tabs.tp-tabs.tp-tabs{background:rgba(250,250,252,.95) !important}
+html body #tp > .tp-tabs.tp-tabs{transition:transform .45s var(--spring),background-color .4s ease !important}
+
+/* ---------- the + menu (like the month picker: white glass panel, opens from the button upwards) ---------- */
+.d1-shade{position:absolute;inset:0;z-index:40;display:none}
+.d1-shade.on{display:block}
+#tp > .d1-plus{position:absolute;z-index:41;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);width:236px;padding:6px;border-radius:20px;
+  background:rgba(255,255,255,.96);border:.5px solid rgba(15,30,60,.1);box-shadow:0 18px 44px -12px rgba(20,40,80,.38),0 2px 8px rgba(20,40,80,.08);
+  opacity:0;visibility:hidden;transform:translateY(14px);clip-path:inset(100% -40px -40px -40px round 20px);
+  transition:clip-path .34s cubic-bezier(.4,0,.6,1),transform .34s cubic-bezier(.4,0,.6,1),opacity .2s ease .14s,visibility 0s .34s}
+#tp > .d1-plus.open{opacity:1;visibility:visible;transform:none;clip-path:inset(-40px round 20px);
+  transition:clip-path .42s cubic-bezier(.4,0,.2,1),transform .42s cubic-bezier(.4,0,.2,1),opacity .14s ease,visibility 0s}
+.d1-plus button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 10px 10px 12px;border:0;border-radius:13px;background:none;
+  font:600 16px/1.2 inherit;font-family:inherit;color:#000;text-align:left;cursor:pointer}
+.d1-plus button:active{background:rgba(120,120,128,.14)}
+.d1-plus button i{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--c)}
+.d1-plus button i svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.2}
+.d1-plus hr{border:0;height:.5px;background:rgba(60,60,67,.2);margin:5px 10px}
+/* the + turns into x while the menu is open */
+html body #tp > .tp-fab svg{transition:transform .34s cubic-bezier(.4,0,.2,1)}
+html body #tp > .tp-fab.d1-x svg{transform:rotate(45deg)}
+
+/* ---------- Pay pop-up: "Didn't study in Sep" ---------- */
+.d1-skip{display:flex;align-items:center;gap:12px;width:100%;margin:2px 0 12px;padding:11px 14px;border:0;border-radius:14px;background:rgba(120,120,128,.12);
+  color:#000;font:600 15px/1.25 inherit;font-family:inherit;text-align:left;cursor:pointer}
+.d1-skip:active{opacity:.6}
+.d1-skip svg{flex:none;width:22px;height:22px;stroke:#FF3B30;fill:none;stroke-width:2}
+.d1-skip span{display:flex;flex-direction:column;gap:2px}
+.d1-skip small{font-size:13px;font-weight:500;color:#8E8E93}
+
+/* ---------- student page money card: the amount never runs under the Pay button (his Doniyor screenshot) ----------
+   iPhone way: a small caption "OWES" over the number, "so'm" smaller, and the number shrinks a little on narrow phones. */
+html body .r30-mm .d1-amt{flex:1 1 auto;min-width:0}
+html body .r30-mm .d1-amt b{display:block;white-space:nowrap;font-size:min(26px,7vw);line-height:1.1;letter-spacing:-.02em}
+html body .r30-mm .d1-amt b svg{display:inline-block;vertical-align:-3px;margin-right:4px}
+.r30-mm .d1-cap{display:block;font-style:normal;font-size:12.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;margin-bottom:3px;opacity:.85}
+.r30-mm .d1-amt u{text-decoration:none;font-size:.62em;font-weight:600}

@@ -3220,6 +3220,51 @@ html body .r30-pkbtns .r30-wbtn{justify-content:flex-start;min-width:0;width:100
 html:root,html.glass{--ease:cubic-bezier(.32,.72,0,1);--ease-spring:cubic-bezier(.34,1.18,.64,1);--spring:cubic-bezier(.34,1.18,.64,1);--spring-soft:cubic-bezier(.34,1.12,.64,1)}
 
 </style>
+<style data-src="d1.css">
+/* 1 Dec 2026 round. Loaded last. See js/d1.js. */
+
+/* Tab bar under a pop-up: its blur is switched off for speed (fix21.css), which left it SEE-THROUGH (his screenshot: the blue week
+   tiles showed through the bar while the + pop-up opened and for ~0.5 s after it closed). Now it is a near-solid white instead,
+   the same brightness as the glass, so switching the blur off / on cannot be seen. */
+html.f21-sh body #tp > .tp-tabs.tp-tabs.tp-tabs{background:rgba(250,250,252,.95) !important}
+html body #tp > .tp-tabs.tp-tabs{transition:transform .45s var(--spring),background-color .4s ease !important}
+
+/* ---------- the + menu (like the month picker: white glass panel, opens from the button upwards) ---------- */
+.d1-shade{position:absolute;inset:0;z-index:40;display:none}
+.d1-shade.on{display:block}
+#tp > .d1-plus{position:absolute;z-index:41;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);width:236px;padding:6px;border-radius:20px;
+  background:rgba(255,255,255,.96);border:.5px solid rgba(15,30,60,.1);box-shadow:0 18px 44px -12px rgba(20,40,80,.38),0 2px 8px rgba(20,40,80,.08);
+  opacity:0;visibility:hidden;transform:translateY(14px);clip-path:inset(100% -40px -40px -40px round 20px);
+  transition:clip-path .34s cubic-bezier(.4,0,.6,1),transform .34s cubic-bezier(.4,0,.6,1),opacity .2s ease .14s,visibility 0s .34s}
+#tp > .d1-plus.open{opacity:1;visibility:visible;transform:none;clip-path:inset(-40px round 20px);
+  transition:clip-path .42s cubic-bezier(.4,0,.2,1),transform .42s cubic-bezier(.4,0,.2,1),opacity .14s ease,visibility 0s}
+.d1-plus button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 10px 10px 12px;border:0;border-radius:13px;background:none;
+  font:600 16px/1.2 inherit;font-family:inherit;color:#000;text-align:left;cursor:pointer}
+.d1-plus button:active{background:rgba(120,120,128,.14)}
+.d1-plus button i{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--c)}
+.d1-plus button i svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.2}
+.d1-plus hr{border:0;height:.5px;background:rgba(60,60,67,.2);margin:5px 10px}
+/* the + turns into x while the menu is open */
+html body #tp > .tp-fab svg{transition:transform .34s cubic-bezier(.4,0,.2,1)}
+html body #tp > .tp-fab.d1-x svg{transform:rotate(45deg)}
+
+/* ---------- Pay pop-up: "Didn't study in Sep" ---------- */
+.d1-skip{display:flex;align-items:center;gap:12px;width:100%;margin:2px 0 12px;padding:11px 14px;border:0;border-radius:14px;background:rgba(120,120,128,.12);
+  color:#000;font:600 15px/1.25 inherit;font-family:inherit;text-align:left;cursor:pointer}
+.d1-skip:active{opacity:.6}
+.d1-skip svg{flex:none;width:22px;height:22px;stroke:#FF3B30;fill:none;stroke-width:2}
+.d1-skip span{display:flex;flex-direction:column;gap:2px}
+.d1-skip small{font-size:13px;font-weight:500;color:#8E8E93}
+
+/* ---------- student page money card: the amount never runs under the Pay button (his Doniyor screenshot) ----------
+   iPhone way: a small caption "OWES" over the number, "so'm" smaller, and the number shrinks a little on narrow phones. */
+html body .r30-mm .d1-amt{flex:1 1 auto;min-width:0}
+html body .r30-mm .d1-amt b{display:block;white-space:nowrap;font-size:min(26px,7vw);line-height:1.1;letter-spacing:-.02em}
+html body .r30-mm .d1-amt b svg{display:inline-block;vertical-align:-3px;margin-right:4px}
+.r30-mm .d1-cap{display:block;font-style:normal;font-size:12.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;margin-bottom:3px;opacity:.85}
+.r30-mm .d1-amt u{text-decoration:none;font-size:.62em;font-weight:600}
+
+</style>
   <script>try { screen.orientation.lock('portrait-primary').catch(function () {}); } catch (e) {}</script>
 </head>
 <body>
@@ -5220,7 +5265,7 @@ document.addEventListener('DOMContentLoaded', () => { if (typeof SHEETS !== 'und
 /* The teacher app: Home (group tiles) · Units (the course) · Attendance ("everyone is here, tap who isn't") · Books.
    Built from the model the user approved in the Teen Course Plan page. C = the course (data/course.js), S = your data (store.js). */
 
-const VERSION_LABEL = 'Teacher 10.13';
+const VERSION_LABEL = 'Teacher 10.14';
 const GRAD = { A1: ['#34C759', '#248A3D'], A2: ['#32ADE6', '#007AFF'], B1: ['#5856D6', '#5856D6'], 'B1+': ['#5856D6', '#5856D6'], B2: ['#AF52DE', '#8944AB'], I1: ['#FF2D55', '#FF2D55'], I2: ['#FF9500', '#FF3B30'], IT: ['#FF3B30', '#D30F45'], K2: ['#FF9500', '#FF2D55'], K3: ['#00C7BE', '#0C817B'], K4: ['#32ADE6', '#0071A4'], K5: ['#AF52DE', '#8944AB'], own: ['#FF9500', '#FF9500'] };
 const TOPIC = ['#34C759', '#248A3D', '#FF9500', '#FF2D55', '#32ADE6', '#007AFF', '#5856D6', '#5856D6', '#FF9500', '#FF3B30', '#5856D6', '#5856D6', '#00C7BE', '#0C817B', '#32ADE6', '#0071A4', '#FF9500', '#FF9500'];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -11391,14 +11436,14 @@ document.addEventListener('click', (e) => {
         const L = ledger(x, s, cur), owed = L.rows.filter((r) => r.charge - r.covered > 0), single = x.solo ? isSingle(x, cur) : isSingle(x);
         const price = typeof f19PriceAt === 'function' ? f19PriceAt(x, s, cur) : 0, last = L.mine && L.mine.length ? L.mine[L.mine.length - 1] : null;
         const name = x.solo ? 'Individual · ' + LVNAME(x.lvl) : x.name, col = x.solo ? '#A2845E' : gColor(x);
-        const big = L.debt > 0 ? `Owes ${fmtSum(L.debt)} so'm` : L.credit > 0 ? `Paid ahead · ${fmtSum(L.credit)}` : 'All paid';
+        const big = L.debt > 0 ? `<em class="d1-cap">Owes</em>${fmtSum(L.debt)}<u> so'm</u>` : L.credit > 0 ? `<em class="d1-cap">Paid ahead</em>${fmtSum(L.credit)}<u> so'm</u>` : 'All paid';
         const small = L.debt > 0 ? `${owed.map((r) => mon(r.m)).join(', ')} · ${fmtSum(price)} a ${single ? 'lesson' : 'month'}` : `${fmtSum(price)} a ${single ? 'lesson' : 'month'}${last && last.date ? ' · last paid ' + +last.date.slice(8, 10) + ' ' + mon(last.date.slice(0, 7)) : ''}`;
         // the class card gives its bills to the money card and loses its own owe line + Pay button
         const card = [...inner.querySelectorAll('.nx-card')].find((c) => c.querySelector(`[data-nxpay="${x.id}|${s.id}"]`));
         let bills = '';
         if (card) { card.querySelectorAll('.r30-bill').forEach((b) => { bills += b.outerHTML; b.remove(); }); card.querySelectorAll('.nx-owe,.nx-ok').forEach((p) => p.remove()); const pb = card.querySelector(`button.nx-btn[data-nxpay="${x.id}|${s.id}"]`); if (pb) pb.remove(); }
         return `<div class="r30-money ${L.debt > 0 ? 'no' : 'ok'}"><div class="r30-mt"><span class="r30-cls"><i style="background:${col}"></i>${esc(name)}</span></div>
-          <div class="r30-mm"><div><b>${L.debt > 0 ? '' : ic('Check')}${big}</b><small>${esc(small)}</small></div><button class="r30-pay big" data-nxpay="${x.id}|${s.id}">Pay</button></div>${bills}</div>`;
+          <div class="r30-mm"><div class="d1-amt"><b>${L.debt > 0 ? '' : ic('Check')}${big}</b><small>${esc(small)}</small></div><button class="r30-pay big" data-nxpay="${x.id}|${s.id}">Pay</button></div>${bills}</div>`;
       }).join('');
       if (money) head.insertAdjacentHTML('afterend', money);
       // 6. details + facts go below the payments
@@ -11953,6 +11998,135 @@ NX.wkOpen = false;
   PAGES[1] = function () {
     return p1.apply(this, arguments).replace(/<button class="r30-pay" data-nxpush="r30cls" data-g="([^"]+)">/g, (m, id) => { const g = gById(id); return g ? `<button class="r30-pay" ${openLessonAttr(g)}>` : m; });
   };
+}
+
+</script>
+<script data-src="js/d1.js">
+'use strict';
+/* 1 Dec 2026 round (his phone screenshots of 10.13). Loaded LAST.
+   1. Speed: a tab page is built again only when something it shows has changed.
+   2. Pay pop-up: "Didn't study in <month>" = nothing to pay for that month (his September problem).
+   3. The + button opens a small glass menu above it (like the month picker), not a full pop-up. */
+
+/* ---------- 1. speed: no rebuilding of pages that did not change ----------
+   Measured (desktop, sample data): opening one student page rebuilt Home, Units, Students, Payments and Library again
+   (the catch-up draw 0.5 s after the slide + one page per idle turn) and Home replayed its 10 card animations under the
+   student page. Going back did it all again. On the phone with 25-student classes this is the stutter the Speed meter shows.
+   Now every page remembers the "state" it was built from: the saved data (any write to storage, here or in Budget), the
+   screen choices (T without the open screens / pop-up, NX), the day and the minute. Same state = the page is left as it is. */
+{
+  let ver = 0;
+  const bump = () => { ver++; };
+  try {
+    const P = Storage.prototype, si = P.setItem, ri = P.removeItem;
+    P.setItem = function () { bump(); return si.apply(this, arguments); };
+    P.removeItem = function () { bump(); return ri.apply(this, arguments); };
+  } catch (e) { /* storage blocked: every draw rebuilds, as before */ }
+  window.addEventListener('storage', bump); // Budget wrote a payment
+  document.addEventListener('visibilitychange', bump);
+  window.d1Bump = bump;
+  const keyNow = () => {
+    let t = '', n = '';
+    try { t = JSON.stringify(T, (k, v) => (k === 'push' || k === 'sheet' || k === 'tab' ? undefined : v)); } catch (e) { t = String(Math.random()); }
+    try { n = typeof NX === 'object' ? JSON.stringify(NX) : ''; } catch (e) { n = String(Math.random()); }
+    return ver + '|' + Math.floor(Date.now() / 60000) + '|' + (typeof TODAY !== 'undefined' ? +TODAY : '') + '|' + t + '|' + n;
+  };
+  const built = {}; // page index -> key it was built with
+  const _rp = renderPage;
+  renderPage = function (i) { // eslint-disable-line no-global-assign
+    const k = keyNow();
+    if (built[i] === k && R && R.pages && R.pages[i] && R.pages[i].childElementCount) { if (R.stale) R.stale.delete(i); return; }
+    built[i] = k;
+    return _rp.apply(this, arguments);
+  };
+  // The screen on top (student page, lesson...) was built a second time 0.5 s after it slid in = right at the end of the slide.
+  // Same state = keep the first build (the screen's own choices are part of the state).
+  const scKey = (sc) => { try { return JSON.stringify(sc, (k, v) => (k && k[0] === '_' ? undefined : v)); } catch (e) { return String(Math.random()); } };
+  Object.keys(PUSH).forEach((name) => {
+    const f = PUSH[name]; if (typeof f !== 'function') return;
+    PUSH[name] = function (sc) {
+      if (!sc || typeof sc !== 'object') return f.apply(this, arguments);
+      const k = keyNow() + '#' + scKey(sc);
+      if (sc._d1k === k && typeof sc._d1h === 'string') return sc._d1h;
+      const h = f.apply(this, arguments); sc._d1k = k; sc._d1h = h; return h;
+    };
+  });
+}
+
+/* ---------- 2. "Didn't study" on the Pay pop-up ----------
+   He: a student did not come in September, the app still counts September, and clearing the amount does not help.
+   Cause: the Pay pop-up only records money (0 is refused: "Type the amount first"); nothing could say "no lessons that month".
+   Now: under the months, a grey button "Didn't study in Sep" sets that month's own price to 0 (the same S.pay.sfee the
+   month editor uses), so Home, Payments, Owe 2+, the student page and Budget all stop counting it. Undo 8 s. */
+{
+  const _pay = SHEETS.nxpay;
+  SHEETS.nxpay = function (s) {
+    const h = _pay.apply(this, arguments);
+    const g = gById(s.g), st = g && stuOf(g, s.sid); if (!st || isSingle(g)) return h; // by the lesson: no lessons = nothing to pay already
+    const cur = ymOf(TODAY), ms = (s.months || []).filter((m) => m <= cur).sort(); if (!ms.length) return h;
+    const btn = `<button class="d1-skip" data-d1skip>${ic('CalendarX2')}<span>Didn't study in ${ms.map((m) => SHORT(m)).join(' + ')}<small>Nothing to pay for ${ms.length > 1 ? 'these months' : 'this month'}</small></span></button>`;
+    return h.replace('<button class="nx-btn big" data-nxapprove', btn + '<button class="nx-btn big" data-nxapprove');
+  };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-d1skip]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const s = T.sheet, g = s && gById(s.g), st = g && stuOf(g, s.sid); if (!st) return;
+    const cur = ymOf(TODAY), ms = (s.months || []).filter((m) => m <= cur);
+    const was = {}; S.pay.sfee = S.pay.sfee || {};
+    ms.forEach((m) => { const k = st.id + '|' + m; was[k] = S.pay.sfee[k]; S.pay.sfee[k] = 0; });
+    save(); closeSheetNow(); draw();
+    payToast(`${st.name} · ${ms.map((m) => SHORT(m)).join(' + ')} · didn't study, nothing to pay`, () => {
+      Object.keys(was).forEach((k) => { if (was[k] == null) delete S.pay.sfee[k]; else S.pay.sfee[k] = was[k]; }); save(); draw();
+    });
+  }, true);
+}
+
+/* ---------- 3. + = a small glass menu above the button ----------
+   He: "when I click on it I won't see a full page, just something like the December 2026 [month picker], a shortcut".
+   The same rows as the old Quick actions pop-up; each row opens the same thing it opened before. */
+{
+  const ITEMS = [
+    ['data-sheet="nxwho"', 'Wallet', '#34C759', 'Pay'],
+    ['data-sheet="nxadd"', 'UserPlus', '#007AFF', 'Add a student'],
+    ['data-sheet="group"', 'Users', '#5856D6', 'New group'],
+    null,
+    ['data-sheet="nxless" data-kind="cancel"', 'CalendarX2', '#FF3B30', 'Cancel a lesson'],
+    ['data-sheet="nxless" data-kind="move"', 'Clock', '#FF9500', 'Move a lesson'],
+    ['data-sheet="nxless" data-kind="extra"', 'Plus', '#AF52DE', 'Extra lesson'],
+    ['data-sheet="breaks"', 'Sun', '#FFCC00', 'Break or holiday'],
+  ];
+  let menu = null, shade = null;
+  const build = () => {
+    const tp = document.getElementById('tp'); if (!tp) return null;
+    shade = document.createElement('div'); shade.className = 'd1-shade';
+    menu = document.createElement('div'); menu.className = 'd1-plus'; menu.setAttribute('role', 'menu');
+    menu.innerHTML = ITEMS.map((x) => (x ? `<button ${x[0]} role="menuitem"><span>${x[3]}</span><i style="--c:${x[2]}">${ic(x[1])}</i></button>` : '<hr>')).join('');
+    tp.appendChild(shade); tp.appendChild(menu);
+    shade.addEventListener('click', close);
+    menu.addEventListener('click', (e) => { if (e.target.closest('button')) setTimeout(close, 0); }); // the app opens the sheet, the menu folds away
+    return menu;
+  };
+  const isOpen = () => !!(menu && menu.classList.contains('open'));
+  function open() {
+    if (!menu || !menu.isConnected) build(); if (!menu) return;
+    document.documentElement.classList.add('d1-pl');
+    menu.classList.add('open'); shade.classList.add('on'); fab(true);
+  }
+  function close() {
+    if (!isOpen()) return;
+    menu.classList.remove('open'); shade.classList.remove('on'); fab(false);
+    setTimeout(() => { if (!isOpen()) document.documentElement.classList.remove('d1-pl'); }, 360);
+  }
+  const fab = (on) => { const f = document.querySelector('.tp-fab'); if (f) f.classList.toggle('d1-x', on); };
+  document.addEventListener('click', (e) => {
+    const f = e.target.closest && e.target.closest('.tp-fab'); if (!f) return;
+    e.preventDefault(); e.stopPropagation();
+    if (isOpen()) close(); else open();
+  }, true);
+  window.addEventListener('popstate', close);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  // a tab change or a pop-up from elsewhere closes it
+  document.addEventListener('click', (e) => { if (isOpen() && e.target.closest && e.target.closest('.tp-tabs')) close(); }, true);
 }
 
 </script>
