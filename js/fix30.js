@@ -124,34 +124,7 @@ document.addEventListener('click', (e) => {
   save(); draw();
 }, true);
 
-/* ---------- 6. Student page: a discount saved on a month is shown, and can be taken off (30 Nov, his phone) ----------
-   "Why is it 900 000 a month and he owes 600 000?" - a 300 000 discount was saved on November by the Payment sheet. Now the card says so. */
-{
-  const sp0 = PUSH.sprof;
-  PUSH.sprof = function (f) {
-    let h = sp0.apply(this, arguments);
-    try {
-      const g = gById(f.g), st = g && stuOf(g, f.sid); if (!st) return h;
-      const cur = ymOf(TODAY);
-      classesOf(st).all.forEach(({ g: x, st: s }) => {
-        if (!hasFee(x)) return;
-        const lines = [-5, -4, -3, -2, -1, 0, 1].map((k) => ymAdd(cur, k)).map((m) => ({ m, d: (S.pay.sdisc || {})[s.id + '|' + m] || 0 })).filter((r) => r.d > 0).map((r) => {
-          const c = chargeOf(x, s, r.m);
-          return `<div class="f30-disc"><span><b>${MONTHS[+r.m.slice(5) - 1]}</b> · <i>${fmtSum(c + r.d)}</i> − <i>${fmtSum(r.d)}</i> discount = <i class="t">${fmtSum(c)} so'm</i></span><button class="tp-pill" data-f30undisc="${s.id}|${r.m}|${x.id}">Remove discount</button></div>`;
-        }).join('');
-        if (lines) h = h.replace(`<button class="nx-btn" data-nxpay="${x.id}|${s.id}">`, (m0) => lines + m0);
-      });
-    } catch (e) { /* the page stays as it was */ }
-    return h;
-  };
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest && e.target.closest('[data-f30undisc]'); if (!b) return;
-    e.preventDefault(); e.stopPropagation();
-    const [sid, m, gid] = b.dataset.f30undisc.split('|'), k = sid + '|' + m, was = (S.pay.sdisc || {})[k], g = gById(gid), st = g && stuOf(g, sid); if (was == null) return;
-    delete S.pay.sdisc[k]; save(); draw();
-    payToast(`${st ? st.name + ' · ' : ''}${MONTHS[+m.slice(5) - 1]}: discount removed · ${fmtSum(g && st ? chargeOf(g, st, m) : 0)} so'm`, () => { S.pay.sdisc[k] = was; save(); draw(); });
-  }, true);
-}
+/* (block 6, the discount lines on the student page, removed 1 Dec 2026: r30.js always deleted them again; the bill shows the discount) */
 
 /* ---------- 4. Student page: how an individual pays, month by month ---------- */
 {

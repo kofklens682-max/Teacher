@@ -1,0 +1,25 @@
+/* Teacher 10.20 (2 Dec 2026): the app-icon look for Courses and Settings, and the group picture chooser (js/art2.js). */
+/* app-icon tiles: shown at full size, a soft shadow like an icon on the iPhone home screen */
+html body .art-t[data-art="beginner"] > svg, html body .art-t[data-art="elementary"] > svg, html body .art-t[data-art="preint"] > svg, html body .art-t[data-art="inter"] > svg,
+html body .art-t[data-art="upper"] > svg, html body .art-t[data-art="ielts"] > svg, html body .art-t[data-art="ielts7"] > svg, html body .art-t[data-art="turbo"] > svg,
+html body .art-t[data-art="account"] > svg, html body .art-t[data-art="home"] > svg, html body .art-t[data-art="lessons"] > svg, html body .art-t[data-art="students"] > svg,
+html body .art-t[data-art="payments"] > svg, html body .art-t[data-art="look"] > svg, html body .art-t[data-art="backup"] > svg, html body .art-t[data-art="about"] > svg {
+  transform: scale(1.08); filter: drop-shadow(0 2px 4px rgba(0,0,0,.16));
+}
+/* a group's picture can be tapped: a tiny pencil shows that */
+html body .nx-tile.a2-pick { position: relative; cursor: pointer; }
+html body .nx-tile.a2-pick::after { content: ""; position: absolute; right: -5px; bottom: -4px; width: 14px; height: 14px; border-radius: 50%;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z'/%3E%3C/svg%3E") center / 8px no-repeat;
+  box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+/* the chooser */
+html body .a2-note { margin: 2px 4px 14px; font-size: 14px; color: #8E8E93; line-height: 1.4; }
+html body .a2-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+html body .a2-opt { border: 0; background: #fff; border-radius: 18px; padding: 12px 4px 9px; display: flex; flex-direction: column; align-items: center; gap: 6px; font: inherit; color: #1C1C1E;
+  box-shadow: 0 1px 2px rgba(0,0,0,.05); transition: transform .2s cubic-bezier(.3,1.4,.5,1), box-shadow .2s; }
+html body .a2-opt > span { width: 44px; height: 44px; display: block; }
+html body .a2-opt > span svg { width: 44px; height: 44px; display: block; filter: drop-shadow(0 1.5px 2.5px rgba(0,0,0,.12)); }
+html body .a2-opt small { font-size: 12px; font-weight: 600; color: #8E8E93; }
+html body .a2-opt.on { box-shadow: 0 0 0 2.5px #007AFF, 0 4px 12px -4px rgba(0,122,255,.45); }
+html body .a2-opt.on small { color: #007AFF; }
+html body .a2-opt:active { transform: scale(.94); }
+html.dark body .a2-opt { background: #2C2C2E; color: #fff; }

@@ -3070,10 +3070,6 @@ html body .f20-bday .f20-none small{display:block;margin-top:4px;opacity:.75}
 .f30-tick.on{background:#34C759;border-color:#34C759}
 .f30-day[disabled] .f30-tick{visibility:hidden;width:0;border:0}
 .f30-day small.f30ok{color:#248A3D;background:none}.f30-day small.f30no{color:#FF3B30;background:none}
-.f30-disc{margin:2px 0 10px;padding:10px 12px;border-radius:14px;background:rgba(255,149,0,.12);font-size:14px;line-height:1.45;color:#1C1C1E}
-.f30-disc span{display:block}
-.f30-disc i{font-style:normal;white-space:nowrap}.f30-disc i.t{font-weight:700}
-.f30-disc .tp-pill{display:inline-flex;margin-top:8px;white-space:nowrap}
 
 </style>
 <style data-src="r30.css">
@@ -3399,6 +3395,249 @@ html body .r30-mm .d1-amt b svg{display:inline-block;vertical-align:-3px;margin-
 /* Speed meter: the line about the screen speed */
 .r30-mpanel .r30-hz{color:#FF9500;font-weight:600}
 .r30-mpanel .r30-hz.ok{color:#34C759}
+
+</style>
+<style data-src="d3.css">
+/* Teacher 10.20 (1 Dec 2026 night): screens on top (student, class, birthdays...) open faster on the phone.
+   Parts of a screen that are below the bottom edge are built only when you scroll near them
+   (the student page is ~2160 px tall, the phone shows ~800 px). Measured on a 4x slowed CPU:
+   tap 104 -> 55 ms, first picture 145 -> 91 ms. Looks the same. */
+html body .tp-push .tp-inner > :nth-child(n+4) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
+}
+
+</style>
+<style data-src="home3.css">
+/* Teacher 10.20 (1 Dec 2026 night): the new Home ("your mix", option D). Code: js/home3.js.
+   Every rule starts with "html body" so it wins over the older layers. */
+
+/* ---------- 1) class card ---------- */
+html body .nx-hero .nx-hcard.h3 {
+  padding: 15px 15px 15px 17px; gap: 0; justify-content: flex-start; overflow: hidden; text-align: left;
+  background-color: var(--c) !important;
+  background-image: radial-gradient(120% 90% at 100% 0%, rgba(255,255,255,.34), rgba(255,255,255,0) 55%),
+                    radial-gradient(80% 70% at 0% 100%, rgba(255,230,180,.22), rgba(255,255,255,0) 70%),
+                    linear-gradient(160deg, color-mix(in srgb, var(--c) 78%, #fff) 0%, var(--c) 48%, color-mix(in srgb, var(--c) 88%, #000) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 16px 30px -16px color-mix(in srgb, var(--c) 80%, transparent) !important;
+  border-radius: 30px !important;
+}
+html body .nx-hero .nx-hcard.h3::before { display: none; }
+html body .nx-hcard.h3 > * { position: relative; }
+html body .nx-hcard.h3 .h3-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 22px; }
+html body .nx-hcard.h3 .h3-when { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; opacity: .95; white-space: nowrap; }
+html body .nx-hcard.h3 .h3-when svg { width: 15px; height: 15px; stroke-width: 2.4; flex: none; }
+html body .nx-hcard.h3 .h3-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; background: rgba(255,255,255,.24); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+html body .nx-hcard.h3 .h3-pill svg { width: 12px; height: 12px; stroke-width: 3; }
+html body .nx-hcard.h3 .h3-pill.ok { background: #fff; color: #248A3D; padding: 3px 10px 3px 3px; gap: 6px; box-shadow: 0 3px 10px -4px rgba(0,0,0,.25); }
+html body .nx-hcard.h3 .h3-pill.ok i { width: 18px; height: 18px; border-radius: 50%; background: #34C759; color: #fff; display: grid; place-items: center; }
+html body .nx-hcard.h3 .h3-pill.ok i svg { width: 11px; height: 11px; stroke-width: 3.5; }
+html body .nx-hcard.h3 .h3-pill.live i { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: h3Live 1.6s ease-in-out infinite; }
+@keyframes h3Live { 50% { opacity: .35; } }
+html body .nx-hcard.h3 .h3-name { display: block; font-size: 31px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; margin: 0; padding: 4px 0 10px; height: auto !important; max-height: none !important; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .nx-hcard.h3 .h3-les { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.18); border: .5px solid rgba(255,255,255,.38); border-radius: 18px; padding: 8px 8px 8px 8px; }
+html body .nx-hcard.h3 .h3-ico { width: 38px; height: 38px; border-radius: 12px; background: #fff; color: var(--c); display: grid; place-items: center; flex: none; box-shadow: 0 3px 8px -3px rgba(0,0,0,.25); }
+html body .nx-hcard.h3 .h3-ico svg { width: 20px; height: 20px; stroke-width: 2.2; }
+html body .nx-hcard.h3 .h3-tx { flex: 1; min-width: 0; display: block; }
+html body .nx-hcard.h3 .h3-tx b { display: block; font-size: 15px; font-weight: 700; letter-spacing: -.2px; line-height: 1.25; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .nx-hcard.h3 .h3-tx small { display: block; font-size: 12.5px; font-weight: 600; opacity: .9; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; }
+html body .nx-hcard.h3 .h3-go { width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--c); display: grid; place-items: center; flex: none; box-shadow: 0 4px 10px -4px rgba(0,0,0,.3); }
+html body .nx-hcard.h3 .h3-go svg { width: 16px; height: 16px; stroke-width: 3; }
+html body .nx-hcard.h3.done .h3-ico, html body .nx-hcard.h3.past .h3-ico { color: #34C759; }
+
+/* ---------- 2) Paid / Owe / Birthday: one tight block ---------- */
+html body .nx-w2.h3-w { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch; margin-top: 0; }
+html body .h3-w .nx-card { margin: 0; text-align: left; border-radius: 22px; }
+html body .h3-lab { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; letter-spacing: .5px; color: #8E8E93; text-transform: uppercase; white-space: nowrap; line-height: 16px; }
+html body .h3-lab svg { width: 14px; height: 14px; flex: none; }
+html body .h3-lab.pink { color: #FF2D55; }
+html body .h3-pay { padding: 12px 12px 12px 13px; display: flex; flex-direction: column; gap: 0; height: auto; min-height: 0; }
+html body .h3-pr { display: flex; align-items: center; gap: 9px; margin: 9px 0 9px; }
+html body .h3-pr .ffrg { width: 52px; height: 52px; flex: none; display: block; margin: 0; }
+html body .h3-pr .ffrg svg { width: 52px; height: 52px; display: block; }
+html body .h3-two { display: grid; grid-template-columns: auto auto; column-gap: 9px; flex: 1; min-width: 0; }
+html body .h3-two > span { display: block; min-width: 0; }
+html body .h3-two > span + span { border-left: .5px solid rgba(60,60,67,.2); padding-left: 9px; }
+html body .h3-two b { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.8px; line-height: 1; font-variant-numeric: tabular-nums; }
+html body .h3-two .h3-ok b { color: #34C759; } html body .h3-two .h3-no b { color: #FF3B30; }
+html body .h3-two small { display: block; font-size: 11px; font-weight: 600; color: #8E8E93; margin-top: 3px; white-space: nowrap; }
+html body .h3-gl { display: grid; gap: 3px; font-size: 12.5px; border-top: .5px solid rgba(60,60,67,.18); padding-top: 8px; }
+html body .h3-gl > span { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+html body .h3-gl .nm { display: flex; align-items: center; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #1C1C1E; }
+html body .h3-gl .nm i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 6px; flex: none; }
+html body .h3-gl b { font-weight: 600; color: #3A3A3C; font-variant-numeric: tabular-nums; }
+html body .h3-col { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; min-width: 0; }
+html body .h3-mini { position: relative; padding: 12px 13px; display: flex; flex-direction: column; gap: 6px; min-height: 0; height: 100%; overflow: hidden; box-sizing: border-box; }
+html body .h3-mini .h3-lab { padding-right: 16px; }
+html body .h3-mini .h3-chev { position: absolute; right: 10px; top: 12px; width: 14px; height: 14px; color: #C7C7CC; stroke-width: 3; }
+html body .h3-body { flex: 1; display: flex; align-items: center; min-height: 0; }
+html body .h3-owe { display: flex; align-items: center; gap: 10px; min-width: 0; }
+html body .h3-otile { width: 44px; height: 44px; flex: none; display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,.1)); }
+html body .h3-otile svg { width: 44px; height: 44px; display: block; }
+html body .h3-ot { display: block; min-width: 0; }
+html body .h3-ot b { display: block; font-size: 28px; font-weight: 800; color: #FF3B30; letter-spacing: -1px; line-height: 1; font-variant-numeric: tabular-nums; }
+html body .h3-ot small { display: block; font-size: 12.5px; font-weight: 600; color: #8E8E93; margin-top: 2px; }
+html body .h3-owe.z .h3-ot b { color: #34C759; }
+html body .h3-bd { display: flex; align-items: center; gap: 10px; min-width: 0; }
+html body .h3-cal { width: 42px; border-radius: 10px; overflow: hidden; text-align: center; background: #fff; flex: none; box-shadow: 0 0 0 .5px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.08); }
+html body .h3-cal i { display: block; color: #FF3B30; font-size: 9.5px; font-weight: 800; font-style: normal; letter-spacing: .6px; padding-top: 4px; line-height: 1.1; }
+html body .h3-cal b { display: block; font-size: 21px; font-weight: 600; letter-spacing: -.5px; line-height: 1; padding: 1px 0 5px; color: #1C1C1E; }
+html body .h3-bt { min-width: 0; display: block; }
+html body .h3-bt b { display: block; font-size: 15px; font-weight: 700; line-height: 1.15; color: #1C1C1E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .h3-bt small { display: block; font-size: 12.5px; font-weight: 600; color: #FF2D55; margin-top: 2px; white-space: nowrap; }
+html body .h3-none { font-size: 13px; color: #8E8E93; font-weight: 600; line-height: 1.3; }
+
+/* ---------- 3) Course progress ---------- */
+html body .h3-course { padding: 13px 14px 12px; margin-top: 12px; text-align: left; border-radius: 22px; overflow: hidden; }
+html body .h3-chips { display: flex; gap: 7px; margin: 10px -14px 12px; padding: 0 14px; overflow-x: auto; scrollbar-width: none; }
+html body .h3-chips::-webkit-scrollbar { display: none; }
+html body .h3-chips button { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13.5px; font-weight: 700; white-space: nowrap; background: #F2F2F7; color: #3A3A3C; }
+html body .h3-chips button i { width: 8px; height: 8px; border-radius: 50%; background: var(--gc); }
+html body .h3-chips button.on { background: color-mix(in srgb, var(--gc) 14%, #fff); color: var(--gc); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--gc) 35%, transparent); }
+/* info row: book + week on the left, big percent on the right */
+html body .h3-c1 { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; animation: h3In .5s cubic-bezier(.2,.8,.2,1) both; }
+html body .h3-ci { display: block; min-width: 0; }
+html body .h3-ci > b { display: block; font-size: 17px; font-weight: 700; letter-spacing: -.3px; color: #1C1C1E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .h3-ci > small { display: block; font-size: 13px; font-weight: 600; color: #8E8E93; margin-top: 2px; }
+html body .h3-big { flex: none; color: var(--c); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+html body .h3-big .h3-pc { font-size: 34px; letter-spacing: -1.4px; }
+html body .h3-big small { font-size: 16px; font-weight: 800; margin-left: 1px; }
+/* the line: thin rail, smooth gradient progress, a small tick per week */
+html body .h3-fly { position: relative; height: 34px; margin: 16px 34px 0 8px; }
+html body .h3-track { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; border-radius: 1px; background: #E5E5EA; }
+html body .h3-trail { position: absolute; left: 0; top: -1px; height: 4px; width: 100%; border-radius: 2px; transform-origin: left; transform: scaleX(var(--h3pp));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 20%, #fff) 0%, color-mix(in srgb, var(--c) 65%, #fff) 55%, var(--c) 100%);
+  animation: h3Trail 1.4s cubic-bezier(.25,.75,.2,1) .1s both; }
+html body .h3-track > i:not(.h3-trail) { position: absolute; top: 50%; width: 2px; height: 8px; margin: -4px 0 0 -1px; border-radius: 1px; background: #D1D1D6; animation: h3Dot .35s ease both; }
+html body .h3-track > i.d { background: color-mix(in srgb, var(--c) 40%, #fff); height: 6px; margin-top: -3px; }
+html body .h3-track > i.n { opacity: 0; }
+html body .h3-tw { position: absolute; left: 0; top: -1px; height: 4px; width: var(--h3p); border-radius: 2px; overflow: hidden; display: block; }
+html body .h3-tw i { position: absolute; top: 0; bottom: 0; right: 0; width: 50px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.8), rgba(255,255,255,0)); opacity: 0; display: block; animation: h3Back 2.4s cubic-bezier(.45,0,.55,1) 1.6s infinite; }
+/* the head moves to "now" with the line */
+html body .h3-rk { position: absolute; inset: 0; transform: translateX(var(--h3p)); animation: h3Fly 1.4s cubic-bezier(.25,.75,.2,1) .1s both; pointer-events: none; }
+html body .h3-head { position: absolute; left: 0; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 2.5px var(--c), 0 0 10px 3px rgba(255,159,10,.7); }
+/* the fuel: a soft two-layer flame pointing left, gently flickering */
+html body .h3-fuel { position: absolute; left: -2px; top: 50%; width: 0; height: 0; }
+html body .h3-fuel b { position: absolute; right: 0; top: 0; display: block; transform-origin: right center; border-radius: 50% 0 0 50% / 50% 0 0 50%; }
+html body .h3-fuel b:nth-child(1) { width: 64px; height: 12px; margin-top: -6px; background: linear-gradient(90deg, rgba(255,149,0,0), rgba(255,149,0,.55) 40%, rgba(255,159,10,.95) 80%, #FFC247); animation: h3Flick .42s ease-in-out infinite alternate; }
+html body .h3-fuel b:nth-child(2) { width: 34px; height: 6px; margin-top: -3px; background: linear-gradient(90deg, rgba(255,255,255,0), #FFF1B8); animation: h3Flick .3s ease-in-out .1s infinite alternate; }
+/* drops of fuel that drift back to the left and fade, one after another */
+html body .h3-drops { position: absolute; left: 0; top: 50%; width: 0; height: 0; }
+html body .h3-drops i { position: absolute; left: -12px; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; opacity: 0; display: block;
+  background: radial-gradient(circle, #FFE08A 0 35%, #FF9F0A 70%, rgba(255,149,0,0) 100%); animation: h3Drop2 1.3s cubic-bezier(.2,.6,.4,1) infinite; }
+html body .h3-drops i:nth-child(1) { top: -2px; animation-delay: 0s; }
+html body .h3-drops i:nth-child(2) { top: 2px; animation-delay: .22s; width: 4.5px; height: 4.5px; }
+html body .h3-drops i:nth-child(3) { top: 0; animation-delay: .44s; }
+html body .h3-drops i:nth-child(4) { top: -3px; animation-delay: .66s; width: 4.5px; height: 4.5px; }
+html body .h3-drops i:nth-child(5) { top: 3px; animation-delay: .88s; }
+html body .h3-drops i:nth-child(6) { top: -1px; animation-delay: 1.1s; width: 4.5px; height: 4.5px; }
+/* only while Home is on screen (the old .nin rule would switch it off on the first draw: these win) */
+html:not(.h3-live) body .h3-fuel b, html:not(.h3-live) body .h3-drops i, html:not(.h3-live) body .h3-tw i { animation-play-state: paused; }
+html.h3-live body .h3-course .h3-fuel b:nth-child(1) { animation: h3Flick .42s ease-in-out infinite alternate !important; }
+html.h3-live body .h3-course .h3-fuel b:nth-child(2) { animation: h3Flick .3s ease-in-out .1s infinite alternate !important; }
+html.h3-live body .h3-course .h3-drops i { animation-name: h3Drop2 !important; animation-duration: 1.3s !important; animation-iteration-count: infinite !important; animation-play-state: running !important; }
+html.h3-live body .h3-course .h3-tw i { animation: h3Back 2.4s cubic-bezier(.45,0,.55,1) 1.6s infinite !important; }
+html body .tp-viewport.under .h3-course *, html body .tp-viewport.under .h3-course *::after { animation-play-state: paused !important; }
+html body .h3-flag { position: absolute; left: calc(100% + 20px); top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #8E8E93; box-shadow: 0 0 0 1px #E5E5EA, 0 2px 6px rgba(0,0,0,.08); }
+html body .h3-flag svg { width: 16px; height: 16px; }
+html body .h3-fly.end .h3-flag { opacity: 0; }
+@keyframes h3Flick { from { transform: scaleX(.8); opacity: .8; } to { transform: scaleX(1.06); opacity: 1; } }
+@keyframes h3Drop2 { 0% { opacity: 0; transform: translateX(4px) scale(1); } 12% { opacity: 1; } 100% { opacity: 0; transform: translateX(-70px) scale(.25); } }
+@keyframes h3Back { 0% { opacity: 0; transform: translateX(0); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(-300px); } }
+html body .h3-ml { display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; font-size: 11.5px; font-weight: 600; color: #AEAEB2; }
+html body .h3-ml .f b { color: var(--c); font-weight: 700; }
+@keyframes h3In { from { opacity: 0; transform: translateY(8px); } }
+@keyframes h3Trail { from { transform: scaleX(0); } }
+@keyframes h3Fly { from { transform: translateX(0); } }
+@keyframes h3Dot { from { opacity: 0; transform: scale(.3); } }
+/* dark look (the app's own dark mode, if he turns it on) */
+html.dark body .h3-gl .nm, html.dark body .h3-bt b, html.dark body .h3-ci > b { color: #fff; }
+html.dark body .h3-chips button, html.dark body .h3-gl .tr { background: #2C2C2E; }
+
+/* while Home is on screen the fuel always flows, even on the very first draw (the old .nin rule switches animations off) */
+/* a screen opened on top of Home: everything under it stands still */
+html body .tp-viewport.under .h3-course *, html body .tp-viewport.under .h3-course *::after { animation-play-state: paused !important; }
+@keyframes h3Breathe { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: .9; transform: scale(1.15); } }
+@keyframes h3Glide { 0% { opacity: 0; transform: translateX(-70px); } 12% { opacity: 1; } 70% { opacity: 1; } 85%, 100% { opacity: 0; transform: translateX(var(--h3w, 300px)); } }
+
+/* ===== Course progress C "Shooting star" (his pick, 2 Dec) ===== */
+html body .h3s .h3s-row { display: flex; align-items: center; gap: 14px; animation: h3In .5s cubic-bezier(.2,.8,.2,1) both; }
+html body .h3s .h3s-pct { flex: none; color: var(--c); font-weight: 800; line-height: 1; letter-spacing: -2px; font-variant-numeric: tabular-nums; }
+html body .h3s .h3s-pct .h3-pc { font-size: 44px; }
+html body .h3s .h3s-pct small { font-size: 18px; letter-spacing: 0; margin-left: 1px; }
+html body .h3s .h3s-tx { display: block; min-width: 0; }
+html body .h3s .h3s-tx b { display: block; font-size: 17px; font-weight: 700; letter-spacing: -.3px; color: #1C1C1E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .h3s .h3s-tx small { display: block; font-size: 13px; font-weight: 600; color: #8E8E93; margin-top: 2px; }
+html body .h3s .h3s-line { position: relative; height: 30px; margin: 14px 8px 0; }
+html body .h3s .h3s-rail { position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; margin-top: -.75px; border-radius: 1px; background: #E5E5EA; }
+html body .h3s .h3s-line > i { position: absolute; top: 50%; width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px; border-radius: 50%; background: #D1D1D6; }
+html body .h3s .h3s-line > i.d { background: #fff; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 55%, transparent); }
+/* the tail: a soft gradient that ends golden at the star */
+html body .h3s .h3s-tail { position: absolute; left: 0; top: 50%; height: 3px; margin-top: -1.5px; width: var(--h3p); border-radius: 2px; transform-origin: left;
+  background: linear-gradient(90deg, rgba(255,255,255,0), color-mix(in srgb, var(--c) 40%, #fff) 40%, var(--c) 85%, #FFC247);
+  animation: h3Trail 1.4s cubic-bezier(.25,.75,.2,1) .1s both; }
+/* the star moves to "now" with the tail; the glow and the sparks travel with it */
+html body .h3s .h3s-go { position: absolute; inset: 0; transform: translateX(var(--h3p)); animation: h3Fly 1.4s cubic-bezier(.25,.75,.2,1) .1s both; pointer-events: none; }
+html body .h3s .h3s-star { position: absolute; left: 0; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 2px #FFC247, 0 0 12px 4px rgba(255,190,60,.8); }
+html body .h3s .h3s-star.end { box-shadow: 0 0 0 2px var(--c), 0 0 10px 3px color-mix(in srgb, var(--c) 50%, transparent); }
+html body .h3s .h3s-glow { position: absolute; top: 50%; right: 0; width: 90px; height: 14px; margin-top: -7px; border-radius: 7px; transform-origin: right center;
+  background: radial-gradient(ellipse at right center, rgba(255,190,60,.55), rgba(255,190,60,0) 70%); animation: h3Flick .5s ease-in-out infinite alternate; }
+html body .h3s .h3s-sp { position: absolute; left: 0; top: 50%; width: 0; height: 0; }
+html body .h3s .h3s-sp i { position: absolute; left: 0; top: -1.5px; width: 3px; height: 3px; border-radius: 50%; background: #FFD36B; opacity: 0; display: block; animation: h3Spark2 1.4s ease-out infinite; }
+@keyframes h3Spark2 { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(-56px, var(--dy, 0)) scale(.3); } }
+/* only while Home is on screen; the old ".nin" rule would stop them on the first draw, these win */
+html:not(.h3-live) body .h3s .h3s-glow, html:not(.h3-live) body .h3s .h3s-sp i { animation-play-state: paused; }
+html.h3-live body .h3s .h3s-glow { animation: h3Flick .5s ease-in-out infinite alternate !important; }
+html.h3-live body .h3s .h3s-sp i { animation-name: h3Spark2 !important; animation-duration: 1.4s !important; animation-timing-function: ease-out !important; animation-iteration-count: infinite !important; animation-play-state: running !important; }
+html body .tp-viewport.under .h3s * { animation-play-state: paused !important; }
+html.dark body .h3s .h3s-tx b { color: #fff; }
+
+</style>
+<style data-src="art.css">
+/* Teacher 10.20 (2 Dec 2026): the picture icons (js/art.js). The drawing replaces the flat coloured square:
+   no square behind it, a soft shadow under it, a little bigger than the old glyph so the detail shows. */
+html body .art-t { background: none !important; box-shadow: none !important; border: 0 !important; overflow: visible !important; color: inherit; }
+html body .art-t > svg { width: 100% !important; height: 100% !important; transform: scale(1.18); filter: drop-shadow(0 1.5px 2.5px rgba(0,0,0,.12)); stroke: none; }
+html body .nx-tile.art-t { width: 34px; height: 34px; }
+html body .r30-li.art-t > svg { transform: scale(1.05); }
+html body .d1-plus button > i.art-t { width: 36px; height: 36px; }
+html body .d1-plus button > i.art-t > svg { transform: scale(1.12); }
+/* student page buttons (Call / Pay): the picture above the word */
+html body .art-b { display: block; width: 30px; height: 30px; margin: 0 auto 2px; }
+html body .art-b svg { width: 30px; height: 30px; display: block; filter: drop-shadow(0 1.5px 2.5px rgba(0,0,0,.12)); }
+/* Payments summary: a small picture before "Still to collect" / "Paid for Dec" */
+html body .art-s { display: inline-block; width: 22px; height: 22px; vertical-align: -6px; margin-right: 6px; }
+html body .art-s svg { width: 22px; height: 22px; display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,.12)); }
+
+</style>
+<style data-src="art2.css">
+/* Teacher 10.20 (2 Dec 2026): the app-icon look for Courses and Settings, and the group picture chooser (js/art2.js). */
+/* app-icon tiles: shown at full size, a soft shadow like an icon on the iPhone home screen */
+html body .art-t[data-art="beginner"] > svg, html body .art-t[data-art="elementary"] > svg, html body .art-t[data-art="preint"] > svg, html body .art-t[data-art="inter"] > svg,
+html body .art-t[data-art="upper"] > svg, html body .art-t[data-art="ielts"] > svg, html body .art-t[data-art="ielts7"] > svg, html body .art-t[data-art="turbo"] > svg,
+html body .art-t[data-art="account"] > svg, html body .art-t[data-art="home"] > svg, html body .art-t[data-art="lessons"] > svg, html body .art-t[data-art="students"] > svg,
+html body .art-t[data-art="payments"] > svg, html body .art-t[data-art="look"] > svg, html body .art-t[data-art="backup"] > svg, html body .art-t[data-art="about"] > svg {
+  transform: scale(1.08); filter: drop-shadow(0 2px 4px rgba(0,0,0,.16));
+}
+/* a group's picture can be tapped: a tiny pencil shows that */
+html body .nx-tile.a2-pick { position: relative; cursor: pointer; }
+html body .nx-tile.a2-pick::after { content: ""; position: absolute; right: -5px; bottom: -4px; width: 14px; height: 14px; border-radius: 50%;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z'/%3E%3C/svg%3E") center / 8px no-repeat;
+  box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+/* the chooser */
+html body .a2-note { margin: 2px 4px 14px; font-size: 14px; color: #8E8E93; line-height: 1.4; }
+html body .a2-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+html body .a2-opt { border: 0; background: #fff; border-radius: 18px; padding: 12px 4px 9px; display: flex; flex-direction: column; align-items: center; gap: 6px; font: inherit; color: #1C1C1E;
+  box-shadow: 0 1px 2px rgba(0,0,0,.05); transition: transform .2s cubic-bezier(.3,1.4,.5,1), box-shadow .2s; }
+html body .a2-opt > span { width: 44px; height: 44px; display: block; }
+html body .a2-opt > span svg { width: 44px; height: 44px; display: block; filter: drop-shadow(0 1.5px 2.5px rgba(0,0,0,.12)); }
+html body .a2-opt small { font-size: 12px; font-weight: 600; color: #8E8E93; }
+html body .a2-opt.on { box-shadow: 0 0 0 2.5px #007AFF, 0 4px 12px -4px rgba(0,122,255,.45); }
+html body .a2-opt.on small { color: #007AFF; }
+html body .a2-opt:active { transform: scale(.94); }
+html.dark body .a2-opt { background: #2C2C2E; color: #fff; }
 
 </style>
   <script>try { screen.orientation.lock('portrait-primary').catch(function () {}); } catch (e) {}</script>
@@ -5402,7 +5641,7 @@ document.addEventListener('DOMContentLoaded', () => { if (typeof SHEETS !== 'und
 /* The teacher app: Home (group tiles) · Units (the course) · Attendance ("everyone is here, tap who isn't") · Books.
    Built from the model the user approved in the Teen Course Plan page. C = the course (data/course.js), S = your data (store.js). */
 
-const VERSION_LABEL = 'Teacher 10.19';
+const VERSION_LABEL = 'Teacher 10.20';
 const GRAD = { A1: ['#34C759', '#248A3D'], A2: ['#32ADE6', '#007AFF'], B1: ['#5856D6', '#5856D6'], 'B1+': ['#5856D6', '#5856D6'], B2: ['#AF52DE', '#8944AB'], I1: ['#FF2D55', '#FF2D55'], I2: ['#FF9500', '#FF3B30'], IT: ['#FF3B30', '#D30F45'], K2: ['#FF9500', '#FF2D55'], K3: ['#00C7BE', '#0C817B'], K4: ['#32ADE6', '#0071A4'], K5: ['#AF52DE', '#8944AB'], own: ['#FF9500', '#FF9500'] };
 const TOPIC = ['#34C759', '#248A3D', '#FF9500', '#FF2D55', '#32ADE6', '#007AFF', '#5856D6', '#5856D6', '#FF9500', '#FF3B30', '#5856D6', '#5856D6', '#00C7BE', '#0C817B', '#32ADE6', '#0071A4', '#FF9500', '#FF9500'];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -8515,7 +8754,7 @@ function scSet2() {
     <div class="nx-sec">Three dots</div><div class="nx-list">${row('data-nxpush="setdots"', 'Sliders', '#FF3B30', 'What each dot opens', 'Red · Yellow · Green, for every place')}</div>
     <div class="nx-sec">Look</div><div class="nx-list"><div class="nx-row still"><span class="nx-tx"><b>Style</b></span><div class="tp-seg2 slide" id="look-seg" style="--n:2;width:180px"><span class="seg-thumb" style="--i:${lookGet() === 'glass' ? 1 : 0}"></span><button class="${lookGet() === 'normal' ? 'on' : ''}" data-look="normal">Normal</button><button class="${lookGet() === 'glass' ? 'on' : ''}" data-look="glass">Glass</button></div></div></div>
     <div class="nx-sec">Backup</div><div class="nx-list">${row('data-backup', 'Download', '#30B0C7', 'Save a backup file', 'Send it to yourself in Telegram')}<label class="nx-row"><span class="nx-tile" style="--c:#30B0C7">${ic('Upload')}</span><span class="nx-tx"><b>Restore from a backup file</b><small>A copy is kept first</small></span>${chev()}<input type="file" accept=".json,application/json,text/plain" data-restore hidden></label>${row('data-sheet="copies"', 'History', '#30B0C7', 'Automatic copies', 'One a day, kept two weeks')}${row('data-nxsoon="The daily online copy comes with the account"', 'ShieldCheck', '#30B0C7', 'Daily online copy', 'Back on a new phone with one sign-in', 'Soon')}</div>
-    <div class="nx-sec">Update</div><div class="nx-list">${row('data-appupdate', 'Download', '#007AFF', 'Update the app', 'Get the newest version now, without closing the app')}</div><div class="nx-sec">About</div><div class="nx-list"><div class="nx-row still"><span class="nx-tile" style="--c:#8E8E93">${ic('Info')}</span><span class="nx-tx"><b>${VERSION_LABEL}</b><small>Updated 23 Nov 2026</small></span></div></div></div>`;
+    <div class="nx-sec">Update</div><div class="nx-list">${row('data-appupdate', 'Download', '#007AFF', 'Update the app', 'Get the newest version now, without closing the app')}</div><div class="nx-sec">About</div><div class="nx-list"><div class="nx-row still"><span class="nx-tile" style="--c:#8E8E93">${ic('Info')}</span><span class="nx-tx"><b>${VERSION_LABEL}</b><small>Updated 2 Dec 2026</small></span></div></div></div>`;
 }
 const scSetDots = () => `${backBar('Settings')}<div class="tp-inner"><div class="nx-title">Three dots</div>${dotsSettingsHtml()}</div>`;
 
@@ -11371,34 +11610,7 @@ document.addEventListener('click', (e) => {
   save(); draw();
 }, true);
 
-/* ---------- 6. Student page: a discount saved on a month is shown, and can be taken off (30 Nov, his phone) ----------
-   "Why is it 900 000 a month and he owes 600 000?" - a 300 000 discount was saved on November by the Payment sheet. Now the card says so. */
-{
-  const sp0 = PUSH.sprof;
-  PUSH.sprof = function (f) {
-    let h = sp0.apply(this, arguments);
-    try {
-      const g = gById(f.g), st = g && stuOf(g, f.sid); if (!st) return h;
-      const cur = ymOf(TODAY);
-      classesOf(st).all.forEach(({ g: x, st: s }) => {
-        if (!hasFee(x)) return;
-        const lines = [-5, -4, -3, -2, -1, 0, 1].map((k) => ymAdd(cur, k)).map((m) => ({ m, d: (S.pay.sdisc || {})[s.id + '|' + m] || 0 })).filter((r) => r.d > 0).map((r) => {
-          const c = chargeOf(x, s, r.m);
-          return `<div class="f30-disc"><span><b>${MONTHS[+r.m.slice(5) - 1]}</b> · <i>${fmtSum(c + r.d)}</i> − <i>${fmtSum(r.d)}</i> discount = <i class="t">${fmtSum(c)} so'm</i></span><button class="tp-pill" data-f30undisc="${s.id}|${r.m}|${x.id}">Remove discount</button></div>`;
-        }).join('');
-        if (lines) h = h.replace(`<button class="nx-btn" data-nxpay="${x.id}|${s.id}">`, (m0) => lines + m0);
-      });
-    } catch (e) { /* the page stays as it was */ }
-    return h;
-  };
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest && e.target.closest('[data-f30undisc]'); if (!b) return;
-    e.preventDefault(); e.stopPropagation();
-    const [sid, m, gid] = b.dataset.f30undisc.split('|'), k = sid + '|' + m, was = (S.pay.sdisc || {})[k], g = gById(gid), st = g && stuOf(g, sid); if (was == null) return;
-    delete S.pay.sdisc[k]; save(); draw();
-    payToast(`${st ? st.name + ' · ' : ''}${MONTHS[+m.slice(5) - 1]}: discount removed · ${fmtSum(g && st ? chargeOf(g, st, m) : 0)} so'm`, () => { S.pay.sdisc[k] = was; save(); draw(); });
-  }, true);
-}
+/* (block 6, the discount lines on the student page, removed 1 Dec 2026: r30.js always deleted them again; the bill shows the discount) */
 
 /* ---------- 4. Student page: how an individual pays, month by month ---------- */
 {
@@ -11482,7 +11694,6 @@ function billOf(g, st, ym) {
     let h = sp.apply(this, arguments);
     try {
       const g = gById(f.g), st = g && stuOf(g, f.sid); if (!st) return h;
-      h = h.replace(/<div class="f30-disc">[\s\S]*?<\/button><\/div>/g, ''); // the 10.9.1 lines: the bill below says it all now
       const cur = ymOf(TODAY), onScreen = f.ym || cur;
       classesOf(st).all.forEach(({ g: x, st: s }) => {
         if (!hasFee(x)) return;
@@ -12331,6 +12542,429 @@ document.addEventListener('click', (e) => {
 }, true);
 
 /* (1 Dec: 10.17 removed the "Bend while scrolling" switch; he wanted it back the same night, so it is back as it was.) */
+
+</script>
+<script data-src="js/d3.js">
+'use strict';
+/* Teacher 10.20 (1 Dec 2026 night): a screen on top (student, class, birthdays...) already slides in as a whole,
+   like on an iPhone. Its cards were ALSO rising one by one and its rings drawing in at the same time: on the phone
+   that redrew the whole screen on every frame during the slide (the stutter). Now only the slide moves; the cards
+   and rings are simply there, finished. Tabs (Home, Units...) keep their opening animations.
+   Measured on a 4x slowed CPU (14 opens each): stutter frames 8 -> 2, worst frame 117 -> 67 ms. */
+(function () {
+  if (typeof syncScreen !== 'function') return;
+  // only the "appear" animations; taps (paid tick, bounce, shake), tab switches inside a screen and the lights stay
+  const ENTRY = new Set(['nxRise', 'nxRing', 'ffseg', 'h-in', 'ffbar', 'h-bar', 'nxGrowX', 'nxGrowY']);
+  const quiet = (el) => {
+    try {
+      el.getAnimations({ subtree: true }).forEach((a) => { if (ENTRY.has(a.animationName)) a.cancel(); });
+    } catch (e) { /* old browser: animations just play as before */ }
+  };
+  const prev = syncScreen;
+  syncScreen = function () {
+    const r = prev.apply(this, arguments);
+    // new screens, and the top screen when it is redrawn in place (e.g. half a second after opening from Payments
+    // its cards were replaced and the rings drew in a second time)
+    if (R && R.stack && R.stack.length) quiet(R.stack[R.stack.length - 1]);
+    return r;
+  };
+})();
+
+</script>
+<script data-src="js/home3.js">
+'use strict';
+/* Teacher 10.20 (1 Dec 2026 night): the new Home he chose ("your mix", option D), built into the real app.
+   - Class card: when + time, a small "in 14 h" pill, the class name, and a white lesson row that says what the lesson is
+     (an icon for the kind of lesson, the topic, week · day · book) with a round arrow. Same deck: swipe up / down as before.
+   - Paid: the rings, "19 paid" and "12 not paid" side by side, then the groups.
+   - Owe 2+ months: only the number (no name). Birthday: a small calendar page, the name, "in 17 days".
+     The two right cards are exactly as tall as Paid.
+   - Course progress ("C, shooting star", his pick): the big percent counting up, a hairline line with a dot per week,
+     a star with a long soft golden tail at "now", sparks drifting back while Home is open (paused elsewhere).
+   Styles: home3.css. Loaded last: it wraps PAGES[0], heroCard and home2Click. */
+(function () {
+  if (typeof PAGES === 'undefined' || typeof heroCard !== 'function') return;
+  const SHORTM = (m) => MONTHS[m].slice(0, 3), WD3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const day0 = () => { const t = new Date(TODAY); t.setHours(0, 0, 0, 0); return t; };
+  const clean = (s) => String(s || '').replace(/^(Day|Lesson) \d+ · /, '').replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) · /, '');
+  // the kind of lesson, from its topic: one icon
+  function kindIcon(t) {
+    const s = String(t || '').toLowerCase();
+    if (/test|exam|final|quiz|check/.test(s)) return 'Trophy';
+    if (/listen/.test(s)) return 'Headphones';
+    if (/speak|talk|retell|discuss/.test(s)) return 'MessagesSquare';
+    if (/read|story|text/.test(s)) return 'BookOpenText';
+    if (/writ|handout|essay|letter|copybook/.test(s)) return 'PenLine';
+    if (/grammar|tense|past|present|future|reported|passive|conditional/.test(s)) return 'Brain';
+    if (/word|vocab|letter|phonics/.test(s)) return 'BookA';
+    return 'Sparkles';
+  }
+
+  /* ---------- 1) the class card ---------- */
+  const _card = heroCard;
+  heroCard = function (x, k, cur) { // eslint-disable-line no-global-assign
+    try {
+      const { g, d, i } = x, s = startMin(g, d), e = endMin(g, d), today = i === 0;
+      const past = !!x.past, done = past || (today && (doneOn(g, d) || nowMin() >= e)), now = today && !done && nowMin() >= s;
+      const t = ((done || past) ? taughtOn(g, d) : null) || (!past && planned(g.lvl) ? curLes(g) : null);
+      const W = t && planned(g.lvl) && weekOf(g.lvl, t.w), les = W && (W.lessons[t.l - 1] || W.lessons[0]);
+      const when = past ? (iso(d) === iso(TODAY) ? 'Earlier today' : iso(d) === iso(addDays(TODAY, -1)) ? 'Yesterday' : `${WD3[d.getDay()]} ${d.getDate()} ${SHORTM(d.getMonth())}`)
+        : today ? (done ? 'Today' : now ? 'Now' : 'Today') : i === 1 ? 'Tomorrow' : `${DAYS_LONG[wd(d)]} ${d.getDate()} ${SHORTM(d.getMonth())}`;
+      let pill = '';
+      if (done) pill = `<span class="h3-pill ok"><i>${ic('Check')}</i>Taught</span>`;
+      else if (now) { const m = e - nowMin(); pill = `<span class="h3-pill live"><i></i>ends in ${m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : m + ' min'}</span>`; }
+      else { const m = (today ? 0 : Math.round((d - day0()) / 6e4)) + s - nowMin(); if (m > 0) pill = `<span class="h3-pill">in ${m < 60 ? m + ' min' : m < 48 * 60 ? Math.round(m / 60) + ' h' : Math.round(m / 1440) + ' days'}</span>`; }
+      const topic = les ? clean(les.subtopic) : '', book = LVNAME(g.lvl) || '';
+      const line2 = t ? `Week ${t.w} · ${dayWord(g.lvl)} ${t.l}${book ? ' · ' + esc(book) : ''}` : esc(book);
+      const open = past && t && planned(g.lvl) ? `data-push="lesson" data-lvl="${g.lvl}" data-w="${t.w}" data-l="${t.l}" data-g="${g.id}"` : openLessonAttr(g);
+      const name = g.solo ? g.students[0].name + ' · Individual' : g.name;
+      return `<button class="nx-hcard h3${done ? ' done' : ''}${past ? ' past' : ''}${k === cur ? ' cur' : ''}" data-hk="${k}" style="--c:${gColor(g)};--off:${k - cur}" ${open}>
+        <span class="h3-top"><span class="h3-when">${ic('Clock')}${when} · ${hhmm(s)}–${hhmm(e)}</span>${pill}</span>
+        <b class="h3-name">${esc(name)}</b>
+        <span class="h3-les"><span class="h3-ico">${ic(done ? 'Check' : kindIcon(topic || book))}</span><span class="h3-tx"><b>${esc(topic || (t ? 'Week ' + t.w + ' · ' + dayWord(g.lvl) + ' ' + t.l : 'Open the register'))}</b><small>${topic ? line2 : esc(book)}</small></span><span class="h3-go">${ic('ChevronRight')}</span></span>
+      </button>`;
+    } catch (err) { return _card.apply(this, arguments); }
+  };
+
+  // two month pages: the back one tilted, the front one with a red top, ring holes, lines, and a clock badge (late)
+  const OWE_ART = '<svg viewBox="0 0 44 44" aria-hidden="true">'
+    + '<g transform="rotate(-12 18 24)"><rect x="6" y="9" width="24" height="26" rx="5" fill="#FFD6D3"/><rect x="6" y="9" width="24" height="8" rx="4" fill="#FF8A80"/></g>'
+    + '<rect x="12" y="8" width="25" height="28" rx="5.5" fill="#fff" stroke="rgba(0,0,0,.08)"/>'
+    + '<path d="M12 13.5a5.5 5.5 0 0 1 5.5-5.5h14A5.5 5.5 0 0 1 37 13.5V17H12z" fill="#FF3B30"/>'
+    + '<rect x="17" y="5.5" width="2.6" height="6" rx="1.3" fill="#B3261E"/><rect x="29.4" y="5.5" width="2.6" height="6" rx="1.3" fill="#B3261E"/>'
+    + '<rect x="16" y="21" width="13" height="2.4" rx="1.2" fill="#E5E5EA"/><rect x="16" y="26" width="9" height="2.4" rx="1.2" fill="#E5E5EA"/>'
+    + '<circle cx="33" cy="32" r="7.5" fill="#FF9500" stroke="#fff" stroke-width="2"/><path d="M33 28.4V32l2.4 1.6" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '</svg>';
+  const OK_ART = '<svg viewBox="0 0 44 44" aria-hidden="true"><rect x="9" y="8" width="26" height="28" rx="6" fill="#fff" stroke="rgba(0,0,0,.08)"/><path d="M9 14a6 6 0 0 1 6-6h14a6 6 0 0 1 6 6v3H9z" fill="#34C759"/><circle cx="31" cy="31" r="7.5" fill="#34C759" stroke="#fff" stroke-width="2"/><path d="M27.6 31.2l2.3 2.3 4-4.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // the finish: a small checkered flag on a pole
+  const FLAG_ART = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><pattern id="h3chk" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><rect width="3" height="3" fill="#1C1C1E"/><rect x="3" y="3" width="3" height="3" fill="#1C1C1E"/></pattern></defs><rect x="5" y="3" width="2" height="19" rx="1" fill="#8E8E93"/><path d="M7 4h12l-2.5 4.5L19 13H7z" fill="url(#h3chk)" stroke="#1C1C1E" stroke-width=".8" stroke-linejoin="round"/></svg>';
+
+  /* ---------- 2) Paid, Owe 2+, Birthday ---------- */
+  function birthdayCard() {
+    const L = typeof f20Birthdays === 'function' ? f20Birthdays() : [], x = L[0];
+    const lab = `<span class="h3-lab pink">${ic('PartyPopper')}Birthday</span>${ic('ChevronRight', 'h3-chev')}`;
+    if (!x) return `<button class="nx-card h3-mini" data-nxpush="bdays">${lab}<span class="h3-body"><span class="h3-none">Add birthdays in each student’s page</span></span></button>`;
+    const n = x.days, left = n === 0 ? 'Today 🎉' : n === 1 ? 'Tomorrow' : n > 60 ? `in ${Math.round(n / 30.4)} months` : `in ${n} days`;
+    const first = String(x.st.name).split(/\s+/)[0];
+    return `<button class="nx-card h3-mini${n === 0 ? ' today' : ''}" data-nxpush="bdays">${lab}<span class="h3-body"><span class="h3-bd"><span class="h3-cal"><i>${SHORTM(x.date.getMonth()).toUpperCase()}</i><b>${x.date.getDate()}</b></span><span class="h3-bt"><b>${esc(first)}</b><small>${left}</small></span></span></span></button>`;
+  }
+  function widgets(oldW) {
+    const rows = typeof f19PaidRows === 'function' ? f19PaidRows() : [];
+    const ok = rows.reduce((a, r) => a + r.ok, 0), n = rows.reduce((a, r) => a + r.n, 0);
+    const ym = payState().ym, no = Math.max(0, n - ok), ring = oldW.querySelector('.ffrg');
+    const oweB = oldW.querySelector('.nx-wowe .big'), owe = oweB ? (oweB.textContent.match(/\d+/) || ['0'])[0] : String(ffOverdue().n);
+    // the rings (one per group), then "paid | not paid" side by side, then every group
+    return `<div class="nx-w2 h3-w">
+      <button class="nx-card nx-wpay h3-pay" data-tab="4"><span class="h3-lab">${ic('Wallet')}Paid · ${SHORT(ym)}</span>
+        <span class="h3-pr">${ring ? ring.outerHTML : ''}<span class="h3-two"><span class="h3-ok"><b>${ok}</b><small>paid</small></span><span class="h3-no"><b>${no}</b><small>not paid</small></span></span></span>
+        <span class="h3-gl">${rows.map((r) => `<span><span class="nm"><i style="background:${r.col}"></i>${esc(r.name)}</span><b>${r.ok}/${r.n}</b></span>`).join('')}</span></button>
+      <div class="h3-col">
+        <button class="nx-card h3-mini" data-nxpush="owe2"><span class="h3-lab">${ic('CalendarX2')}Owe 2+ mo</span>${ic('ChevronRight', 'h3-chev')}<span class="h3-body"><span class="h3-owe${+owe ? '' : ' z'}"><span class="h3-otile">${+owe ? OWE_ART : OK_ART}</span><span class="h3-ot"><b>${owe}</b><small>${+owe === 1 ? 'student' : 'students'}</small></span></span></span></button>
+        ${birthdayCard()}
+      </div></div>`;
+  }
+
+  /* ---------- 3) Course progress ---------- */
+  function finishDate(g, left) { // the day of the last lesson, counting the class's own lesson days from tomorrow
+    if (left <= 0) return null; let n = 0;
+    for (let i = 1; i < 500; i++) { const dt = addDays(TODAY, i); if (hasLesson(g, dt) && ++n >= left) return dt; }
+    return null;
+  }
+  function courseCard() {
+    const gs = S.groups.filter((g) => g.students.length && planned(g.lvl)); if (!gs.length) return '';
+    const g = gById(T.ffg) && gs.includes(gById(T.ffg)) ? gById(T.ffg) : (gs.find((x) => ((coursePct(x) || { p: 1 }).p < 1)) || gs[0]), col = gColor(g); // first a class still on its way
+    const L0 = lv(g.lvl), U = (L0 && L0.units) || [], cl = curLes(g), cp = coursePct(g) || { p: 0, done: 0, total: 0, weeks: U.length, w: cl.w };
+    const pct = Math.round(cp.p * 100), left = cp.total - cp.done, fin = finishDate(g, left);
+    const chips = gs.length > 1 ? `<div class="h3-chips" data-noswipe>${gs.map((x) => `<button class="${x === g ? 'on' : ''}" style="--gc:${gColor(x)}" data-h3g="${x.id}"><i></i>${esc(x.solo ? x.students[0].name : x.name)}</button>`).join('')}</div>` : '';
+    // C "Shooting star" (his pick, 2 Dec): the big percent on the left, a hairline line with a dot for every week,
+    // the progress is a star with a long soft golden tail, a glow around it and sparks drifting back (while Home is open)
+    const p = Math.max(0, Math.min(1, cp.p)), P = (p * 100).toFixed(2), going = left > 0 && p > 0.02;
+    const dots = U.map((u, k) => { const x = U.length > 1 ? (k / (U.length - 1)) * 100 : 0, w = k + 1; return `<i class="${left <= 0 || w < cl.w ? 'd' : ''}" style="left:${x.toFixed(2)}%"></i>`; }).join('');
+    const finTx = left > 0 ? (fin ? `${WD3[fin.getDay()]} ${fin.getDate()} ${SHORTM(fin.getMonth())}` : `${left} left`) : 'Done';
+    const sparks = going ? [[-6, 0], [5, .25], [-3, .5], [7, .75], [-8, 1], [3, 1.2]].map(([dy, dl]) => `<i style="--dy:${dy}px;animation-delay:${dl}s"></i>`).join('') : '';
+    return `<div class="nx-card h3-course h3s" data-noswipe style="--c:${col};--h3p:${P}%;--h3pp:${p.toFixed(4)}">
+      <span class="h3-lab">${ic('BookOpen')}Course progress</span>${chips}
+      <div class="h3-cb">
+        <div class="h3s-row"><span class="h3s-pct"><span class="h3-pc" data-v="${pct}">${pct}</span><small>%</small></span><span class="h3s-tx"><b>${esc(LVNAME(g.lvl))}</b><small>${left > 0 ? `Week ${Math.min(cl.w, U.length)} of ${U.length} · ${cp.done} of ${cp.total} lessons` : `All ${U.length} weeks · ${cp.total} lessons`}</small></span></div>
+        <div class="h3s-line"><span class="h3s-rail"></span>${dots}<span class="h3s-tail"></span>
+          <div class="h3s-go">${going ? '<span class="h3s-glow"></span><span class="h3s-sp">' + sparks + '</span>' : ''}<span class="h3s-star${left > 0 ? '' : ' end'}"></span></div></div>
+        <div class="h3-ml"><span>Start</span><span class="f">${left > 0 ? 'Finish · ' : ''}<b>${finTx}</b></span></div>
+      </div></div>`;
+  }
+
+  /* ---------- put them into Home ---------- */
+  const _home = PAGES[0];
+  PAGES[0] = function () {
+    const h = _home.apply(this, arguments);
+    if (!h.includes('nx-w2') && !h.includes('nx-course')) return h;
+    try {
+      const t = document.createElement('template'); t.innerHTML = h;
+      const w = t.content.querySelector('.nx-w2'); if (w) { const d = document.createElement('div'); d.innerHTML = widgets(w); w.replaceWith(d.firstElementChild); }
+      const c = t.content.querySelector('.nx-course'); if (c) { const d = document.createElement('div'); d.innerHTML = courseCard(); if (d.firstElementChild) c.replaceWith(d.firstElementChild); else c.remove(); }
+      requestAnimationFrame(countUp);
+      return t.innerHTML;
+    } catch (e) { return h; }
+  };
+
+  // the percent counts up with the ring (only when Home is the tab you look at)
+  function countUp() {
+    const p = R && R.pages[0]; if (!p || T.tab !== 0) return;
+    p.querySelectorAll('.h3-pc').forEach((el) => {
+      const v = +el.dataset.v || 0, t0 = performance.now(), D = 1000;
+      const step = (now) => { const x = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - x, 3); el.textContent = Math.round(v * e); if (x < 1 && el.isConnected) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }
+  // play the course card again when Home is opened (the rings and bars already replay; our animations too)
+  const replay = () => { const p = R && R.pages[0]; if (!p) return;
+    try { p.getAnimations({ subtree: true }).forEach((a) => { if (a.animationName && /^h3/.test(a.animationName)) { a.currentTime = 0; a.play(); } }); } catch (e) { /* fine */ }
+    countUp(); };
+  const _go = goTab;
+  goTab = function (i) { const was = T.tab, r = _go.apply(this, arguments); if (i === 0 && was !== 0) requestAnimationFrame(replay); live(); return r; }; // eslint-disable-line no-global-assign
+  // the fuel only flows while Home is on screen: another tab, or a screen opened on top, pauses it (no work in the background)
+  function live() { const on = T.tab === 0 && !(T.push && T.push.length) && !document.hidden; document.documentElement.classList.toggle('h3-live', on); }
+  document.addEventListener('visibilitychange', live);
+  if (typeof syncScreen === 'function') { const _ss = syncScreen; syncScreen = function () { const r = _ss.apply(this, arguments); live(); return r; }; } // eslint-disable-line no-global-assign
+  setTimeout(live, 0);
+
+  // a group chip: only the course card changes, in place, and plays again
+  const _click = home2Click;
+  home2Click = function (b, d) { // eslint-disable-line no-global-assign
+    if (d && d.h3g) {
+      T.ffg = d.h3g;
+      const old = R && R.pages[0] && R.pages[0].querySelector('.h3-course');
+      if (old) { const x = document.createElement('div'); x.innerHTML = courseCard(); const n = x.firstElementChild; if (n) { const sc = old.querySelector('.h3-chips'), left = sc ? sc.scrollLeft : 0; old.replaceWith(n); const ns = n.querySelector('.h3-chips'); if (ns) ns.scrollLeft = left; countUp(); } }
+      else draw();
+      return true;
+    }
+    return _click.apply(this, arguments);
+  };
+})();
+
+</script>
+<script data-src="js/art.js">
+'use strict';
+/* Teacher 10.20 (2 Dec 2026): detailed picture icons, in the same style as the Owe 2+ icon he called "perfect":
+   small drawings with a few tones, a white page or object, a coloured part and a little badge - not plain line icons.
+   Used in: the + menu, Students (groups, New group, Archived), Settings rows, Units course list, the student page
+   buttons and the Payments summary. He will pick the ones he likes; each place can be switched off in ART_PLACES.
+   How: a light watcher puts the picture into each icon spot after the app draws it (the app's own code is untouched). */
+(function () {
+  // ---------- drawing pieces (all in a 44 x 44 box) ----------
+  const svg = (inner) => `<svg viewBox="0 0 44 44" aria-hidden="true">${inner}</svg>`;
+  const shine = (x, y, w, h, r) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#fff" opacity=".28"/>`;
+  // a calendar page: white, a coloured top, two ring tabs, two grey lines
+  const page = (x, y, w, h, top, dark) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5.5" fill="#fff" stroke="rgba(0,0,0,.09)"/>`
+    + `<path d="M${x} ${y + 5.5}a5.5 5.5 0 0 1 5.5-5.5h${w - 11}a5.5 5.5 0 0 1 5.5 5.5V${y + 9}H${x}z" fill="${top}"/>`
+    + `<rect x="${x + 5}" y="${y - 2.5}" width="2.6" height="6" rx="1.3" fill="${dark}"/><rect x="${x + w - 7.6}" y="${y - 2.5}" width="2.6" height="6" rx="1.3" fill="${dark}"/>`
+    + `<rect x="${x + 4}" y="${y + 13}" width="${w - 12}" height="2.4" rx="1.2" fill="#E5E5EA"/><rect x="${x + 4}" y="${y + 18}" width="${w - 16}" height="2.4" rx="1.2" fill="#E5E5EA"/>`;
+  // a round badge with a white sign inside
+  const G = {
+    x: 'M-2.6-2.6l5.2 5.2M2.6-2.6l-5.2 5.2', plus: 'M0-3v6M-3 0h6', check: 'M-3 .2l2 2 4-4.4', clock: 'M0-3.4V0l2.3 1.5',
+    arrow: 'M-3 0h5.6M.6-2.6L3.2 0 .6 2.6', up: 'M0 3V-2.6M-2.6 0L0-2.6 2.6 0', down: 'M0-3v5.6M-2.6 0L0 2.6 2.6 0',
+  };
+  const badge = (cx, cy, c, g, r = 7.5) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}" stroke="#fff" stroke-width="2"/><path transform="translate(${cx} ${cy})" d="${G[g]}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // a person: head and shoulders, with a lighter face
+  const bust = (cx, cy, s, c, face = '#FFE0C2') => `<path d="M${cx - 9 * s} ${cy + 11 * s}c0-5.5 4-8.5 ${9 * s}-8.5s${9 * s} 3 ${9 * s} 8.5z" fill="${c}"/>`
+    + `<circle cx="${cx}" cy="${cy - 3 * s}" r="${5.2 * s}" fill="${face}"/><path d="M${cx - 5.2 * s} ${cy - 4 * s}a${5.2 * s} ${5.2 * s} 0 0 1 ${10.4 * s} 0c-2-1.4-4-1.8-${5.2 * s}-1.8s-3.2.4-${5.2 * s} 1.8z" fill="#6B4A2F"/>`;
+  const coin = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFB800"/><circle cx="${cx}" cy="${cy}" r="${r - 2.2}" fill="#FFD233"/><path d="M${cx - r * .35} ${cy - r * .5}a${r * .6} ${r * .6} 0 0 1 ${r * .7} 0" stroke="#fff" stroke-width="1.4" fill="none" opacity=".8" stroke-linecap="round"/>`;
+  const wallet = (c, dk) => `<rect x="6" y="12" width="30" height="24" rx="6" fill="${c}"/><path d="M6 18a6 6 0 0 1 6-6h17l-3-4H12a6 6 0 0 0-6 6z" fill="${dk}"/>`
+    + `<rect x="25" y="20" width="13" height="9" rx="4.5" fill="${dk}"/><circle cx="30" cy="24.5" r="2" fill="#fff"/>` + shine(9, 14, 13, 3, 1.5);
+
+  const A = {
+    // + menu
+    pay: svg(wallet('#34C759', '#248A3D') + coin(32, 11, 6.5) + coin(24, 7.5, 5)),
+    addStudent: svg(`<circle cx="22" cy="22" r="17" fill="#E8F1FF"/>` + bust(21, 21, 1.15, '#007AFF') + badge(33, 32, '#34C759', 'plus')),
+    newGroup: svg(bust(13, 22, .85, '#AF52DE') + bust(31, 22, .85, '#FF9500') + bust(22, 24, 1.05, '#5856D6') + badge(35, 34, '#007AFF', 'plus', 6.5)),
+    cancel: svg(page(7, 9, 26, 27, '#FF3B30', '#B3261E') + badge(33, 32, '#FF3B30', 'x')),
+    move: svg(`<g transform="rotate(-10 18 24)">${page(5, 11, 22, 23, '#FFD6A8', '#E08600').replace(/#fff"/, '#FFF7EE"')}</g>` + page(13, 9, 24, 26, '#FF9500', '#C46A00') + badge(34, 33, '#FF9500', 'clock')),
+    extra: svg(page(7, 9, 26, 27, '#AF52DE', '#7D2FA8') + badge(33, 32, '#AF52DE', 'plus')),
+    break: svg(`<rect x="4" y="27" width="36" height="11" rx="5.5" fill="#5AC8FA"/><path d="M4 31c4-2 8 2 12 0s8 2 12 0 8 2 12 0v2H4z" fill="#fff" opacity=".55"/>`
+      + `<circle cx="22" cy="18" r="8" fill="#FFCC00"/><circle cx="22" cy="18" r="5.5" fill="#FFE066"/>`
+      + [0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<rect x="21" y="4.5" width="2" height="4" rx="1" fill="#FF9500" transform="rotate(${a} 22 18)"/>`).join('')),
+    // Students
+    group: (c) => svg(`<circle cx="22" cy="22" r="18" fill="${c}" opacity=".14"/>` + bust(14.5, 22, .8, c) + bust(29.5, 22, .8, c) + bust(22, 24.5, 1, c).replace(`fill="${c}"`, `fill="${c}" stroke="#fff" stroke-width="1.6"`)),
+    archive: svg(`<rect x="7" y="10" width="30" height="8" rx="3" fill="#AEAEB2"/><rect x="9" y="17" width="26" height="19" rx="4" fill="#D1D1D6"/><rect x="17" y="22" width="10" height="3" rx="1.5" fill="#8E8E93"/>` + shine(10, 11.5, 14, 2.4, 1.2) + badge(33, 33, '#8E8E93', 'clock', 6.5)),
+    // Settings
+    account: svg(`<path d="M22 5l14 5v10c0 9-6 15-14 19C14 35 8 29 8 20V10z" fill="#30B0C7"/><path d="M22 5l14 5v10c0 9-6 15-14 19z" fill="#1F8FA3"/><path d="M15.5 21.5l4.5 4.5 8.5-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` + shine(11, 10.5, 8, 2.4, 1.2)),
+    home: svg(`<path d="M8 21L22 9l14 12v14a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z" fill="#fff" stroke="rgba(0,0,0,.09)"/><path d="M5 22L22 7l17 15" fill="none" stroke="#FF3B30" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="26" width="8" height="11" rx="2" fill="#007AFF"/><rect x="27" y="22" width="6" height="5" rx="1.2" fill="#5AC8FA"/><rect x="11" y="22" width="5" height="5" rx="1.2" fill="#5AC8FA"/>`),
+    lessons: svg(`<path d="M22 12c-4-3-10-3.5-15-2.5v24c5-1 11-.5 15 2.5z" fill="#fff" stroke="rgba(0,0,0,.1)"/><path d="M22 12c4-3 10-3.5 15-2.5v24c-5-1-11-.5-15 2.5z" fill="#FFF4E0" stroke="rgba(0,0,0,.1)"/><path d="M11 16h7M11 20h7M11 24h5M26 16h7M26 20h7" stroke="#D1D1D6" stroke-width="1.8" stroke-linecap="round"/><path d="M29 8v12l3-2 3 2V8z" fill="#FF9500"/>`),
+    students: svg(bust(14.5, 22, .85, '#34C759') + bust(29.5, 22, .85, '#007AFF') + bust(22, 24.5, 1.05, '#FF9500')),
+    payments: svg(wallet('#FF3B30', '#C9281F') + coin(31, 10, 6)),
+    look: svg(`<path d="M22 6C12.6 6 6 12.8 6 21.5 6 30 12.4 37 20.6 37c2.4 0 3.4-1.5 3.4-3 0-2.6-2.2-3 .6-5.2 1.6-1.2 4.6-.6 6.6-.6C36 28.2 38 25 38 21 38 12.6 31 6 22 6z" fill="#F2E2C4" stroke="rgba(0,0,0,.08)"/>`
+      + `<circle cx="14" cy="21" r="3.2" fill="#FF3B30"/><circle cx="17.5" cy="13.5" r="3.2" fill="#FFCC00"/><circle cx="25.5" cy="12" r="3.2" fill="#34C759"/><circle cx="31.5" cy="18" r="3.2" fill="#007AFF"/><circle cx="14.5" cy="29" r="3" fill="#AF52DE"/>`),
+    backup: svg(`<path d="M13 33a8 8 0 0 1-1-15.9A10.5 10.5 0 0 1 32.4 15 8.5 8.5 0 0 1 32 33z" fill="#5AC8FA"/><path d="M13 33a8 8 0 0 1-1-15.9A10.5 10.5 0 0 1 22 9z" fill="#7FD6FB"/><path d="M22 30v-10M17.5 24l4.5-4.5 4.5 4.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`),
+    about: svg(`<rect x="6" y="6" width="32" height="32" rx="9" fill="#007AFF"/>` + shine(9, 8, 18, 4, 2) + `<path d="M12 20l10-5 10 5-10 5z" fill="#fff"/><path d="M16 22.5v5c3 2.5 9 2.5 12 0v-5l-6 3z" fill="#CFE3FF"/><path d="M32 20v6" stroke="#FFCC00" stroke-width="2" stroke-linecap="round"/>`),
+    paidDays: svg(page(7, 9, 26, 27, '#34C759', '#248A3D') + badge(33, 32, '#34C759', 'check')),
+    // Units: one picture per course
+    beginner: svg(`<path d="M12 27h20l-2.5 10a2 2 0 0 1-2 1.5h-11a2 2 0 0 1-2-1.5z" fill="#C46A3B"/><rect x="10.5" y="25" width="23" height="4.5" rx="2" fill="#E07B45"/><path d="M22 25V15" stroke="#34C759" stroke-width="2.6" stroke-linecap="round"/><path d="M22 17c-1-5-5-7-10-6 0 5 4 7.5 10 6z" fill="#34C759"/><path d="M22 15c1-5 5-7.5 10-6.5 0 5-4 7.8-10 6.5z" fill="#5BD47A"/>`),
+    elementary: svg(`<rect x="6" y="28" width="9" height="9" rx="2" fill="#30B0C7"/><rect x="15" y="21" width="9" height="16" rx="2" fill="#40C8E0"/><rect x="24" y="14" width="9" height="23" rx="2" fill="#30B0C7"/><path d="M28.5 14V4" stroke="#8E8E93" stroke-width="1.8" stroke-linecap="round"/><path d="M28.5 4.5h8l-2 2.5 2 2.5h-8z" fill="#FF3B30"/>` + shine(16.5, 22.5, 6, 2, 1)),
+    preint: svg(`<path d="M22 13c-4-3-10-3.5-15-2.5v23c5-1 11-.5 15 2.5z" fill="#5AC8FA"/><path d="M22 13c4-3 10-3.5 15-2.5v23c-5-1-11-.5-15 2.5z" fill="#34AADC"/><path d="M22 13v23" stroke="#fff" stroke-width="1.6"/><path d="M11 17h7M11 21h7M26 17h7M26 21h7" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>`),
+    inter: svg(`<path d="M6 12a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5H15l-5 4v-4.4A5 5 0 0 1 6 19z" fill="#007AFF"/><path d="M15 21a5 5 0 0 1 5-5h13a5 5 0 0 1 5 5v7a5 5 0 0 1-4 4.9V37l-5-4H20a5 5 0 0 1-5-5z" fill="#5AC8FA" stroke="#fff" stroke-width="1.6"/><circle cx="21.5" cy="24.5" r="1.6" fill="#fff"/><circle cx="26.5" cy="24.5" r="1.6" fill="#fff"/><circle cx="31.5" cy="24.5" r="1.6" fill="#fff"/>`),
+    upper: svg(`<path d="M4 37l13-21 7 10 4-5 12 16z" fill="#5856D6"/><path d="M17 16l4.6 7.4L19 25l-2-2-2.4 2.6-1.4-1.6z" fill="#fff"/><path d="M28 21l3.3 4.4-2.1.8-1.2-1.4z" fill="#fff" opacity=".85"/><path d="M17 16V6" stroke="#8E8E93" stroke-width="1.8" stroke-linecap="round"/><path d="M17 6.5h8l-2 2.5 2 2.5h-8z" fill="#FF9500"/>`),
+    ielts: svg(`<circle cx="21" cy="23" r="15" fill="#fff" stroke="rgba(0,0,0,.08)"/><circle cx="21" cy="23" r="11" fill="#FF3B30"/><circle cx="21" cy="23" r="7" fill="#fff"/><circle cx="21" cy="23" r="3.4" fill="#FF3B30"/><path d="M21 23L36 8" stroke="#3A3A3C" stroke-width="2.2" stroke-linecap="round"/><path d="M33 6l5-1-1 5-3 .5z" fill="#FF9500"/>`),
+    ielts7: svg(`<path d="M13 7h18v9a9 9 0 0 1-18 0z" fill="#FFCC00"/><path d="M13 9H8v3a6 6 0 0 0 6 6M31 9h5v3a6 6 0 0 1-6 6" fill="none" stroke="#FFB800" stroke-width="2.4"/><rect x="19.5" y="24" width="5" height="6" fill="#FFB800"/><rect x="13" y="30" width="18" height="6" rx="2" fill="#A2845E"/>` + shine(15.5, 9, 4, 9, 2) + `<path d="M22 10.5l1.3 2.6 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z" fill="#fff"/>`),
+    turbo: svg(`<circle cx="22" cy="22" r="17" fill="#FFF1D6"/><path d="M25 5L11 25h9l-3 14 15-21h-9z" fill="#FF9500"/><path d="M25 5L11 25h9z" fill="#FFB340"/>`),
+    // student page buttons, Payments summary
+    phone: svg(`<rect x="12" y="5" width="20" height="34" rx="5" fill="#3A3A3C"/><rect x="14" y="9" width="16" height="25" rx="2" fill="#5AC8FA"/><rect x="19" y="6.5" width="6" height="1.6" rx=".8" fill="#8E8E93"/><circle cx="22" cy="36.5" r="1.3" fill="#8E8E93"/>` + shine(15, 10, 6, 10, 2)),
+    collect: svg(coin(15, 28, 8) + coin(27, 26, 8) + coin(21, 16, 8) + badge(34, 34, '#FF3B30', 'down', 6.5)),
+    paidIn: svg(wallet('#34C759', '#248A3D') + badge(34, 33, '#007AFF', 'check', 6.5)),
+  };
+  window.ART = A;
+
+  // which drawing for which label
+  const BY_LABEL = {
+    'Pay': 'pay', 'Add a student': 'addStudent', 'New group': 'newGroup', 'Cancel a lesson': 'cancel', 'Move a lesson': 'move',
+    'Extra lesson': 'extra', 'Break or holiday': 'break', 'Archived': 'archive',
+    'Account and safety': 'account', 'Home': 'home', 'Lessons': 'lessons', 'Students and groups': 'students', 'Payments': 'payments',
+    'Look': 'look', 'Backup and update': 'backup', 'Paid days': 'paidDays',
+    'Beginner': 'beginner', 'Elementary': 'elementary', 'Pre-Intermediate': 'preint', 'Intermediate': 'inter',
+    'Upper-Intermediate': 'upper', 'IELTS 5.5-6.5': 'ielts', 'IELTS 7+': 'ielts7', 'IELTS Turbo': 'turbo',
+  };
+  // each place can be switched off here after he chooses (true = picture icons)
+  const ART_PLACES = window.ART_PLACES || { plus: true, students: true, settings: true, units: true, student: true, payments: true };
+  window.ART_PLACES = ART_PLACES;
+  const put = (el, name, col) => { const a = A[name]; if (!a) return; el.innerHTML = typeof a === 'function' ? a(col) : a; el.classList.add('art-t'); el.dataset.art = name; };
+  const label = (row) => { if (!row) return ''; const b = row.querySelector('.nx-tx b') || row.querySelector('b') || row.querySelector('span:not(.nx-tile):not(.r30-li):not(.art-b)') || row; return b.textContent.trim().replace(/\s+/g, ' '); };
+
+  function deco(root) {
+    if (!root || !root.querySelectorAll) return;
+    if (ART_PLACES.plus) root.querySelectorAll('.d1-plus button > i:not([data-art])').forEach((i) => { const n = BY_LABEL[label(i.parentElement)]; if (n) put(i, n); });
+    root.querySelectorAll('.nx-row > .nx-tile:not([data-art])').forEach((t) => {
+      const row = t.parentElement, lab = label(row), page = row.closest('.tp-push, .tp-page, .panel');
+      if (row.dataset.nxpush === 'sgrp' || (row.matches('[data-nxpush]') && /group/.test(row.dataset.nxpush || '') && ART_PLACES.students)) {
+        if (ART_PLACES.students) put(t, 'group', getComputedStyle(t).getPropertyValue('--c').trim() || '#007AFF');
+        return;
+      }
+      const n = BY_LABEL[lab]; if (!n) { if (/^Teacher \d/.test(lab) && ART_PLACES.settings) put(t, 'about'); return; }
+      const isSet = ['account', 'home', 'lessons', 'students', 'payments', 'look', 'backup'].includes(n);
+      if (isSet && !ART_PLACES.settings) return;
+      if ((n === 'newGroup' || n === 'archive') && !ART_PLACES.students) return;
+      if (n === 'paidDays' && !ART_PLACES.student) return;
+      put(t, n);
+    });
+    if (ART_PLACES.units) root.querySelectorAll('.r30-lrow > .r30-li:not([data-art])').forEach((t) => { const n = BY_LABEL[label(t.parentElement)]; if (n) put(t, n); });
+    if (ART_PLACES.student) root.querySelectorAll('.nx-pacts > a, .nx-pacts > button').forEach((a) => {
+      const s = a.querySelector('svg:not(.art)'); if (!s || a.dataset.art) return; const t = a.textContent.trim();
+      const n = /phone|call/i.test(t) ? 'phone' : /pay/i.test(t) ? 'pay' : ''; if (!n) return;
+      const sp = document.createElement('span'); sp.className = 'art-b'; sp.innerHTML = A[n]; s.replaceWith(sp); a.dataset.art = n;
+    });
+    if (ART_PLACES.payments) root.querySelectorAll('.r30-stats > div > span:first-child').forEach((e) => {
+      if (e.children.length || e.dataset.art) return; const t = e.textContent.trim();
+      const n = t === 'Still to collect' ? 'collect' : /^Paid for [A-Z][a-z]{2}$/.test(t) ? 'paidIn' : ''; if (!n) return;
+      e.dataset.art = n; e.insertAdjacentHTML('afterbegin', `<span class="art-s">${A[n]}</span>`);
+    });
+  }
+  window.artDeco = deco;
+  // after every draw: one pass on the next frame, only over what changed
+  let q = new Set(), pend = false;
+  const run = () => { pend = false; const list = [...q]; q.clear(); list.forEach((n) => { try { deco(n); } catch (e) { /* the plain icon stays */ } }); };
+  const mo = new MutationObserver((ms) => { ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) q.add(n.parentElement || n); })); if (!pend && q.size) { pend = true; requestAnimationFrame(run); } });
+  const start = () => { const tp = document.getElementById('tp') || document.body; mo.observe(tp, { childList: true, subtree: true }); deco(tp); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+</script>
+<script data-src="js/art2.js">
+'use strict';
+/* Teacher 10.20 (2 Dec 2026), his last wishes for this round:
+   1) Students: he chooses each group's picture himself. A tap on a group's picture opens a small chooser
+      (12 pictures, all in the group's own colour). Saved in S.gicon { groupId: name } (kept in backups and the online copy).
+   2) Units > Courses and Settings: a nicer set in the iPhone app-icon look - a rounded square with a soft colour
+      gradient and shine, and a small detailed white picture inside (not a flat glyph).
+   Loaded after art.js: it replaces those drawings in window.ART and adds the group pictures. */
+(function () {
+  if (!window.ART) return;
+  const A = window.ART;
+  const svg = (inner) => `<svg viewBox="0 0 44 44" aria-hidden="true">${inner}</svg>`;
+  // ---------- app-icon tiles: rounded square, gradient, top shine, soft inner edge ----------
+  let gid = 0;
+  const tile = (c1, c2, inner) => { const id = 'a2g' + (++gid);
+    return svg(`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>`
+      + `<rect x="2" y="2" width="40" height="40" rx="11" fill="url(#${id})"/>`
+      + `<path d="M13 2h18a11 11 0 0 1 11 11v3C33 12 13 12 2 17v-4A11 11 0 0 1 13 2z" fill="#fff" opacity=".2"/>`
+      + `<rect x="2.5" y="2.5" width="39" height="39" rx="10.5" fill="none" stroke="#fff" stroke-opacity=".25"/>` + inner); };
+  const W = '#fff', WS = 'rgba(255,255,255,.62)';
+  // Units > Courses
+  Object.assign(A, {
+    beginner: tile('#7BE495', '#28B463', `<path d="M14 29h16l-1.8 7.2a2 2 0 0 1-2 1.5h-8.4a2 2 0 0 1-2-1.5z" fill="${W}"/><rect x="12.5" y="27" width="19" height="3.6" rx="1.8" fill="${WS}"/><path d="M22 27v-9" stroke="${W}" stroke-width="2.2" stroke-linecap="round"/><path d="M22 20c-1-4.6-4.6-6.6-9-5.8.2 4.4 3.8 6.8 9 5.8z" fill="${W}"/><path d="M22 18c1-4.8 4.8-7 9.4-6.2-.2 4.6-4 7.2-9.4 6.2z" fill="${WS}"/>`),
+    elementary: tile('#5EE7DF', '#16A9B8', `<rect x="9" y="29" width="8" height="7" rx="1.6" fill="${WS}"/><rect x="17" y="23" width="8" height="13" rx="1.6" fill="${W}" opacity=".85"/><rect x="25" y="17" width="8" height="19" rx="1.6" fill="${W}"/><path d="M29 17V8" stroke="${W}" stroke-width="1.8" stroke-linecap="round"/><path d="M29 8.5h7l-1.8 2.3 1.8 2.3h-7z" fill="#FFD60A"/>`),
+    preint: tile('#7DD3FC', '#2F80ED', `<path d="M22 14.5c-3.6-2.6-8.6-3-12.6-2.2v20.4c4-.8 9-.4 12.6 2.2z" fill="${W}"/><path d="M22 14.5c3.6-2.6 8.6-3 12.6-2.2v20.4c-4-.8-9-.4-12.6 2.2z" fill="${WS}"/><path d="M13 18h5.6M13 21.6h5.6M13 25.2h4" stroke="#7DB7F5" stroke-width="1.6" stroke-linecap="round"/><path d="M28 10.5v8.5l2.2-1.5 2.2 1.5v-8.5z" fill="#FF6B6B"/>`),
+    inter: tile('#6EA8FF', '#2353D9', `<path d="M8 14a4.5 4.5 0 0 1 4.5-4.5h12A4.5 4.5 0 0 1 29 14v5.5a4.5 4.5 0 0 1-4.5 4.5H16l-4.5 3.6V24A4.5 4.5 0 0 1 8 19.5z" fill="${W}"/><path d="M16 22.5a4.5 4.5 0 0 1 4.5-4.5h11a4.5 4.5 0 0 1 4.5 4.5V28a4.5 4.5 0 0 1-3.6 4.4V36l-4.4-3.5h-7.5A4.5 4.5 0 0 1 16 28z" fill="${WS}"/><circle cx="21.6" cy="25.4" r="1.4" fill="#2F6BEA"/><circle cx="26" cy="25.4" r="1.4" fill="#2F6BEA"/><circle cx="30.4" cy="25.4" r="1.4" fill="#2F6BEA"/>`),
+    upper: tile('#A78BFA', '#5B3FD9', `<path d="M7 34l11-17 6 8.6 3.4-4.4L37 34z" fill="${W}"/><path d="M18 17l3.6 5.6-2 1.2-1.6-1.6-1.8 2-1.2-1.4z" fill="#C9B8FF"/><path d="M18 17V9" stroke="${W}" stroke-width="1.8" stroke-linecap="round"/><path d="M18 9.5h7l-1.8 2.3 1.8 2.3h-7z" fill="#FFB340"/>`),
+    ielts: tile('#FF9F6B', '#F2453D', `<circle cx="21" cy="23.5" r="11.5" fill="${W}"/><circle cx="21" cy="23.5" r="8" fill="#FF8A65"/><circle cx="21" cy="23.5" r="4.6" fill="${W}"/><circle cx="21" cy="23.5" r="1.8" fill="#F2453D"/><path d="M21 23.5L33 11.5" stroke="#3A3A3C" stroke-width="2" stroke-linecap="round"/><path d="M31 9.5l4.2-.8-.8 4.2-2.6.4z" fill="#FFD60A"/>`),
+    ielts7: tile('#FFE27A', '#F5A623', `<path d="M15 10h14v8a7 7 0 0 1-14 0z" fill="${W}"/><path d="M15 12h-4v2.4a4.8 4.8 0 0 0 4.8 4.8M29 12h4v2.4a4.8 4.8 0 0 1-4.8 4.8" fill="none" stroke="${W}" stroke-width="2"/><rect x="20" y="24.5" width="4" height="4.5" fill="${W}"/><rect x="15.5" y="29" width="13" height="5" rx="1.6" fill="${WS}"/><path d="M22 12.4l1.1 2.2 2.4.4-1.7 1.7.4 2.4-2.2-1.2-2.2 1.2.4-2.4-1.7-1.7 2.4-.4z" fill="#F5A623"/>`),
+    turbo: tile('#F472B6', '#9333EA', `<path d="M24.5 8L13 24h7.6l-2.6 12L30 19.6h-7.6z" fill="${W}"/><path d="M24.5 8L13 24h7.6z" fill="${WS}"/>`),
+  });
+  // Settings
+  Object.assign(A, {
+    account: tile('#5EEAD4', '#0E9AA7', `<path d="M22 8l11 4v8.4c0 7-4.6 11.8-11 15-6.4-3.2-11-8-11-15V12z" fill="${W}"/><path d="M22 8l11 4v8.4c0 7-4.6 11.8-11 15z" fill="${WS}"/><rect x="17.5" y="20" width="9" height="7.4" rx="1.8" fill="#0E9AA7"/><path d="M19.4 20v-2.2a2.6 2.6 0 0 1 5.2 0V20" fill="none" stroke="#0E9AA7" stroke-width="1.8"/>`),
+    home: tile('#60A5FA', '#1D4ED8', `<path d="M11 21L22 12l11 9v12a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2z" fill="${W}"/><path d="M9 22L22 10.5 35 22" fill="none" stroke="${WS}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="19" y="26" width="6" height="9" rx="1.6" fill="#3B82F6"/><rect x="26.6" y="23" width="4" height="3.6" rx="1" fill="#93C5FD"/>`),
+    lessons: tile('#FDBA74', '#EA580C', `<path d="M22 14c-3.6-2.6-8.6-3-12.6-2.2v20.4c4-.8 9-.4 12.6 2.2z" fill="${W}"/><path d="M22 14c3.6-2.6 8.6-3 12.6-2.2v20.4c-4-.8-9-.4-12.6 2.2z" fill="${WS}"/><path d="M13 18h5.4M13 21.6h5.4M25.6 18H31M25.6 21.6H31" stroke="#F59E0B" stroke-width="1.6" stroke-linecap="round"/>`),
+    students: tile('#86EFAC', '#16A34A', `<circle cx="15" cy="18" r="3.6" fill="${WS}"/><circle cx="29" cy="18" r="3.6" fill="${WS}"/><path d="M8.6 30c0-4 2.8-6.4 6.4-6.4s6.4 2.4 6.4 6.4zM22.6 30c0-4 2.8-6.4 6.4-6.4s6.4 2.4 6.4 6.4z" fill="${WS}"/><circle cx="22" cy="20" r="4.4" fill="${W}"/><path d="M14.4 34c0-4.8 3.4-7.6 7.6-7.6s7.6 2.8 7.6 7.6z" fill="${W}"/>`),
+    payments: tile('#FDA4AF', '#E11D48', `<rect x="9" y="15" width="26" height="19" rx="4.6" fill="${W}"/><path d="M9 19.6a4.6 4.6 0 0 1 4.6-4.6h15l-2.4-3.4H13.6A4.6 4.6 0 0 0 9 16.2z" fill="${WS}"/><rect x="25" y="21" width="11" height="7.4" rx="3.7" fill="#FDA4AF"/><circle cx="29.4" cy="24.7" r="1.7" fill="${W}"/><circle cx="32" cy="12" r="4.4" fill="#FFD60A" stroke="${W}" stroke-width="1.4"/>`),
+    look: tile('#C4B5FD', '#7C3AED', `<path d="M22 10c-7.4 0-12.6 5.4-12.6 12.2 0 6.8 5 12.2 11.4 12.2 1.9 0 2.7-1.2 2.7-2.4 0-2-1.7-2.4.5-4.1 1.3-1 3.6-.5 5.2-.5 3.8 0 5.4-2.5 5.4-5.7C34.6 15.2 29.1 10 22 10z" fill="${W}"/><circle cx="15.6" cy="22" r="2.4" fill="#FF3B30"/><circle cx="18.4" cy="16.2" r="2.4" fill="#FFCC00"/><circle cx="24.6" cy="15" r="2.4" fill="#34C759"/><circle cx="29.2" cy="19.6" r="2.4" fill="#007AFF"/>`),
+    backup: tile('#7DD3FC', '#0284C7', `<path d="M14.6 32.6a6.4 6.4 0 0 1-.8-12.7 8.4 8.4 0 0 1 16.3-1.6 6.8 6.8 0 0 1-.3 14.3z" fill="${W}"/><path d="M22 29.4v-8M18.4 24.4l3.6-3.6 3.6 3.6" fill="none" stroke="#0EA5E9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`),
+    about: tile('#4B5563', '#111827', `<path d="M10.5 20l11.5-5.6L33.5 20 22 25.6z" fill="${W}"/><path d="M15.4 22.6v5.2c3.6 3 9.6 3 13.2 0v-5.2L22 25.8z" fill="${WS}"/><path d="M33.5 20v6.4" stroke="#FFD60A" stroke-width="1.8" stroke-linecap="round"/><circle cx="33.5" cy="27.4" r="1.4" fill="#FFD60A"/>`),
+  });
+
+  // ---------- group pictures he can choose (each in the group's colour) ----------
+  const lt = (c, p) => `color-mix(in srgb, ${c} ${p}%, #fff)`;
+  const face = '#FFE0C2', hair = '#6B4A2F';
+  const head = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${face}"/><path d="M${cx - r} ${cy - r * .2}a${r} ${r} 0 0 1 ${2 * r} 0c-1.6-1-3.2-1.4-${r}-1.4s-2.6.4-${r} 1.4z" fill="${hair}"/>`;
+  const GP = {
+    people: (c) => svg(`<circle cx="22" cy="22" r="18" fill="${lt(c, 16)}"/><path d="M6.8 33c0-4.6 3.2-7.2 7.4-7.2s7.4 2.6 7.4 7.2zM22.4 33c0-4.6 3.2-7.2 7.4-7.2s7.4 2.6 7.4 7.2z" fill="${lt(c, 60)}"/>` + head(14.2, 19.6, 4.2) + head(29.8, 19.6, 4.2) + `<path d="M13 36c0-5.6 4-8.8 9-8.8s9 3.2 9 8.8z" fill="${c}" stroke="#fff" stroke-width="1.4"/>` + head(22, 22, 5)),
+    cap: (c) => svg(`<circle cx="22" cy="22" r="18" fill="${lt(c, 16)}"/><path d="M6 19l16-7.5L38 19l-16 7.5z" fill="${c}"/><path d="M13 22.4v6.6c4.6 4 13.4 4 18 0v-6.6l-9 4.2z" fill="${lt(c, 70)}"/><path d="M38 19v8" stroke="#FFCC00" stroke-width="2" stroke-linecap="round"/><circle cx="38" cy="28.4" r="1.8" fill="#FFCC00"/>`),
+    books: (c) => svg(`<rect x="8" y="27" width="28" height="7" rx="2" fill="${c}"/><rect x="10" y="20" width="25" height="7" rx="2" fill="${lt(c, 55)}"/><rect x="7" y="13" width="26" height="7" rx="2" fill="${lt(c, 80)}"/><path d="M11 30.5h14M13 23.5h14M10 16.5h14" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/><path d="M29 13v8l2-1.4 2 1.4v-8z" fill="#FF3B30"/>`),
+    abc: (c) => svg(`<rect x="5" y="22" width="13" height="13" rx="3" fill="${c}"/><rect x="17" y="10" width="13" height="13" rx="3" fill="${lt(c, 60)}"/><rect x="26" y="22" width="13" height="13" rx="3" fill="${lt(c, 80)}"/><text x="11.5" y="32" font-size="9" font-weight="800" text-anchor="middle" fill="#fff" font-family="-apple-system,Segoe UI,Roboto,sans-serif">A</text><text x="23.5" y="20" font-size="9" font-weight="800" text-anchor="middle" fill="#fff" font-family="-apple-system,Segoe UI,Roboto,sans-serif">B</text><text x="32.5" y="32" font-size="9" font-weight="800" text-anchor="middle" fill="${c}" font-family="-apple-system,Segoe UI,Roboto,sans-serif">C</text>`),
+    star: (c) => svg(`<circle cx="22" cy="22" r="18" fill="${lt(c, 16)}"/><path d="M22 8.5l4.1 8.4 9.2 1.3-6.7 6.5 1.6 9.1L22 29.5l-8.2 4.3 1.6-9.1-6.7-6.5 9.2-1.3z" fill="${c}"/><path d="M22 8.5l4.1 8.4 9.2 1.3L22 22z" fill="#fff" opacity=".25"/>`),
+    globe: (c) => svg(`<circle cx="22" cy="22" r="15" fill="${lt(c, 55)}"/><path d="M14 13c3 1 3 4 6 4s2 4 0 5-4 1-4 4-2 3-4 2c-2-3-3-6-2-10zM26 9.5c2 2 1 4 3 5s4-1 5 2c.6 2-1 3-3 3s-3 2-2 4 3 3 3 6c-2 2-4 3-6 3 0-3-2-4-2-7s2-4 1-6-3-2-2-5z" fill="${c}"/><circle cx="22" cy="22" r="15" fill="none" stroke="#fff" stroke-width="1.4" opacity=".7"/>`),
+    bulb: (c) => svg(`<circle cx="22" cy="22" r="18" fill="${lt(c, 16)}"/><path d="M22 8a10 10 0 0 0-6 18c1 .8 1.6 2 1.6 3.2V30h8.8v-.8c0-1.2.6-2.4 1.6-3.2A10 10 0 0 0 22 8z" fill="#FFCC00"/><path d="M18 13.5a6 6 0 0 1 4-1.8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="17.6" y="30.6" width="8.8" height="2.6" rx="1.3" fill="${c}"/><rect x="18.6" y="33.6" width="6.8" height="2.6" rx="1.3" fill="${lt(c, 60)}"/>`),
+    palette: (c) => svg(`<path d="M22 6C12.6 6 6 12.8 6 21.5 6 30 12.4 37 20.6 37c2.4 0 3.4-1.5 3.4-3 0-2.6-2.2-3 .6-5.2 1.6-1.2 4.6-.6 6.6-.6C36 28.2 38 25 38 21 38 12.6 31 6 22 6z" fill="${lt(c, 22)}" stroke="${lt(c, 55)}"/><circle cx="14" cy="21" r="3.2" fill="#FF3B30"/><circle cx="17.5" cy="13.5" r="3.2" fill="#FFCC00"/><circle cx="25.5" cy="12" r="3.2" fill="#34C759"/><circle cx="31.5" cy="18" r="3.2" fill="${c}"/>`),
+    music: (c) => svg(`<circle cx="22" cy="22" r="18" fill="${lt(c, 16)}"/><path d="M17 30V13l15-3v16" fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="14" cy="30.5" rx="4.4" ry="3.4" fill="${c}"/><ellipse cx="29" cy="26.5" rx="4.4" ry="3.4" fill="${c}"/><path d="M17 16.5l15-3" stroke="${lt(c, 60)}" stroke-width="2.6"/>`),
+    ball: (c) => svg(`<circle cx="22" cy="22" r="15" fill="#fff" stroke="rgba(0,0,0,.12)"/><path d="M22 15.5l5.6 4-2.1 6.6h-7l-2.1-6.6z" fill="${c}"/><path d="M22 15.5V8.4M27.6 19.5l6.6-2.4M25.5 26.1l4 5.6M18.5 26.1l-4 5.6M16.4 19.5l-6.6-2.4" stroke="${c}" stroke-width="1.6"/><path d="M18 8.6l4-1.4 4 1.4-1 3h-6zM34.6 14.6l1.6 4-1.6 3.6-2.4-2 .4-4.6zM9.4 14.6l-1.6 4 1.6 3.6 2.4-2-.4-4.6z" fill="${lt(c, 55)}"/>`),
+    puzzle: (c) => svg(`<path d="M8 12h9a3.4 3.4 0 1 1 6.8 0H33v9.4a3.4 3.4 0 1 0 0 6.8V36H23.8a3.4 3.4 0 1 0-6.8 0H8z" fill="${c}"/><path d="M8 12h9a3.4 3.4 0 1 1 6.8 0H33v9.4H8z" fill="#fff" opacity=".2"/><path d="M20.4 12v24M8 24h25" stroke="#fff" stroke-width="1.4" opacity=".55"/>`),
+    trophy: (c) => svg(`<circle cx="22" cy="22" r="18" fill="${lt(c, 16)}"/><path d="M15 10h14v8a7 7 0 0 1-14 0z" fill="#FFCC00"/><path d="M15 12h-4v2.4a4.8 4.8 0 0 0 4.8 4.8M29 12h4v2.4a4.8 4.8 0 0 1-4.8 4.8" fill="none" stroke="#FFB800" stroke-width="2"/><rect x="20" y="24.5" width="4" height="4.5" fill="#FFB800"/><rect x="15.5" y="29" width="13" height="5" rx="1.6" fill="${c}"/>`),
+  };
+  const GLIST = ['people', 'cap', 'books', 'abc', 'star', 'globe', 'bulb', 'palette', 'music', 'ball', 'puzzle', 'trophy'];
+  const GNAME = { people: 'Class', cap: 'Graduates', books: 'Books', abc: 'Letters', star: 'Stars', globe: 'World', bulb: 'Ideas', palette: 'Art', music: 'Music', ball: 'Sport', puzzle: 'Puzzle', trophy: 'Winners' };
+  const chosen = (gid) => (S.gicon && S.gicon[gid]) || 'people';
+  A.group = (c, gidArg) => (GP[chosen(gidArg)] || GP.people)(c);
+  window.ART_GROUP = GP;
+
+  // put the chosen picture on every group row (Students tab, group lists): art.js calls ART.group(colour); we pass the id too
+  function decoGroups(root) {
+    if (!root || !root.querySelectorAll || !window.ART_PLACES || !ART_PLACES.students) return;
+    root.querySelectorAll('.nx-row[data-nxpush="sgrp"] > .nx-tile').forEach((t) => {
+      const row = t.parentElement, g = row.dataset.g || row.dataset.gid, c = getComputedStyle(t).getPropertyValue('--c').trim() || '#007AFF';
+      const name = chosen(g); if (t.dataset.gk === name + c) return;
+      t.innerHTML = GP[name](c); t.classList.add('art-t', 'a2-pick'); t.dataset.art = 'group'; t.dataset.gk = name + c;
+    });
+  }
+  const mo = new MutationObserver(() => { if (!mo.p) { mo.p = 1; requestAnimationFrame(() => { mo.p = 0; decoGroups(document.getElementById('tp')); }); } });
+  const start = () => { const tp = document.getElementById('tp') || document.body; mo.observe(tp, { childList: true, subtree: true }); decoGroups(tp); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else setTimeout(start, 0);
+
+  // ---------- the chooser: tap a group's picture ----------
+  if (typeof SHEETS !== 'undefined') {
+    SHEETS.a2gicon = (s) => {
+      const g = typeof gById === 'function' && gById(s.g); if (!g) return '';
+      const c = gColor(g), cur = chosen(g.id);
+      return `<div class="tp-sh-h"><span></span><b>Picture for ${esc(g.name)}</b><button class="tp-back strong" data-closesheet>Done</button></div>
+        <p class="a2-note">Choose how ${esc(g.name)} looks in Students. The colour stays the group's colour.</p>
+        <div class="a2-grid">${GLIST.map((n) => `<button class="a2-opt${n === cur ? ' on' : ''}" data-a2g="${g.id}|${n}"><span>${GP[n](c)}</span><small>${GNAME[n]}</small></button>`).join('')}</div>`;
+    };
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest && e.target.closest('.nx-row[data-nxpush="sgrp"] > .nx-tile.a2-pick');
+    if (t) { e.preventDefault(); e.stopPropagation(); const row = t.parentElement, g = row.dataset.g || row.dataset.gid; if (g && typeof openSheet === 'function') openSheet({ s: 'a2gicon', g }); return; }
+    const o = e.target.closest && e.target.closest('[data-a2g]'); if (!o) return;
+    e.preventDefault(); e.stopPropagation();
+    const [g, n] = o.dataset.a2g.split('|'); S.gicon = Object.assign({}, S.gicon || {}, { [g]: n }); if (n === 'people') delete S.gicon[g];
+    save(); draw();
+  }, true);
+})();
 
 </script>
   <script>

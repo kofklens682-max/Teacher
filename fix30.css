@@ -18,7 +18,3 @@
 .f30-tick.on{background:#34C759;border-color:#34C759}
 .f30-day[disabled] .f30-tick{visibility:hidden;width:0;border:0}
 .f30-day small.f30ok{color:#248A3D;background:none}.f30-day small.f30no{color:#FF3B30;background:none}
-.f30-disc{margin:2px 0 10px;padding:10px 12px;border-radius:14px;background:rgba(255,149,0,.12);font-size:14px;line-height:1.45;color:#1C1C1E}
-.f30-disc span{display:block}
-.f30-disc i{font-style:normal;white-space:nowrap}.f30-disc i.t{font-weight:700}
-.f30-disc .tp-pill{display:inline-flex;margin-top:8px;white-space:nowrap}

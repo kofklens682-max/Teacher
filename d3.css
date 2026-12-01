@@ -1,0 +1,8 @@
+/* Teacher 10.20 (1 Dec 2026 night): screens on top (student, class, birthdays...) open faster on the phone.
+   Parts of a screen that are below the bottom edge are built only when you scroll near them
+   (the student page is ~2160 px tall, the phone shows ~800 px). Measured on a 4x slowed CPU:
+   tap 104 -> 55 ms, first picture 145 -> 91 ms. Looks the same. */
+html body .tp-push .tp-inner > :nth-child(n+4) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
+}

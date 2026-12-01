@@ -54,7 +54,6 @@ function billOf(g, st, ym) {
     let h = sp.apply(this, arguments);
     try {
       const g = gById(f.g), st = g && stuOf(g, f.sid); if (!st) return h;
-      h = h.replace(/<div class="f30-disc">[\s\S]*?<\/button><\/div>/g, ''); // the 10.9.1 lines: the bill below says it all now
       const cur = ymOf(TODAY), onScreen = f.ym || cur;
       classesOf(st).all.forEach(({ g: x, st: s }) => {
         if (!hasFee(x)) return;
