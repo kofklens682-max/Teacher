@@ -1,0 +1,9 @@
+/* 1 Dec 2026, second round. Loaded last. See js/d2.js. */
+
+/* + menu: after a row is chosen the menu fades away (opacity and a small drop: moved by the graphics chip) while the pop-up
+   it opened slides up; the clip stays fully open so nothing is redrawn on each picture. */
+#tp > .d1-plus.d2-pick:not(.open){clip-path:inset(-40px round 20px);transition:opacity .16s ease,transform .22s cubic-bezier(.4,0,.6,1),visibility 0s .22s !important}
+
+/* Speed meter: the line about the screen speed */
+.r30-mpanel .r30-hz{color:#FF9500;font-weight:600}
+.r30-mpanel .r30-hz.ok{color:#34C759}

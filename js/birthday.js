@@ -60,14 +60,33 @@
       return t.innerHTML;
     } catch (e) { return h; }
   };
-  PUSH.bdays = function () {
-    const L = f20Birthdays(), soon = L.filter((x) => x.days <= 30), later = L.filter((x) => x.days > 30);
-    const row = (x) => `<button class="nx-row" data-nxpush="sprof" data-g="${x.g.id}" data-sid="${x.st.id}">${nxAv(x.st)}<span class="nx-tx"><b>${esc(x.st.name)}</b><small>${when(x)} · ${esc(x.g.solo ? 'Individual' : x.g.name)}</small></span><em class="f20-left${x.days === 0 ? ' on' : ''}">${left(x.days)}</em>${chev()}</button>`;
-    const sec = (name, rows) => (rows.length ? `<div class="nx-sec">${name}</div><div class="nx-list">${rows.map(row).join('')}</div>` : '');
-    return `${backBar('Back', '')}<div class="tp-inner" style="--bc:${typeof f20BdayCol === 'function' ? f20BdayCol() : '#FF2D55'}">
-      <div class="nx-title">Birthdays</div><p class="nx-sub">${soon.length ? `${soon.length} in the next 30 days` : L.length ? 'None in the next 30 days' : 'No birthdays saved yet'}</p>
-      ${sec('Next 30 days', soon)}${sec('Later', later)}
-      ${!L.length ? `<div class="tp-empty2">${ic('PartyPopper')}<b>No birthdays yet</b><span>Open a student, tap Edit and fill in Birthday.</span></div>` : ''}
+  /* 1 Dec 2026 (user): "two tabs, this year and the next year" - the birthdays still to come this year, and next year's.
+     Each tab lists them month by month, soonest first. A tap on the switch only shows the other list (nothing is rebuilt);
+     the choice is kept on the screen (sc.yr), so coming back from a student page keeps the same tab. */
+  const leftL = (n) => (n > 60 ? `in ${Math.round(n / 30.4)} months` : left(n));
+  PUSH.bdays = function (sc) {
+    const L = f20Birthdays(), Y = day0().getFullYear();
+    const thisY = L.filter((x) => x.date.getFullYear() === Y), nextY = L.filter((x) => x.date.getFullYear() > Y);
+    const yr = sc && sc.yr === 'next' ? 'next' : 'this';
+    const row = (x) => `<button class="nx-row" data-nxpush="sprof" data-g="${x.g.id}" data-sid="${x.st.id}">${nxAv(x.st)}<span class="nx-tx"><b>${esc(x.st.name)}</b><small>${when(x)} · ${esc(x.g.solo ? 'Individual' : x.g.name)}</small></span><em class="f20-left${x.days === 0 ? ' on' : ''}">${leftL(x.days)}</em>${chev()}</button>`;
+    const months = (rows) => { const by = []; rows.forEach((x) => { const m = x.date.getMonth(), last = by[by.length - 1]; if (last && last.m === m) last.rows.push(x); else by.push({ m, rows: [x] }); });
+      return by.map((b) => `<div class="nx-sec">${MONTHS[b.m]}<span class="b2-n">${b.rows.length}</span></div><div class="nx-list">${b.rows.map(row).join('')}</div>`).join(''); };
+    const pane = (rows, which, y) => `<div class="b2-pane${yr === which ? ' on' : ''}" data-b2pane="${which}">
+      <p class="nx-sub b2-sub">${rows.length ? `${rows.length} ${rows.length === 1 ? 'birthday' : 'birthdays'} ${which === 'this' ? `still to come in ${y}` : `in ${y}`}` : which === 'this' ? `No more birthdays in ${y}` : `No birthdays in ${y} yet`}</p>
+      ${rows.length ? months(rows) : `<div class="tp-empty2">${ic('PartyPopper')}<b>${which === 'this' ? `Nothing left in ${y}` : 'Nothing here yet'}</b><span>${which === 'this' ? 'The next ones are in Next year.' : 'Open a student, tap Edit and fill in Birthday.'}</span></div>`}</div>`;
+    return `${backBar('Back', '')}<div class="tp-inner b2-page" style="--bc:${typeof f20BdayCol === 'function' ? f20BdayCol() : '#FF2D55'}">
+      <div class="nx-title">Birthdays</div>
+      ${L.length ? `<div class="nx-seg big b2-seg" data-noswipe><button class="${yr === 'this' ? 'on' : ''}" data-b2yr="this">This year</button><button class="${yr === 'next' ? 'on' : ''}" data-b2yr="next">Next year</button></div>
+      ${pane(thisY, 'this', Y)}${pane(nextY, 'next', Y + 1)}` : `<p class="nx-sub">No birthdays saved yet</p><div class="tp-empty2">${ic('PartyPopper')}<b>No birthdays yet</b><span>Open a student, tap Edit and fill in Birthday.</span></div>`}
       ${L.none ? `<p class="nx-foot">${L.none} student${L.none === 1 ? ' has' : 's have'} no birthday saved. Open the student, tap Edit, fill in Birthday.</p>` : ''}</div>`;
   };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-b2yr]'); if (!b) return;
+    const page = b.closest('.b2-page'); if (!page) return;
+    const yr = b.dataset.b2yr;
+    b.parentNode.querySelectorAll('[data-b2yr]').forEach((x) => x.classList.toggle('on', x === b));
+    page.querySelectorAll('[data-b2pane]').forEach((p) => p.classList.toggle('on', p.dataset.b2pane === yr));
+    const top = T.push && T.push[T.push.length - 1]; if (top && top.s === 'bdays') top.yr = yr;
+    const scr = page.closest('.tp-push'); if (scr && scr.scrollTop > 0) scr.scrollTop = 0;
+  });
 })();

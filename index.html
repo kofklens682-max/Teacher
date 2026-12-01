@@ -2787,6 +2787,15 @@ html .f20-left.on{color:#fff;background:var(--bc,#FF2D55);border-radius:999px;pa
 .wc-tick{color:#007AFF;display:flex}.wc-tick svg{width:20px;height:20px;stroke-width:3}
 .wc-tile{background:conic-gradient(#FF3B30,#FF9500,#FFCC00,#34C759,#32ADE6,#007AFF,#5856D6,#AF52DE,#FF2D55,#FF3B30) !important;color:#fff}
 
+/* 1 Dec 2026: Birthdays page - This year | Next year (js/birthday.js). Only the chosen list is shown; it fades up a little. */
+.b2-page .b2-seg{margin:6px 0 4px}
+.b2-pane{display:none}
+.b2-pane.on{display:block;animation:b2In .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes b2In{from{opacity:0;transform:translateY(8px)}}
+.b2-page .b2-sub{margin:8px 2px 2px}
+.b2-page .nx-sec{display:flex;align-items:baseline;gap:6px}
+.b2-page .b2-n{font-weight:600;opacity:.55}
+
 </style>
 <style data-src="fix21.css">
 /* 18 Nov 2026: pop-ups stay on the bottom edge, one page sinks behind a pop-up with its own color around it, smooth sink,
@@ -3263,6 +3272,18 @@ html body .r30-mm .d1-amt b{display:block;white-space:nowrap;font-size:min(26px,
 html body .r30-mm .d1-amt b svg{display:inline-block;vertical-align:-3px;margin-right:4px}
 .r30-mm .d1-cap{display:block;font-style:normal;font-size:12.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;margin-bottom:3px;opacity:.85}
 .r30-mm .d1-amt u{text-decoration:none;font-size:.62em;font-weight:600}
+
+</style>
+<style data-src="d2.css">
+/* 1 Dec 2026, second round. Loaded last. See js/d2.js. */
+
+/* + menu: after a row is chosen the menu fades away (opacity and a small drop: moved by the graphics chip) while the pop-up
+   it opened slides up; the clip stays fully open so nothing is redrawn on each picture. */
+#tp > .d1-plus.d2-pick:not(.open){clip-path:inset(-40px round 20px);transition:opacity .16s ease,transform .22s cubic-bezier(.4,0,.6,1),visibility 0s .22s !important}
+
+/* Speed meter: the line about the screen speed */
+.r30-mpanel .r30-hz{color:#FF9500;font-weight:600}
+.r30-mpanel .r30-hz.ok{color:#34C759}
 
 </style>
   <script>try { screen.orientation.lock('portrait-primary').catch(function () {}); } catch (e) {}</script>
@@ -5265,7 +5286,7 @@ document.addEventListener('DOMContentLoaded', () => { if (typeof SHEETS !== 'und
 /* The teacher app: Home (group tiles) · Units (the course) · Attendance ("everyone is here, tap who isn't") · Books.
    Built from the model the user approved in the Teen Course Plan page. C = the course (data/course.js), S = your data (store.js). */
 
-const VERSION_LABEL = 'Teacher 10.14';
+const VERSION_LABEL = 'Teacher 10.15';
 const GRAD = { A1: ['#34C759', '#248A3D'], A2: ['#32ADE6', '#007AFF'], B1: ['#5856D6', '#5856D6'], 'B1+': ['#5856D6', '#5856D6'], B2: ['#AF52DE', '#8944AB'], I1: ['#FF2D55', '#FF2D55'], I2: ['#FF9500', '#FF3B30'], IT: ['#FF3B30', '#D30F45'], K2: ['#FF9500', '#FF2D55'], K3: ['#00C7BE', '#0C817B'], K4: ['#32ADE6', '#0071A4'], K5: ['#AF52DE', '#8944AB'], own: ['#FF9500', '#FF9500'] };
 const TOPIC = ['#34C759', '#248A3D', '#FF9500', '#FF2D55', '#32ADE6', '#007AFF', '#5856D6', '#5856D6', '#FF9500', '#FF3B30', '#5856D6', '#5856D6', '#00C7BE', '#0C817B', '#32ADE6', '#0071A4', '#FF9500', '#FF9500'];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -10127,16 +10148,35 @@ setTimeout(() => {
       return t.innerHTML;
     } catch (e) { return h; }
   };
-  PUSH.bdays = function () {
-    const L = f20Birthdays(), soon = L.filter((x) => x.days <= 30), later = L.filter((x) => x.days > 30);
-    const row = (x) => `<button class="nx-row" data-nxpush="sprof" data-g="${x.g.id}" data-sid="${x.st.id}">${nxAv(x.st)}<span class="nx-tx"><b>${esc(x.st.name)}</b><small>${when(x)} · ${esc(x.g.solo ? 'Individual' : x.g.name)}</small></span><em class="f20-left${x.days === 0 ? ' on' : ''}">${left(x.days)}</em>${chev()}</button>`;
-    const sec = (name, rows) => (rows.length ? `<div class="nx-sec">${name}</div><div class="nx-list">${rows.map(row).join('')}</div>` : '');
-    return `${backBar('Back', '')}<div class="tp-inner" style="--bc:${typeof f20BdayCol === 'function' ? f20BdayCol() : '#FF2D55'}">
-      <div class="nx-title">Birthdays</div><p class="nx-sub">${soon.length ? `${soon.length} in the next 30 days` : L.length ? 'None in the next 30 days' : 'No birthdays saved yet'}</p>
-      ${sec('Next 30 days', soon)}${sec('Later', later)}
-      ${!L.length ? `<div class="tp-empty2">${ic('PartyPopper')}<b>No birthdays yet</b><span>Open a student, tap Edit and fill in Birthday.</span></div>` : ''}
+  /* 1 Dec 2026 (user): "two tabs, this year and the next year" - the birthdays still to come this year, and next year's.
+     Each tab lists them month by month, soonest first. A tap on the switch only shows the other list (nothing is rebuilt);
+     the choice is kept on the screen (sc.yr), so coming back from a student page keeps the same tab. */
+  const leftL = (n) => (n > 60 ? `in ${Math.round(n / 30.4)} months` : left(n));
+  PUSH.bdays = function (sc) {
+    const L = f20Birthdays(), Y = day0().getFullYear();
+    const thisY = L.filter((x) => x.date.getFullYear() === Y), nextY = L.filter((x) => x.date.getFullYear() > Y);
+    const yr = sc && sc.yr === 'next' ? 'next' : 'this';
+    const row = (x) => `<button class="nx-row" data-nxpush="sprof" data-g="${x.g.id}" data-sid="${x.st.id}">${nxAv(x.st)}<span class="nx-tx"><b>${esc(x.st.name)}</b><small>${when(x)} · ${esc(x.g.solo ? 'Individual' : x.g.name)}</small></span><em class="f20-left${x.days === 0 ? ' on' : ''}">${leftL(x.days)}</em>${chev()}</button>`;
+    const months = (rows) => { const by = []; rows.forEach((x) => { const m = x.date.getMonth(), last = by[by.length - 1]; if (last && last.m === m) last.rows.push(x); else by.push({ m, rows: [x] }); });
+      return by.map((b) => `<div class="nx-sec">${MONTHS[b.m]}<span class="b2-n">${b.rows.length}</span></div><div class="nx-list">${b.rows.map(row).join('')}</div>`).join(''); };
+    const pane = (rows, which, y) => `<div class="b2-pane${yr === which ? ' on' : ''}" data-b2pane="${which}">
+      <p class="nx-sub b2-sub">${rows.length ? `${rows.length} ${rows.length === 1 ? 'birthday' : 'birthdays'} ${which === 'this' ? `still to come in ${y}` : `in ${y}`}` : which === 'this' ? `No more birthdays in ${y}` : `No birthdays in ${y} yet`}</p>
+      ${rows.length ? months(rows) : `<div class="tp-empty2">${ic('PartyPopper')}<b>${which === 'this' ? `Nothing left in ${y}` : 'Nothing here yet'}</b><span>${which === 'this' ? 'The next ones are in Next year.' : 'Open a student, tap Edit and fill in Birthday.'}</span></div>`}</div>`;
+    return `${backBar('Back', '')}<div class="tp-inner b2-page" style="--bc:${typeof f20BdayCol === 'function' ? f20BdayCol() : '#FF2D55'}">
+      <div class="nx-title">Birthdays</div>
+      ${L.length ? `<div class="nx-seg big b2-seg" data-noswipe><button class="${yr === 'this' ? 'on' : ''}" data-b2yr="this">This year</button><button class="${yr === 'next' ? 'on' : ''}" data-b2yr="next">Next year</button></div>
+      ${pane(thisY, 'this', Y)}${pane(nextY, 'next', Y + 1)}` : `<p class="nx-sub">No birthdays saved yet</p><div class="tp-empty2">${ic('PartyPopper')}<b>No birthdays yet</b><span>Open a student, tap Edit and fill in Birthday.</span></div>`}
       ${L.none ? `<p class="nx-foot">${L.none} student${L.none === 1 ? ' has' : 's have'} no birthday saved. Open the student, tap Edit, fill in Birthday.</p>` : ''}</div>`;
   };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-b2yr]'); if (!b) return;
+    const page = b.closest('.b2-page'); if (!page) return;
+    const yr = b.dataset.b2yr;
+    b.parentNode.querySelectorAll('[data-b2yr]').forEach((x) => x.classList.toggle('on', x === b));
+    page.querySelectorAll('[data-b2pane]').forEach((p) => p.classList.toggle('on', p.dataset.b2pane === yr));
+    const top = T.push && T.push[T.push.length - 1]; if (top && top.s === 'bdays') top.yr = yr;
+    const scr = page.closest('.tp-push'); if (scr && scr.scrollTop > 0) scr.scrollTop = 0;
+  });
 })();
 
 </script>
@@ -11869,14 +11909,21 @@ NX.wkOpen = false;
   const TABN = { 0: 'Home', 1: 'Units', 2: 'Students', 3: 'Library', 4: 'Payments' };
   const where = () => { const top = T.push && T.push[T.push.length - 1]; const s = T.sheet && T.sheet.s ? 'pop-up ' + T.sheet.s : top ? ({ sprof: 'student page', sgrp: 'group page', r30cls: 'class', r30lvl: 'course', set2: 'settings', lesson: 'lesson', week: 'week' }[top.s] || top.s) : TABN[T.tab] || 'tab ' + T.tab; return s; };
   let run = false, last = 0, stat = {}, badge = null, win = [], panel = null;
+  /* 1 Dec 2026 (he: "can it be 90 or 120?"): a web app draws as often as the phone's screen does; it cannot choose 120 itself.
+     So the meter now finds the screen's own speed (60 / 90 / 120 Hz) from the shortest frames, and a frame counts as "slow"
+     when at least one picture was missed at THAT speed (at 120 Hz a 17 ms frame is already a miss). */
+  let hz = 60, recent = [];
+  const iv = () => 1000 / hz, slowAt = () => iv() * 1.7;
+  const findHz = () => { const r = recent.filter((d) => d < 40).sort((a, b) => a - b); if (r.length < 30) return; const p = r[Math.floor(r.length * 0.25)], h = 1000 / p;
+    hz = [60, 90, 120, 144].reduce((a, b) => (Math.abs(b - h) < Math.abs(a - h) ? b : a)); };
   const tick = (t) => {
     if (!run) return;
     if (last) { const d = t - last, k = where(), s = stat[k] || (stat[k] = { n: 0, slow: 0, bad: 0, worst: 0 });
-      if (d < 1000) { s.n++; if (d > 34) s.slow++; if (d > 70) s.bad++; if (d > s.worst) s.worst = d; win.push(d); } }
+      if (d < 1000) { s.n++; if (d > slowAt()) s.slow++; if (d > 70) s.bad++; if (d > s.worst) s.worst = d; win.push(d); recent.push(d); if (recent.length > 240) recent.splice(0, 120); } }
     last = t; requestAnimationFrame(tick);
   };
-  const paint = () => { if (!badge || !run) return; const w = win.splice(0), avg = w.length ? w.reduce((a, b) => a + b, 0) / w.length : 16.7, slow = w.filter((d) => d > 34).length;
-    badge.textContent = `${Math.min(120, Math.round(1000 / avg))} fps · ${slow} slow`; badge.classList.toggle('bad', slow > 2); setTimeout(paint, 700); };
+  const paint = () => { if (!badge || !run) return; findHz(); const w = win.splice(0), avg = w.length ? w.reduce((a, b) => a + b, 0) / w.length : iv(), slow = w.filter((d) => d > slowAt()).length;
+    badge.textContent = `${Math.min(hz, Math.round(1000 / avg))} fps · ${hz} Hz · ${slow} slow`; badge.classList.toggle('bad', slow > 2); setTimeout(paint, 700); };
   const start = () => { if (run) return; run = true; last = 0; if (!badge) { badge = document.createElement('button'); badge.className = 'r30-meter'; badge.setAttribute('data-r30meter', ''); document.body.appendChild(badge); } badge.hidden = false; requestAnimationFrame(tick); paint(); };
   const stop = () => { run = false; if (badge) badge.hidden = true; if (panel) { panel.remove(); panel = null; } };
   const code = () => Object.entries(stat).filter(([, s]) => s.n > 20).sort((a, b) => b[1].slow / b[1].n - a[1].slow / a[1].n).map(([k, s]) => `${k}:${Math.round((s.slow / s.n) * 100)}%/${Math.round(s.worst)}`).join(' ');
@@ -11885,7 +11932,7 @@ NX.wkOpen = false;
     const rows = Object.entries(stat).filter(([, s]) => s.n > 20).sort((a, b) => b[1].slow / b[1].n - a[1].slow / a[1].n)
       .map(([k, s]) => { const p = Math.round((s.slow / s.n) * 100); return `<div class="r30-mrow ${p >= 10 ? 'bad' : p >= 3 ? 'mid' : 'ok'}"><b>${esc(k)}</b><span>${p}% slow · worst ${Math.round(s.worst)} ms</span></div>`; }).join('') || '<p>Use the app for a minute, then look again.</p>';
     panel = document.createElement('div'); panel.className = 'r30-mpanel';
-    panel.innerHTML = `<div class="r30-mh"><b>Speed meter</b><button data-r30mreset>Reset</button><button data-r30mclose>Close</button></div><p class="r30-mtip">Green = smooth. Red = jerky there. Take a screenshot and send it to me.</p>${rows}<p class="r30-mcode">${esc(code())}</p>`;
+    panel.innerHTML = `<div class="r30-mh"><b>Speed meter</b><button data-r30mreset>Reset</button><button data-r30mclose>Close</button></div><p class="r30-mtip">Green = smooth. Red = jerky there. Take a screenshot and send it to me.</p><p class="r30-mtip r30-hz ${hz >= 90 ? 'ok' : ''}">${hz >= 90 ? `Your screen runs at ${hz} Hz: the app moves at the phone's full speed.` : 'Your screen is drawing 60 pictures a second (60 Hz). The app is ready for 120: on the phone open Settings › Display › Refresh rate, choose High (120 Hz), and turn Battery saver off (it holds the screen at 60).'}</p>${rows}<p class="r30-mcode">${hz}Hz ${esc(code())}</p>`;
     document.body.appendChild(panel);
   };
   document.addEventListener('click', (e) => {
@@ -12128,6 +12175,27 @@ NX.wkOpen = false;
   // a tab change or a pop-up from elsewhere closes it
   document.addEventListener('click', (e) => { if (isOpen() && e.target.closest && e.target.closest('.tp-tabs')) close(); }, true);
 }
+
+</script>
+<script data-src="js/d2.js">
+'use strict';
+/* 1 Dec 2026, second round (he: "make it 90 or 120, as smooth as it can be; every opening worked through"). Loaded LAST.
+   A web app draws as often as the phone screen does (60 or 120 Hz); it cannot pick 120 by itself. What it CAN do is never
+   miss a picture: every moving thing must be moved by the graphics chip (transform, opacity, filter), not redrawn by the
+   app's own code on each picture. Measured on every opening (5 tabs, 10 screens, 7 + menu rows, Pay): the slides and
+   pop-ups already move this way. One place did not:
+   The + menu: choosing a row folded the menu with a clip (redrawn by the app on each picture) exactly while the new
+      pop-up was being built, so the fold stuttered. Now a chosen row makes the menu fade away (graphics chip); closing it
+      with the + or a tap outside still folds it as before.
+   (The finger swipe between tabs is switched off since 15 Nov, so its blur effect never runs and needs nothing.) */
+
+/* ---------- + menu: a chosen row fades the menu away ---------- */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('.d1-plus button'); if (!b) return;
+  const m = b.closest('.d1-plus'); m.classList.add('d2-pick');
+  clearTimeout(m._d2t);
+  m._d2t = setTimeout(() => { if (m.classList.contains('open')) { m.classList.remove('d2-pick'); return; } m.style.transition = 'none'; m.classList.remove('d2-pick'); void m.offsetWidth; m.style.transition = ''; }, 700);
+}, true);
 
 </script>
   <script>

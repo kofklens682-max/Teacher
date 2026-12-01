@@ -69,3 +69,12 @@ html .f20-left.on{color:#fff;background:var(--bc,#FF2D55);border-radius:999px;pa
 .wc-orig{margin-top:6px;border-radius:14px;background:rgba(120,120,128,.08)}
 .wc-tick{color:#007AFF;display:flex}.wc-tick svg{width:20px;height:20px;stroke-width:3}
 .wc-tile{background:conic-gradient(#FF3B30,#FF9500,#FFCC00,#34C759,#32ADE6,#007AFF,#5856D6,#AF52DE,#FF2D55,#FF3B30) !important;color:#fff}
+
+/* 1 Dec 2026: Birthdays page - This year | Next year (js/birthday.js). Only the chosen list is shown; it fades up a little. */
+.b2-page .b2-seg{margin:6px 0 4px}
+.b2-pane{display:none}
+.b2-pane.on{display:block;animation:b2In .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes b2In{from{opacity:0;transform:translateY(8px)}}
+.b2-page .b2-sub{margin:8px 2px 2px}
+.b2-page .nx-sec{display:flex;align-items:baseline;gap:6px}
+.b2-page .b2-n{font-weight:600;opacity:.55}

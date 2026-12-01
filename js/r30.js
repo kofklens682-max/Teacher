@@ -605,14 +605,21 @@ NX.wkOpen = false;
   const TABN = { 0: 'Home', 1: 'Units', 2: 'Students', 3: 'Library', 4: 'Payments' };
   const where = () => { const top = T.push && T.push[T.push.length - 1]; const s = T.sheet && T.sheet.s ? 'pop-up ' + T.sheet.s : top ? ({ sprof: 'student page', sgrp: 'group page', r30cls: 'class', r30lvl: 'course', set2: 'settings', lesson: 'lesson', week: 'week' }[top.s] || top.s) : TABN[T.tab] || 'tab ' + T.tab; return s; };
   let run = false, last = 0, stat = {}, badge = null, win = [], panel = null;
+  /* 1 Dec 2026 (he: "can it be 90 or 120?"): a web app draws as often as the phone's screen does; it cannot choose 120 itself.
+     So the meter now finds the screen's own speed (60 / 90 / 120 Hz) from the shortest frames, and a frame counts as "slow"
+     when at least one picture was missed at THAT speed (at 120 Hz a 17 ms frame is already a miss). */
+  let hz = 60, recent = [];
+  const iv = () => 1000 / hz, slowAt = () => iv() * 1.7;
+  const findHz = () => { const r = recent.filter((d) => d < 40).sort((a, b) => a - b); if (r.length < 30) return; const p = r[Math.floor(r.length * 0.25)], h = 1000 / p;
+    hz = [60, 90, 120, 144].reduce((a, b) => (Math.abs(b - h) < Math.abs(a - h) ? b : a)); };
   const tick = (t) => {
     if (!run) return;
     if (last) { const d = t - last, k = where(), s = stat[k] || (stat[k] = { n: 0, slow: 0, bad: 0, worst: 0 });
-      if (d < 1000) { s.n++; if (d > 34) s.slow++; if (d > 70) s.bad++; if (d > s.worst) s.worst = d; win.push(d); } }
+      if (d < 1000) { s.n++; if (d > slowAt()) s.slow++; if (d > 70) s.bad++; if (d > s.worst) s.worst = d; win.push(d); recent.push(d); if (recent.length > 240) recent.splice(0, 120); } }
     last = t; requestAnimationFrame(tick);
   };
-  const paint = () => { if (!badge || !run) return; const w = win.splice(0), avg = w.length ? w.reduce((a, b) => a + b, 0) / w.length : 16.7, slow = w.filter((d) => d > 34).length;
-    badge.textContent = `${Math.min(120, Math.round(1000 / avg))} fps · ${slow} slow`; badge.classList.toggle('bad', slow > 2); setTimeout(paint, 700); };
+  const paint = () => { if (!badge || !run) return; findHz(); const w = win.splice(0), avg = w.length ? w.reduce((a, b) => a + b, 0) / w.length : iv(), slow = w.filter((d) => d > slowAt()).length;
+    badge.textContent = `${Math.min(hz, Math.round(1000 / avg))} fps · ${hz} Hz · ${slow} slow`; badge.classList.toggle('bad', slow > 2); setTimeout(paint, 700); };
   const start = () => { if (run) return; run = true; last = 0; if (!badge) { badge = document.createElement('button'); badge.className = 'r30-meter'; badge.setAttribute('data-r30meter', ''); document.body.appendChild(badge); } badge.hidden = false; requestAnimationFrame(tick); paint(); };
   const stop = () => { run = false; if (badge) badge.hidden = true; if (panel) { panel.remove(); panel = null; } };
   const code = () => Object.entries(stat).filter(([, s]) => s.n > 20).sort((a, b) => b[1].slow / b[1].n - a[1].slow / a[1].n).map(([k, s]) => `${k}:${Math.round((s.slow / s.n) * 100)}%/${Math.round(s.worst)}`).join(' ');
@@ -621,7 +628,7 @@ NX.wkOpen = false;
     const rows = Object.entries(stat).filter(([, s]) => s.n > 20).sort((a, b) => b[1].slow / b[1].n - a[1].slow / a[1].n)
       .map(([k, s]) => { const p = Math.round((s.slow / s.n) * 100); return `<div class="r30-mrow ${p >= 10 ? 'bad' : p >= 3 ? 'mid' : 'ok'}"><b>${esc(k)}</b><span>${p}% slow · worst ${Math.round(s.worst)} ms</span></div>`; }).join('') || '<p>Use the app for a minute, then look again.</p>';
     panel = document.createElement('div'); panel.className = 'r30-mpanel';
-    panel.innerHTML = `<div class="r30-mh"><b>Speed meter</b><button data-r30mreset>Reset</button><button data-r30mclose>Close</button></div><p class="r30-mtip">Green = smooth. Red = jerky there. Take a screenshot and send it to me.</p>${rows}<p class="r30-mcode">${esc(code())}</p>`;
+    panel.innerHTML = `<div class="r30-mh"><b>Speed meter</b><button data-r30mreset>Reset</button><button data-r30mclose>Close</button></div><p class="r30-mtip">Green = smooth. Red = jerky there. Take a screenshot and send it to me.</p><p class="r30-mtip r30-hz ${hz >= 90 ? 'ok' : ''}">${hz >= 90 ? `Your screen runs at ${hz} Hz: the app moves at the phone's full speed.` : 'Your screen is drawing 60 pictures a second (60 Hz). The app is ready for 120: on the phone open Settings › Display › Refresh rate, choose High (120 Hz), and turn Battery saver off (it holds the screen at 60).'}</p>${rows}<p class="r30-mcode">${hz}Hz ${esc(code())}</p>`;
     document.body.appendChild(panel);
   };
   document.addEventListener('click', (e) => {
