@@ -608,14 +608,21 @@ NX.wkOpen = false;
   /* 1 Dec 2026 (he: "can it be 90 or 120?"): a web app draws as often as the phone's screen does; it cannot choose 120 itself.
      So the meter now finds the screen's own speed (60 / 90 / 120 Hz) from the shortest frames, and a frame counts as "slow"
      when at least one picture was missed at THAT speed (at 120 Hz a 17 ms frame is already a miss). */
-  let hz = 60, recent = [];
-  const iv = () => 1000 / hz, slowAt = () => iv() * 1.7;
-  const findHz = () => { const r = recent.filter((d) => d < 40).sort((a, b) => a - b); if (r.length < 30) return; const p = r[Math.floor(r.length * 0.25)], h = 1000 / p;
-    hz = [60, 90, 120, 144].reduce((a, b) => (Math.abs(b - h) < Math.abs(a - h) ? b : a)); };
+  /* 1 Dec evening (his phone test: still "60 Hz" after he switched the phone to 120): Xiaomi drops the screen to 60 whenever nothing
+     moves, so "the usual frame" said 60 even if scrolling ran at 120. Now: the FASTEST speed seen counts (20 frames under 9.5 ms =
+     120 Hz). And "slow" = a frame over 25 ms (a picture really missed at any speed); the first version used 1.7 frames, which at
+     60 Hz was stricter than before (28 ms instead of 34) and made the same phone look worse. Frames right after the app comes back
+     or after this panel opens are not counted (they are the phone waking up, not the app). */
+  let hz = 60, n120 = 0, n90 = 0;
+  const iv = () => 1000 / hz, slowAt = () => 25;
+  const findHz = () => { hz = n120 >= 20 ? 120 : n120 + n90 >= 20 ? 90 : 60; };
+  document.addEventListener('visibilitychange', () => { last = 0; });
+  const flags = () => { const g = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    return `bend:${g('glass-live') === '1' ? 'on' : 'off'} glass:${g('glass-bend') || 100}${document.documentElement.classList.contains('g2-live') ? ' live' : ''}`; };
   const tick = (t) => {
     if (!run) return;
     if (last) { const d = t - last, k = where(), s = stat[k] || (stat[k] = { n: 0, slow: 0, bad: 0, worst: 0 });
-      if (d < 1000) { s.n++; if (d > slowAt()) s.slow++; if (d > 70) s.bad++; if (d > s.worst) s.worst = d; win.push(d); recent.push(d); if (recent.length > 240) recent.splice(0, 120); } }
+      if (d < 1000) { s.n++; if (d > slowAt()) s.slow++; if (d > 70) s.bad++; if (d > s.worst) s.worst = d; win.push(d); if (d < 9.5) n120++; else if (d < 12.5) n90++; } }
     last = t; requestAnimationFrame(tick);
   };
   const paint = () => { if (!badge || !run) return; findHz(); const w = win.splice(0), avg = w.length ? w.reduce((a, b) => a + b, 0) / w.length : iv(), slow = w.filter((d) => d > slowAt()).length;
@@ -625,17 +632,18 @@ NX.wkOpen = false;
   const code = () => Object.entries(stat).filter(([, s]) => s.n > 20).sort((a, b) => b[1].slow / b[1].n - a[1].slow / a[1].n).map(([k, s]) => `${k}:${Math.round((s.slow / s.n) * 100)}%/${Math.round(s.worst)}`).join(' ');
   const show = () => {
     if (panel) { panel.remove(); panel = null; return; }
+    last = 0; findHz();
     const rows = Object.entries(stat).filter(([, s]) => s.n > 20).sort((a, b) => b[1].slow / b[1].n - a[1].slow / a[1].n)
       .map(([k, s]) => { const p = Math.round((s.slow / s.n) * 100); return `<div class="r30-mrow ${p >= 10 ? 'bad' : p >= 3 ? 'mid' : 'ok'}"><b>${esc(k)}</b><span>${p}% slow · worst ${Math.round(s.worst)} ms</span></div>`; }).join('') || '<p>Use the app for a minute, then look again.</p>';
     panel = document.createElement('div'); panel.className = 'r30-mpanel';
-    panel.innerHTML = `<div class="r30-mh"><b>Speed meter</b><button data-r30mreset>Reset</button><button data-r30mclose>Close</button></div><p class="r30-mtip">Green = smooth. Red = jerky there. Take a screenshot and send it to me.</p><p class="r30-mtip r30-hz ${hz >= 90 ? 'ok' : ''}">${hz >= 90 ? `Your screen runs at ${hz} Hz: the app moves at the phone's full speed.` : 'Your screen is drawing 60 pictures a second (60 Hz). The app is ready for 120: on the phone open Settings › Display › Refresh rate, choose High (120 Hz), and turn Battery saver off (it holds the screen at 60).'}</p>${rows}<p class="r30-mcode">${hz}Hz ${esc(code())}</p>`;
+    panel.innerHTML = `<div class="r30-mh"><b>Speed meter</b><button data-r30mreset>Reset</button><button data-r30mclose>Close</button></div><p class="r30-mtip">Green = smooth. Red = jerky there. Take a screenshot and send it to me.</p><p class="r30-mtip r30-hz ${hz >= 90 ? 'ok' : ''}">${hz >= 90 ? `Your screen runs at ${hz} Hz: the app moves at the phone's full speed.` : 'Chrome is drawing 60 pictures a second, even while you scroll. The app cannot change this: the phone decides. Xiaomi often keeps Chrome at 60 even with 120 Hz on. Try: Refresh rate › High (120 Hz), Battery saver off, close Chrome fully (swipe it away), open the app again; if still 60, restart the phone.'}</p>${rows}<p class="r30-mcode">${hz}Hz ${esc(flags())} ${esc(code())}</p>`;
     document.body.appendChild(panel);
   };
   document.addEventListener('click', (e) => {
     const t = e.target.closest && e.target.closest('[data-r30meter],[data-r30mreset],[data-r30mclose],[data-r30msw]'); if (!t) return;
     e.preventDefault(); e.stopPropagation();
     if (t.hasAttribute('data-r30meter')) return show();
-    if (t.hasAttribute('data-r30mreset')) { stat = {}; if (panel) { panel.remove(); panel = null; } return show(); }
+    if (t.hasAttribute('data-r30mreset')) { stat = {}; n120 = 0; n90 = 0; if (panel) { panel.remove(); panel = null; } return show(); }
     if (t.hasAttribute('data-r30mclose')) { if (panel) { panel.remove(); panel = null; } return; }
     const v = !on(); try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (er) { /* this time */ } if (v) start(); else stop();
     t.setAttribute('aria-checked', String(v)); t.querySelectorAll('.ts-sw').forEach((s) => s.classList.toggle('on', v));

@@ -1558,7 +1558,7 @@ html.glass.g2-lens .tp-tabs{-webkit-backdrop-filter:url(#g2lens-tabs) blur(7px) 
 html.glass .tp-tabs button{color:#15171C !important;text-shadow:0 0 3px #fff, 0 0 8px rgba(255, 255, 255, .95)}
 html.glass .tp-tabs button.on{color:#248A3D !important}
 html.glass .tp-tabs button svg{filter:drop-shadow(0 0 2px rgba(255, 255, 255, .9))}
-html.glass.g2-down:not(.g2-noshrink) .tp-tabs button span{opacity:1}
+/* 1 Dec: removed "html.glass.g2-down:not(.g2-noshrink) .tp-tabs button span{opacity:1}" - it changed nothing (the labels are already at 1) but made every shrink / grow of the tab bar while scrolling restyle all 272 text pieces of the app (6 ms on a computer, about 20 ms on the phone = a missed picture each time). */
 /* The soft bottom edge sat ABOVE the tab bar (it lives outside .tp) and blurred the names on the bar: it is switched off. The top edge stays. */
 html.glass .g2-edge.b{display:none !important}
 /* 11 Nov (user: "make the blur at the top less intense"): a light blur, and a shorter strip */
