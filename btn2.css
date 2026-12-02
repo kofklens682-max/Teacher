@@ -1,0 +1,52 @@
+/* Teacher 10.23 (2 Dec 2026): ONE button system for the whole app (idea B1, he asked to "continue working on the buttons").
+   Before: about 49 different button looks (green gradient, cyan gradient, glass gradient, white, three sizes of pill, Pay with thin text).
+   Now only the iPhone's four kinds, in two sizes:
+     LARGE (50 px, capsule, 17 px semibold)  ->  Filled blue = the main job of the screen
+                                                 Tinted blue = every other big button
+     SMALL (34 px, capsule, 15 px semibold)  ->  Tinted blue (like the App Store's "Get"), Filled blue only for the one main job,
+                                                 Red tinted = remove / stop
+   Plain blue text buttons ("Show all") and the top bar's Back / Save stay as they are.
+   Only looks change: no button moved, no tap does anything new. Delete this file (and its line in index.src.html) to undo. */
+
+:root { --b2-blue: #007AFF; --b2-tint: rgba(0, 122, 255, .12); --b2-red: #FF3B30; --b2-redt: rgba(255, 59, 48, .12); --b2-green: #34C759; --b2-greent: rgba(52, 199, 89, .14); }
+
+/* ---------- LARGE ---------- */
+html body :is(.nx-btn, .tp-cta:not(.pk-all)) {
+  min-height: 50px !important; height: auto !important; padding: 0 20px !important; border-radius: 999px !important; border: 0 !important;
+  font-size: 17px !important; font-weight: 600 !important; letter-spacing: -.2px; line-height: 1.2 !important;
+  box-shadow: none !important; text-shadow: none !important;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+html body :is(.nx-btn, .tp-cta:not(.pk-all)) svg { width: 20px !important; height: 20px !important; flex: none; }
+/* filled: the main job */
+html body :is(.nx-btn, .nx-btn.big, .tp-cta:not(.pk-all), .tp-cta.rt-all) { background: var(--b2-blue) !important; color: #fff !important; }
+html body :is(.nx-btn, .tp-cta:not(.pk-all))::before, html body :is(.nx-btn, .tp-cta:not(.pk-all))::after { display: none !important; } /* the old glass shine */
+html body .nx-btn.big { min-height: 52px !important; }
+/* "Share all" at the foot of a files card stays a blue text row (it is part of the card, not a button on the page) */
+/* tinted: every other big button */
+html body :is(.nx-btn.soft, .tp-cta.ghost, .tp-cta.ghost.blue) { background: var(--b2-tint) !important; color: var(--b2-blue) !important; }
+/* done (the lesson is taught): a quiet green state, not a second main button */
+html body .tp-cta.done { background: var(--b2-greent) !important; color: #248A3D !important; }
+html body :is(.nx-btn, .tp-cta):disabled, html body :is(.nx-btn, .tp-cta)[disabled] { opacity: .4 !important; }
+
+/* ---------- SMALL ---------- */
+html body :is(.tp-pill, .nx-mini, .r30-pay) {
+  min-height: 34px !important; height: auto !important; padding: 0 14px !important; border-radius: 999px !important; border: 0 !important;
+  font-size: 15px !important; font-weight: 600 !important; letter-spacing: -.1px; line-height: 1.2 !important;
+  box-shadow: none !important; text-shadow: none !important; background-image: none !important;
+  background-color: var(--b2-tint) !important; color: var(--b2-blue) !important;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+html body :is(.tp-pill, .nx-mini, .r30-pay) svg { width: 16px !important; height: 16px !important; flex: none; }
+/* Pay on a student row: tinted like the App Store's "Get" (a list of 30 blue blobs was the loudest thing in the app) */
+html body .r30-pay { min-width: 64px; }
+/* filled small: only the screen's one main job */
+html body :is(.tp-pill.strong, .r30-pay.big) { background-color: var(--b2-blue) !important; color: #fff !important; }
+html body .r30-pay.big { min-height: 38px !important; padding: 0 20px !important; }
+/* red: remove / stop */
+html body .nx-mini.red { background-color: var(--b2-redt) !important; color: var(--b2-red) !important; }
+html body :is(.tp-pill, .nx-mini, .r30-pay):disabled { opacity: .4 !important; }
+
+/* dark mode (in case it is ever switched on): the same kinds, iPhone dark colors */
+html.dark body { --b2-blue: #0A84FF; --b2-tint: rgba(10, 132, 255, .2); --b2-red: #FF453A; --b2-redt: rgba(255, 69, 58, .2); --b2-greent: rgba(48, 209, 88, .2); }
+html.dark body .tp-cta.done { color: #30D158 !important; }

@@ -3,12 +3,6 @@
 /* B3: pop-ups are solid (no glass blur behind them): the blur was redrawn the moment a pop-up stopped moving */
 html.glass body .tp-sheet .panel, html body .tp-sheet .panel { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: #F2F2F7 !important; }
 
-/* Q2: swipe a Payments row to the right = Pay */
-html body .r30-row, html body .nx-prow { position: relative; }
-html body :is(.r30-row,.nx-prow).q2-drag { overflow: hidden; touch-action: pan-y; background: linear-gradient(90deg, #34C759 var(--q2, 0px), #fff var(--q2, 0px)) !important; }
-html body :is(.r30-row,.nx-prow).q2-drag > * { transform: translateX(var(--q2, 0px)); }
-html body :is(.r30-row,.nx-prow).q2-drag::before { content: "Pay"; position: absolute; left: 16px; top: 50%; transform: translateY(-50%) scale(.9); color: #fff; font-weight: 700; font-size: 15px; opacity: .75; transition: transform .15s, opacity .15s; }
-html body :is(.r30-row,.nx-prow).q2-drag.q2-go::before { transform: translateY(-50%) scale(1.06); opacity: 1; }
 
 /* Q3: pull Home down = Search */
 html body .q3-pill { position: fixed; z-index: 90; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 14px); display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;

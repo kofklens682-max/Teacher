@@ -1,8 +1,6 @@
 'use strict';
 /* Teacher 10.22 (2 Dec 2026): ideas from "Teacher Next Ideas" he asked to try in the real app (he keeps or removes each one).
    B2  a tiny buzz on the important taps: Pay, Approve (the pop-up's main button), Paid ticks.
-   Q2  Payments: swipe a student's row to the RIGHT -> the Pay pop-up opens for that student. (A swipe that starts on a row no
-       longer changes the tab; swiping on the headings or empty space still does.)
    Q3  Home: pull the page down from the top -> Search (students, classes, lessons of your classes).
    B3  is only CSS (ui2.css): pop-ups are solid, no glass blur behind them.
    Each part is its own block: delete a block to drop that idea. */
@@ -15,43 +13,6 @@
     const t = e.target.closest && e.target.closest('[data-nxpay],.tp-sheet .nx-btn.big,.nx-tick.arm');
     if (t) buzz();
   }, true);
-
-  /* ---------- Q2: swipe right on a Payments row = Pay ---------- */
-  {
-    let q = null;
-    const reset = (row) => { row.classList.remove('q2-drag', 'q2-go'); row.style.removeProperty('--q2'); setTimeout(() => row.removeAttribute('data-noswipe'), 0); };
-    document.addEventListener('pointerdown', (e) => {
-      if (e.button > 0 || T.tab !== 4 || T.push.length || T.sheet) return;
-      const row = e.target.closest && e.target.closest('.r30-row,.nx-prow'); if (!row || !R.pages[4].contains(row)) return;
-      if (e.target.closest('.nx-tick,[data-nxtick],[data-f20untick],button.nx-mini,.r30-pay')) return;
-      const who = row.querySelector('[data-nxpush="sprof"][data-g][data-sid]'); if (!who) return;
-      row.setAttribute('data-noswipe', ''); // this finger belongs to the row, not to the tab swipe
-      q = { row, g: who.dataset.g, sid: who.dataset.sid, x: e.clientX, y: e.clientY, dx: 0, on: false };
-    }, true);
-    document.addEventListener('pointermove', (e) => {
-      if (!q) return;
-      const dx = e.clientX - q.x, dy = e.clientY - q.y;
-      if (!q.on) {
-        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { reset(q.row); q = null; return; } // a scroll
-        if (dx < -10) { reset(q.row); q = null; return; }
-        if (dx < 10) return;
-        q.on = true; q.row.classList.add('q2-drag');
-      }
-      q.dx = Math.max(0, Math.min(130, dx));
-      q.row.style.setProperty('--q2', q.dx + 'px');
-      const go = q.dx > 72; if (go !== q.row.classList.contains('q2-go')) { q.row.classList.toggle('q2-go', go); if (go) buzz(); }
-    }, true);
-    const end = () => {
-      if (!q) return; const s = q; q = null;
-      if (!s.on) { setTimeout(() => s.row.removeAttribute('data-noswipe'), 0); return; }
-      const go = s.dx > 72; reset(s.row);
-      const stop = (ev) => { ev.preventDefault(); ev.stopPropagation(); }; // the lifting finger is not a tap on the name
-      document.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => document.removeEventListener('click', stop, true), 60);
-      if (go) setTimeout(() => openSheet({ s: 'nxpay', g: s.g, sid: s.sid, by: 'card' }), 120);
-    };
-    document.addEventListener('pointerup', end, true);
-    document.addEventListener('pointercancel', () => { if (q) { reset(q.row); q = null; } }, true);
-  }
 
   /* ---------- Q3: pull Home down = Search ---------- */
   {
