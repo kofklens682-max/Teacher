@@ -1,16 +1,6 @@
-/* Teacher 10.22 (2 Dec 2026): js/ui2.js ideas + B3. */
+/* Teacher 10.22-10.24: B3 (solid pop-ups). */
 
 /* B3: pop-ups are solid (no glass blur behind them): the blur was redrawn the moment a pop-up stopped moving */
 html.glass body .tp-sheet .panel, html body .tp-sheet .panel { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: #F2F2F7 !important; }
 
 
-/* Q3: pull Home down = Search */
-html body .q3-pill { position: fixed; z-index: 90; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 14px); display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
-  background: #fff; color: #8E8E93; font-size: 14px; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,.12);
-  transform: translate(-50%, calc((var(--k, 0) - 1) * 24px)); opacity: var(--k, 0); pointer-events: none; }
-html body .q3-pill svg { width: 16px; height: 16px; }
-html body .q3-pill.ready { color: #007AFF; }
-html body .q3-f { display: flex; align-items: center; gap: 8px; background: rgba(118,118,128,.12); border-radius: 12px; padding: 0 12px; margin: 4px 0 12px; }
-html body .q3-f svg { width: 18px; height: 18px; color: #8E8E93; flex: none; }
-html body .q3-f input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 17px; padding: 11px 0; outline: none; color: #1C1C1E; }
-html body .q3-tip { color: #8E8E93; font-size: 14px; text-align: center; margin: 18px 0; }

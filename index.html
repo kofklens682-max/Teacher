@@ -3596,22 +3596,12 @@ html.dark body .a2-opt { background: #2C2C2E; color: #fff; }
 
 </style>
 <style data-src="ui2.css">
-/* Teacher 10.22 (2 Dec 2026): js/ui2.js ideas + B3. */
+/* Teacher 10.22-10.24: B3 (solid pop-ups). */
 
 /* B3: pop-ups are solid (no glass blur behind them): the blur was redrawn the moment a pop-up stopped moving */
 html.glass body .tp-sheet .panel, html body .tp-sheet .panel { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: #F2F2F7 !important; }
 
 
-/* Q3: pull Home down = Search */
-html body .q3-pill { position: fixed; z-index: 90; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 14px); display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
-  background: #fff; color: #8E8E93; font-size: 14px; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,.12);
-  transform: translate(-50%, calc((var(--k, 0) - 1) * 24px)); opacity: var(--k, 0); pointer-events: none; }
-html body .q3-pill svg { width: 16px; height: 16px; }
-html body .q3-pill.ready { color: #007AFF; }
-html body .q3-f { display: flex; align-items: center; gap: 8px; background: rgba(118,118,128,.12); border-radius: 12px; padding: 0 12px; margin: 4px 0 12px; }
-html body .q3-f svg { width: 18px; height: 18px; color: #8E8E93; flex: none; }
-html body .q3-f input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 17px; padding: 11px 0; outline: none; color: #1C1C1E; }
-html body .q3-tip { color: #8E8E93; font-size: 14px; text-align: center; margin: 18px 0; }
 
 </style>
 <style data-src="btn2.css">
@@ -3628,41 +3618,41 @@ html body .q3-tip { color: #8E8E93; font-size: 14px; text-align: center; margin:
 :root { --b2-blue: #007AFF; --b2-tint: rgba(0, 122, 255, .12); --b2-red: #FF3B30; --b2-redt: rgba(255, 59, 48, .12); --b2-green: #34C759; --b2-greent: rgba(52, 199, 89, .14); }
 
 /* ---------- LARGE ---------- */
-html body :is(.nx-btn, .tp-cta:not(.pk-all)) {
+html:not(.b2old) body :is(.nx-btn, .tp-cta:not(.pk-all)) {
   min-height: 50px !important; height: auto !important; padding: 0 20px !important; border-radius: 999px !important; border: 0 !important;
   font-size: 17px !important; font-weight: 600 !important; letter-spacing: -.2px; line-height: 1.2 !important;
   box-shadow: none !important; text-shadow: none !important;
   display: flex; align-items: center; justify-content: center; gap: 8px;
 }
-html body :is(.nx-btn, .tp-cta:not(.pk-all)) svg { width: 20px !important; height: 20px !important; flex: none; }
+html:not(.b2old) body :is(.nx-btn, .tp-cta:not(.pk-all)) svg { width: 20px !important; height: 20px !important; flex: none; }
 /* filled: the main job */
-html body :is(.nx-btn, .nx-btn.big, .tp-cta:not(.pk-all), .tp-cta.rt-all) { background: var(--b2-blue) !important; color: #fff !important; }
-html body :is(.nx-btn, .tp-cta:not(.pk-all))::before, html body :is(.nx-btn, .tp-cta:not(.pk-all))::after { display: none !important; } /* the old glass shine */
-html body .nx-btn.big { min-height: 52px !important; }
+html:not(.b2old) body :is(.nx-btn, .nx-btn.big, .tp-cta:not(.pk-all), .tp-cta.rt-all) { background: var(--b2-blue) !important; color: #fff !important; }
+html:not(.b2old) body :is(.nx-btn, .tp-cta:not(.pk-all))::before, html:not(.b2old) body :is(.nx-btn, .tp-cta:not(.pk-all))::after { display: none !important; } /* the old glass shine */
+html:not(.b2old) body .nx-btn.big { min-height: 52px !important; }
 /* "Share all" at the foot of a files card stays a blue text row (it is part of the card, not a button on the page) */
 /* tinted: every other big button */
-html body :is(.nx-btn.soft, .tp-cta.ghost, .tp-cta.ghost.blue) { background: var(--b2-tint) !important; color: var(--b2-blue) !important; }
+html:not(.b2old) body :is(.nx-btn.soft, .tp-cta.ghost, .tp-cta.ghost.blue) { background: var(--b2-tint) !important; color: var(--b2-blue) !important; }
 /* done (the lesson is taught): a quiet green state, not a second main button */
-html body .tp-cta.done { background: var(--b2-greent) !important; color: #248A3D !important; }
-html body :is(.nx-btn, .tp-cta):disabled, html body :is(.nx-btn, .tp-cta)[disabled] { opacity: .4 !important; }
+html:not(.b2old) body .tp-cta.done { background: var(--b2-greent) !important; color: #248A3D !important; }
+html:not(.b2old) body :is(.nx-btn, .tp-cta):disabled, html:not(.b2old) body :is(.nx-btn, .tp-cta)[disabled] { opacity: .4 !important; }
 
 /* ---------- SMALL ---------- */
-html body :is(.tp-pill, .nx-mini, .r30-pay) {
+html:not(.b2old) body :is(.tp-pill, .nx-mini, .r30-pay) {
   min-height: 34px !important; height: auto !important; padding: 0 14px !important; border-radius: 999px !important; border: 0 !important;
   font-size: 15px !important; font-weight: 600 !important; letter-spacing: -.1px; line-height: 1.2 !important;
   box-shadow: none !important; text-shadow: none !important; background-image: none !important;
   background-color: var(--b2-tint) !important; color: var(--b2-blue) !important;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
 }
-html body :is(.tp-pill, .nx-mini, .r30-pay) svg { width: 16px !important; height: 16px !important; flex: none; }
+html:not(.b2old) body :is(.tp-pill, .nx-mini, .r30-pay) svg { width: 16px !important; height: 16px !important; flex: none; }
 /* Pay on a student row: tinted like the App Store's "Get" (a list of 30 blue blobs was the loudest thing in the app) */
-html body .r30-pay { min-width: 64px; }
+html:not(.b2old) body .r30-pay { min-width: 64px; }
 /* filled small: only the screen's one main job */
-html body :is(.tp-pill.strong, .r30-pay.big) { background-color: var(--b2-blue) !important; color: #fff !important; }
-html body .r30-pay.big { min-height: 38px !important; padding: 0 20px !important; }
+html:not(.b2old) body :is(.tp-pill.strong, .r30-pay.big) { background-color: var(--b2-blue) !important; color: #fff !important; }
+html:not(.b2old) body .r30-pay.big { min-height: 38px !important; padding: 0 20px !important; }
 /* red: remove / stop */
-html body .nx-mini.red { background-color: var(--b2-redt) !important; color: var(--b2-red) !important; }
-html body :is(.tp-pill, .nx-mini, .r30-pay):disabled { opacity: .4 !important; }
+html:not(.b2old) body .nx-mini.red { background-color: var(--b2-redt) !important; color: var(--b2-red) !important; }
+html:not(.b2old) body :is(.tp-pill, .nx-mini, .r30-pay):disabled { opacity: .4 !important; }
 
 /* dark mode (in case it is ever switched on): the same kinds, iPhone dark colors */
 html.dark body { --b2-blue: #0A84FF; --b2-tint: rgba(10, 132, 255, .2); --b2-red: #FF453A; --b2-redt: rgba(255, 69, 58, .2); --b2-greent: rgba(48, 209, 88, .2); }
@@ -5659,7 +5649,7 @@ document.addEventListener('DOMContentLoaded', () => { if (typeof SHEETS !== 'und
 /* The teacher app: Home (group tiles) · Units (the course) · Attendance ("everyone is here, tap who isn't") · Books.
    Built from the model the user approved in the Teen Course Plan page. C = the course (data/course.js), S = your data (store.js). */
 
-const VERSION_LABEL = 'Teacher 10.23';
+const VERSION_LABEL = 'Teacher 10.24';
 const GRAD = { A1: ['#34C759', '#248A3D'], A2: ['#32ADE6', '#007AFF'], B1: ['#5856D6', '#5856D6'], 'B1+': ['#5856D6', '#5856D6'], B2: ['#AF52DE', '#8944AB'], I1: ['#FF2D55', '#FF2D55'], I2: ['#FF9500', '#FF3B30'], IT: ['#FF3B30', '#D30F45'], K2: ['#FF9500', '#FF2D55'], K3: ['#00C7BE', '#0C817B'], K4: ['#32ADE6', '#0071A4'], K5: ['#AF52DE', '#8944AB'], own: ['#FF9500', '#FF9500'] };
 const TOPIC = ['#34C759', '#248A3D', '#FF9500', '#FF2D55', '#32ADE6', '#007AFF', '#5856D6', '#5856D6', '#FF9500', '#FF3B30', '#5856D6', '#5856D6', '#00C7BE', '#0C817B', '#32ADE6', '#0071A4', '#FF9500', '#FF9500'];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -6309,7 +6299,7 @@ function sheetSettings(s) {
     <div class="tp-prof"><span class="tp-avatar big">${initials(P.name) || ic('UserRound')}</span><div><b>${esc(P.name || 'Your name')}</b><span>${esc(P.role || 'Teacher')}</span></div></div>
     <label class="tp-f"><span>Your name</span><input id="f-pname" value="${esc(P.name || '')}" placeholder="e.g. Aziz Karimov" autocomplete="off" data-profile></label>
     <label class="tp-f"><span>Your role</span><input id="f-prole" value="${esc(P.role || '')}" placeholder="e.g. English teacher" autocomplete="off" data-profile></label>
-    <div class="tp-f"><span>Look</span><div class="tp-seg2 slide" id="look-seg" style="--n:2"><span class="seg-thumb" style="--i:${lookGet() === 'glass' ? 1 : 0}"></span><button class="${lookGet() === 'normal' ? 'on' : ''}" data-look="normal">Normal</button><button class="${lookGet() === 'glass' ? 'on' : ''}" data-look="glass">Glass</button></div></div>
+    <div class="tp-f"><span>Look</span><div class="tp-seg2 slide" id="look-seg" style="--n:2"><span class="seg-thumb" style="--i:${lookGet() === 'glass' ? 1 : 0}"></span><button class="${lookGet() === 'normal' ? 'on' : ''}" data-look="normal">Normal</button><button class="${lookGet() === 'glass' ? 'on' : ''}" data-look="glass">Glass</button></div></div>${typeof b2Row === 'function' ? b2Row(false) : ''}
     ${dotsSettingsHtml()}
     <div class="tp-card2"><div class="h">${ic('ShieldCheck')}Your data</div><p>${S.groups.length} group${S.groups.length === 1 ? '' : 's'} · ${n} student${n === 1 ? '' : 's'}. Everything stays on this phone, with a second copy and automatic daily copies.</p></div>
     <button class="tp-lrow" data-backup>${ic('Download')}<span class="tx"><b>Save a backup file</b><span>Send it to yourself in Telegram or Drive</span></span></button>
@@ -8770,7 +8760,7 @@ function scSet2() {
     <div class="nx-sec">Teaching</div><div class="nx-list">${row('data-tab="2"', 'Users', '#5856D6', 'Groups and students', `${S.groups.length} groups · ${n} students`)}${row('data-sheet="group"', 'Plus', '#34C759', 'New group', '')}${row('data-sheet="breaks"', 'Sun', '#FF9500', 'Breaks and holidays', `${S.pauses.length} saved`)}</div>
     <div class="nx-sec">Payments</div><div class="nx-list">${row('data-sheet="extra"', 'Package', '#34C759', 'Extra charges', 'A book, a trip…')}<div class="nx-row still"><span class="nx-tile" style="--c:#8E8E93">${ic('Percent')}</span><span class="nx-tx"><b>Rounding</b><small>Part months round DOWN to 5 000 · you can change each one</small></span></div></div>
     <div class="nx-sec">Three dots</div><div class="nx-list">${row('data-nxpush="setdots"', 'Sliders', '#FF3B30', 'What each dot opens', 'Red · Yellow · Green, for every place')}</div>
-    <div class="nx-sec">Look</div><div class="nx-list"><div class="nx-row still"><span class="nx-tx"><b>Style</b></span><div class="tp-seg2 slide" id="look-seg" style="--n:2;width:180px"><span class="seg-thumb" style="--i:${lookGet() === 'glass' ? 1 : 0}"></span><button class="${lookGet() === 'normal' ? 'on' : ''}" data-look="normal">Normal</button><button class="${lookGet() === 'glass' ? 'on' : ''}" data-look="glass">Glass</button></div></div></div>
+    <div class="nx-sec">Look</div><div class="nx-list"><div class="nx-row still"><span class="nx-tx"><b>Style</b></span><div class="tp-seg2 slide" id="look-seg" style="--n:2;width:180px"><span class="seg-thumb" style="--i:${lookGet() === 'glass' ? 1 : 0}"></span><button class="${lookGet() === 'normal' ? 'on' : ''}" data-look="normal">Normal</button><button class="${lookGet() === 'glass' ? 'on' : ''}" data-look="glass">Glass</button></div></div>${typeof b2Row === 'function' ? b2Row(true) : ''}</div>
     <div class="nx-sec">Backup</div><div class="nx-list">${row('data-backup', 'Download', '#30B0C7', 'Save a backup file', 'Send it to yourself in Telegram')}<label class="nx-row"><span class="nx-tile" style="--c:#30B0C7">${ic('Upload')}</span><span class="nx-tx"><b>Restore from a backup file</b><small>A copy is kept first</small></span>${chev()}<input type="file" accept=".json,application/json,text/plain" data-restore hidden></label>${row('data-sheet="copies"', 'History', '#30B0C7', 'Automatic copies', 'One a day, kept two weeks')}${row('data-nxsoon="The daily online copy comes with the account"', 'ShieldCheck', '#30B0C7', 'Daily online copy', 'Back on a new phone with one sign-in', 'Soon')}</div>
     <div class="nx-sec">Update</div><div class="nx-list">${row('data-appupdate', 'Download', '#007AFF', 'Update the app', 'Get the newest version now, without closing the app')}</div><div class="nx-sec">About</div><div class="nx-list"><div class="nx-row still"><span class="nx-tile" style="--c:#8E8E93">${ic('Info')}</span><span class="nx-tx"><b>${VERSION_LABEL}</b><small>Updated 2 Dec 2026</small></span></div></div></div>`;
 }
@@ -13011,11 +13001,21 @@ document.addEventListener('click', (e) => {
 </script>
 <script data-src="js/ui2.js">
 'use strict';
-/* Teacher 10.22 (2 Dec 2026): ideas from "Teacher Next Ideas" he asked to try in the real app (he keeps or removes each one).
+/* Teacher 10.22-10.24 (2-3 Dec 2026): small ideas he kept.
    B2  a tiny buzz on the important taps: Pay, Approve (the pop-up's main button), Paid ticks.
-   Q3  Home: pull the page down from the top -> Search (students, classes, lessons of your classes).
    B3  is only CSS (ui2.css): pop-ups are solid, no glass blur behind them.
-   Each part is its own block: delete a block to drop that idea. */
+   B1  btn2.css = one iPhone button system. 3 Dec (user): "how can I compare the new buttons and the old ones" ->
+       Settings > Buttons: New | Old. Old puts class b2old on <html>, and every btn2.css rule is written for html:not(.b2old).
+   (Swipe-to-pay, pull-down search, the new student page and the extra hold-menu items were removed at his request.) */
+const b2Get = () => { try { return localStorage.getItem('teacher-buttons') === 'old' ? 'old' : 'new'; } catch (e) { return 'new'; } };
+const b2Apply = () => document.documentElement.classList.toggle('b2old', b2Get() === 'old');
+b2Apply();
+// the Settings row (drawn by app.js / next.js next to Look)
+function b2Row(wrap) {
+  const o = b2Get() === 'old';
+  const seg = `<div class="tp-seg2 slide" id="b2-seg" style="--n:2${wrap ? ';width:180px' : ''}"><span class="seg-thumb" style="--i:${o ? 1 : 0}"></span><button class="${o ? '' : 'on'}" data-b2="new">New</button><button class="${o ? 'on' : ''}" data-b2="old">Old</button></div>`;
+  return wrap ? `<div class="nx-row still"><span class="nx-tx"><b>Buttons</b></span>${seg}</div>` : `<div class="tp-f"><span>Buttons</span>${seg}</div>`;
+}
 (function () {
   if (typeof R === 'undefined' || typeof openSheet !== 'function') return;
   const buzz = () => { try { navigator.vibrate && navigator.vibrate(10); } catch (e) { /* no buzz on this phone */ } };
@@ -13026,72 +13026,15 @@ document.addEventListener('click', (e) => {
     if (t) buzz();
   }, true);
 
-  /* ---------- Q3: pull Home down = Search ---------- */
-  {
-    let p = null, pill = null;
-    const page = () => R.pages && R.pages[0];
-    const showPill = (k) => {
-      if (!pill) { pill = document.createElement('div'); pill.className = 'q3-pill'; pill.innerHTML = `${ic('Search')}<span>Pull to search</span>`; document.body.appendChild(pill); }
-      pill.style.setProperty('--k', Math.min(1, k).toFixed(3)); pill.classList.toggle('ready', k >= 1);
-      pill.querySelector('span').textContent = k >= 1 ? 'Release to search' : 'Pull to search';
-    };
-    const hidePill = () => { if (pill) { pill.remove(); pill = null; } };
-    document.addEventListener('touchstart', (e) => {
-      const pg = page(); if (T.tab !== 0 || T.push.length || T.sheet || !pg || pg.scrollTop > 2 || e.touches.length !== 1) return;
-      if (!pg.contains(e.target) || e.target.closest('[data-noswipe],input,textarea')) return;
-      p = { y: e.touches[0].clientY, x: e.touches[0].clientX, k: 0 };
-    }, { passive: true, capture: true });
-    document.addEventListener('touchmove', (e) => {
-      if (!p) return; const t = e.touches[0], dy = t.clientY - p.y, dx = t.clientX - p.x;
-      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 12) { p = null; hidePill(); return; }
-      if (dy < 0 || page().scrollTop > 2) { p.k = 0; hidePill(); return; }
-      p.k = dy / 110; if (dy > 24) showPill(p.k);
-    }, { passive: true, capture: true });
-    const end = () => { if (!p) return; const go = p.k >= 1; p = null; hidePill(); if (go) { buzz(); openSheet({ s: 'q3' }); } };
-    document.addEventListener('touchend', end, { capture: true });
-    document.addEventListener('touchcancel', () => { p = null; hidePill(); }, { capture: true });
-
-    // the Search pop-up: drawn once; typing only changes the list under the field
-    if (typeof SHEETS !== 'undefined') SHEETS.q3 = () => `<div class="tp-sh-h"><span></span><b>Search</b><button class="tp-back strong" data-closesheet>Done</button></div>
-      <label class="q3-f">${ic('Search')}<input id="q3-q" type="search" placeholder="Students, classes, lessons" autocomplete="off" enterkeyhint="search"></label>
-      <div id="q3-res"><p class="q3-tip">Type a name, a class, or a lesson topic.</p></div>`;
-    const norm = (x) => String(x || '').toLowerCase();
-    function find(q) {
-      const out = { st: [], gr: [], ls: [] };
-      S.groups.forEach((g) => {
-        if (norm(g.name).includes(q) && !g.solo) out.gr.push(g);
-        (typeof stuAll === 'function' ? stuAll(g) : g.students).forEach((st) => { if (norm(st.name).includes(q)) out.st.push({ g, st }); });
-      });
-      const seen = new Set();
-      S.groups.filter((g) => g.students.length && planned(g.lvl)).forEach((g) => {
-        if (seen.has(g.lvl)) return; seen.add(g.lvl);
-        const L0 = lv(g.lvl); ((L0 && L0.units) || []).forEach((u, wi) => (u.lessons || []).forEach((l, li) => {
-          const t = `${l.subtopic || ''} ${l.topic || ''} ${u.title || u.name || ''}`;
-          if (out.ls.length < 30 && norm(t).includes(q)) out.ls.push({ g, w: wi + 1, l: li + 1, t: String(l.subtopic || l.topic || u.title || '').replace(/^(Day|Lesson) \d+ · /, '') });
-        }));
-      });
-      return out;
-    }
-    document.addEventListener('input', (e) => {
-      if (!e.target || e.target.id !== 'q3-q') return;
-      const q = norm(e.target.value.trim()), box = document.getElementById('q3-res'); if (!box) return;
-      if (!q) { box.innerHTML = '<p class="q3-tip">Type a name, a class, or a lesson topic.</p>'; return; }
-      const r = find(q), sec = (n, rows) => (rows.length ? `<div class="nx-sec">${n}</div><div class="nx-list">${rows.join('')}</div>` : '');
-      const html = sec('Students', r.st.slice(0, 20).map(({ g, st }) => `<button class="nx-row" data-q3="sprof|${g.id}|${st.id}">${nxAv(st)}<span class="nx-tx"><b>${esc(st.name)}</b><small>${esc(g.solo ? 'Individual' : g.name)}</small></span></button>`))
-        + sec('Classes', r.gr.map((g) => `<button class="nx-row" data-q3="sgrp|${g.id}"><span class="nx-tile" style="--c:${gColor(g)}">${ic('Users')}</span><span class="nx-tx"><b>${esc(g.name)}</b><small>${esc(LVNAME(g.lvl))}</small></span></button>`))
-        + sec('Lessons', r.ls.map((x) => `<button class="nx-row" data-q3="lesson|${x.g.id}|${x.w}|${x.l}"><span class="nx-tile" style="--c:#AF52DE">${ic('BookOpen')}</span><span class="nx-tx"><b>${esc(x.t)}</b><small>${esc(LVNAME(x.g.lvl))} · Week ${x.w} · ${esc(dayWord(x.g.lvl))} ${x.l}</small></span></button>`));
-      box.innerHTML = html || '<p class="q3-tip">Nothing found</p>';
-    }, true);
-    document.addEventListener('click', (e) => {
-      const b = e.target.closest && e.target.closest('[data-q3]'); if (!b) return;
-      e.preventDefault(); e.stopPropagation();
-      const [k, gid, a, c] = b.dataset.q3.split('|'), g = gById(gid);
-      const sc = k === 'sprof' ? { s: 'sprof', g: gid, sid: a } : k === 'sgrp' ? { s: 'sgrp', g: gid } : { s: 'lesson', lvl: g.lvl, w: +a, l: +c, g: gid };
-      T.sheet = null; T.push.push(sc); draw(true); // the pop-up's history step now belongs to the screen
-    }, true);
-    // the field gets the keyboard as soon as the pop-up is up
-    if (typeof syncSheet === 'function') { const _s = syncSheet; syncSheet = function () { const r = _s.apply(this, arguments); if (T.sheet && T.sheet.s === 'q3') setTimeout(() => { const i = document.getElementById('q3-q'); if (i && document.activeElement !== i) i.focus(); }, 350); return r; }; } // eslint-disable-line no-global-assign
-  }
+  /* ---------- B1: Buttons New | Old ---------- */
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-b2]'); if (!b) return;
+    e.stopPropagation(); e.preventDefault();
+    try { localStorage.setItem('teacher-buttons', b.dataset.b2 === 'old' ? 'old' : 'new'); } catch (err) { /* not needed */ }
+    b2Apply();
+    const sg = b.closest('.tp-seg2');
+    if (sg) { sg.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); sg.querySelector('.seg-thumb').style.setProperty('--i', b.dataset.b2 === 'old' ? 1 : 0); }
+  }, true);
 })();
 
 </script>
