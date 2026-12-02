@@ -63,8 +63,6 @@
     + '</svg>';
   const OK_ART = '<svg viewBox="0 0 44 44" aria-hidden="true"><rect x="9" y="8" width="26" height="28" rx="6" fill="#fff" stroke="rgba(0,0,0,.08)"/><path d="M9 14a6 6 0 0 1 6-6h14a6 6 0 0 1 6 6v3H9z" fill="#34C759"/><circle cx="31" cy="31" r="7.5" fill="#34C759" stroke="#fff" stroke-width="2"/><path d="M27.6 31.2l2.3 2.3 4-4.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  // the finish: a small checkered flag on a pole
-  const FLAG_ART = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><pattern id="h3chk" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><rect width="3" height="3" fill="#1C1C1E"/><rect x="3" y="3" width="3" height="3" fill="#1C1C1E"/></pattern></defs><rect x="5" y="3" width="2" height="19" rx="1" fill="#8E8E93"/><path d="M7 4h12l-2.5 4.5L19 13H7z" fill="url(#h3chk)" stroke="#1C1C1E" stroke-width=".8" stroke-linejoin="round"/></svg>';
 
   /* ---------- 2) Paid, Owe 2+, Birthday ---------- */
   function birthdayCard() {
@@ -97,9 +95,23 @@
     for (let i = 1; i < 500; i++) { const dt = addDays(TODAY, i); if (hasLesson(g, dt) && ++n >= left) return dt; }
     return null;
   }
+  let shownG = null; // the class the course card shows now
+  function autoGroup(gs) { // the same order as the big class card: today's classes by time (on now / next), else the next lesson day
+    try {
+      const L = typeof heroList === 'function' ? heroList() : [];
+      const open = L.filter((x) => x.i > 0 || !(doneOn(x.g, x.d) || nowMin() >= endMin(x.g, x.d)));
+      const hit = [...open, ...L].find((x) => gs.includes(x.g)); if (hit) return hit.g;
+      for (let i = 1; i < 15; i++) { const d = addDays(TODAY, i), n = gs.filter((x) => hasLesson(x, d)).sort((a, b) => startMin(a, d) - startMin(b, d)); if (n.length) return n[0]; }
+    } catch (e) { /* the old rule */ }
+    return null;
+  }
   function courseCard() {
     const gs = S.groups.filter((g) => g.students.length && planned(g.lvl)); if (!gs.length) return '';
-    const g = gById(T.ffg) && gs.includes(gById(T.ffg)) ? gById(T.ffg) : (gs.find((x) => ((coursePct(x) || { p: 1 }).p < 1)) || gs[0]), col = gColor(g); // first a class still on its way
+    // 2 Dec (user): the card follows the day - the class on now, then the next one; after today's last class, the next upcoming one.
+    // A chip he taps holds only until the class of the moment changes.
+    const auto = autoGroup(gs), man = gById(T.ffg) && gs.includes(gById(T.ffg)) && (T.ffgAt || '') === (auto ? auto.id : '') ? gById(T.ffg) : null;
+    const g = man || auto || gs.find((x) => ((coursePct(x) || { p: 1 }).p < 1)) || gs[0], col = gColor(g);
+    shownG = g.id;
     const L0 = lv(g.lvl), U = (L0 && L0.units) || [], cl = curLes(g), cp = coursePct(g) || { p: 0, done: 0, total: 0, weeks: U.length, w: cl.w };
     const pct = Math.round(cp.p * 100), left = cp.total - cp.done, fin = finishDate(g, left);
     const chips = gs.length > 1 ? `<div class="h3-chips" data-noswipe>${gs.map((x) => `<button class="${x === g ? 'on' : ''}" style="--gc:${gColor(x)}" data-h3g="${x.id}"><i></i>${esc(x.solo ? x.students[0].name : x.name)}</button>`).join('')}</div>` : '';
@@ -108,7 +120,7 @@
     const p = Math.max(0, Math.min(1, cp.p)), P = (p * 100).toFixed(2), going = left > 0 && p > 0.02;
     const dots = U.map((u, k) => { const x = U.length > 1 ? (k / (U.length - 1)) * 100 : 0, w = k + 1; return `<i class="${left <= 0 || w < cl.w ? 'd' : ''}" style="left:${x.toFixed(2)}%"></i>`; }).join('');
     const finTx = left > 0 ? (fin ? `${WD3[fin.getDay()]} ${fin.getDate()} ${SHORTM(fin.getMonth())}` : `${left} left`) : 'Done';
-    const sparks = going ? [[-6, 0], [5, .25], [-3, .5], [7, .75], [-8, 1], [3, 1.2]].map(([dy, dl]) => `<i style="--dy:${dy}px;animation-delay:${dl}s"></i>`).join('') : '';
+    const sparks = going ? [[-6, 0], [5, .25], [-3, .5], [7, .75], [-8, 1], [3, 1.2]].map(([dy, dl]) => `<i class="h3s-k" style="--dy:${dy}px;animation-delay:${dl}s"></i>`).join('') : '';
     return `<div class="nx-card h3-course h3s" data-noswipe style="--c:${col};--h3p:${P}%;--h3pp:${p.toFixed(4)}">
       <span class="h3-lab">${ic('BookOpen')}Course progress</span>${chips}
       <div class="h3-cb">
@@ -127,12 +139,23 @@
     try {
       const t = document.createElement('template'); t.innerHTML = h;
       const w = t.content.querySelector('.nx-w2'); if (w) { const d = document.createElement('div'); d.innerHTML = widgets(w); w.replaceWith(d.firstElementChild); }
+      const was = shownG;
       const c = t.content.querySelector('.nx-course'); if (c) { const d = document.createElement('div'); d.innerHTML = courseCard(); if (d.firstElementChild) c.replaceWith(d.firstElementChild); else c.remove(); }
-      requestAnimationFrame(countUp);
+      // 2 Dec (user): the percent counted up again by itself. Home is rebuilt in place every minute (the clock) and after any
+      // save; that replayed every opening animation. Now they play when Home is opened (or the class changes); a rebuild
+      // in place shows everything finished.
+      const play = !built || switching || was !== shownG; built = true;
+      requestAnimationFrame(() => (play ? countUp() : quiet()));
       return t.innerHTML;
     } catch (e) { return h; }
   };
 
+  let built = false, switching = false;
+  const APPEAR = new Set(['nxRise', 'nxRing', 'ffseg', 'h-in', 'ffbar', 'h-bar', 'nxGrowX', 'nxGrowY', 'h3In', 'h3Trail', 'h3Fly', 'h3Dot']);
+  function quiet() { // the opening animations of Home end at once (the gentle live ones - glow, sparks - keep running)
+    const p = R && R.pages[0]; if (!p) return;
+    try { p.getAnimations({ subtree: true }).forEach((a) => { try { if (APPEAR.has(a.animationName)) a.finish(); } catch (x) { /* one that cannot end */ } }); } catch (e) { /* plays as before */ }
+  }
   // the percent counts up with the ring (only when Home is the tab you look at)
   function countUp() {
     const p = R && R.pages[0]; if (!p || T.tab !== 0) return;
@@ -147,18 +170,19 @@
     try { p.getAnimations({ subtree: true }).forEach((a) => { if (a.animationName && /^h3/.test(a.animationName)) { a.currentTime = 0; a.play(); } }); } catch (e) { /* fine */ }
     countUp(); };
   const _go = goTab;
-  goTab = function (i) { const was = T.tab, r = _go.apply(this, arguments); if (i === 0 && was !== 0) requestAnimationFrame(replay); live(); return r; }; // eslint-disable-line no-global-assign
+  goTab = function (i) { const was = T.tab; switching = i === 0 && was !== 0; let r; try { r = _go.apply(this, arguments); } finally { switching = false; } if (i === 0 && was !== 0) requestAnimationFrame(replay); live(); return r; }; // eslint-disable-line no-global-assign
   // the fuel only flows while Home is on screen: another tab, or a screen opened on top, pauses it (no work in the background)
-  function live() { const on = T.tab === 0 && !(T.push && T.push.length) && !document.hidden; document.documentElement.classList.toggle('h3-live', on); }
+  function live() { const on = T.tab === 0 && !(T.push && T.push.length) && !T.sheet && !document.hidden; /* 2 Dec: also paused under a pop-up */ document.documentElement.classList.toggle('h3-live', on); }
   document.addEventListener('visibilitychange', live);
   if (typeof syncScreen === 'function') { const _ss = syncScreen; syncScreen = function () { const r = _ss.apply(this, arguments); live(); return r; }; } // eslint-disable-line no-global-assign
+  if (typeof syncSheet === 'function') { const _sh = syncSheet; syncSheet = function () { const r = _sh.apply(this, arguments); live(); return r; }; } // eslint-disable-line no-global-assign
   setTimeout(live, 0);
 
   // a group chip: only the course card changes, in place, and plays again
   const _click = home2Click;
   home2Click = function (b, d) { // eslint-disable-line no-global-assign
     if (d && d.h3g) {
-      T.ffg = d.h3g;
+      T.ffg = d.h3g; const a0 = autoGroup(S.groups.filter((g) => g.students.length && planned(g.lvl))); T.ffgAt = a0 ? a0.id : '';
       const old = R && R.pages[0] && R.pages[0].querySelector('.h3-course');
       if (old) { const x = document.createElement('div'); x.innerHTML = courseCard(); const n = x.firstElementChild; if (n) { const sc = old.querySelector('.h3-chips'), left = sc ? sc.scrollLeft : 0; old.replaceWith(n); const ns = n.querySelector('.h3-chips'); if (ns) ns.scrollLeft = left; countUp(); } }
       else draw();

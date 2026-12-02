@@ -170,7 +170,7 @@ document.addEventListener('click', (e) => {
       const money = classesOf(st).all.filter(({ g: x }) => hasFee(x)).map(({ g: x, st: s }) => {
         const L = ledger(x, s, cur), owed = L.rows.filter((r) => r.charge - r.covered > 0), single = x.solo ? isSingle(x, cur) : isSingle(x);
         const price = typeof f19PriceAt === 'function' ? f19PriceAt(x, s, cur) : 0, last = L.mine && L.mine.length ? L.mine[L.mine.length - 1] : null;
-        const name = x.solo ? 'Individual · ' + LVNAME(x.lvl) : x.name, col = x.solo ? '#A2845E' : gColor(x);
+        const name = x.solo ? 'Individual · ' + LVNAME(x.lvl) : x.name, col = x.solo ? ((S.wcol && S.wcol.solo) || '#A2845E') : gColor(x);
         const big = L.debt > 0 ? `<em class="d1-cap">Owes</em>${fmtSum(L.debt)}<u> so'm</u>` : L.credit > 0 ? `<em class="d1-cap">Paid ahead</em>${fmtSum(L.credit)}<u> so'm</u>` : 'All paid';
         const small = L.debt > 0 ? `${owed.map((r) => mon(r.m)).join(', ')} · ${fmtSum(price)} a ${single ? 'lesson' : 'month'}` : `${fmtSum(price)} a ${single ? 'lesson' : 'month'}${last && last.date ? ' · last paid ' + +last.date.slice(8, 10) + ' ' + mon(last.date.slice(0, 7)) : ''}`;
         // the class card gives its bills to the money card and loses its own owe line + Pay button

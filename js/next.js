@@ -69,7 +69,7 @@ function pgStudents() {
     <label class="nx-search">${ic('Search')}<input id="nx-q" placeholder="Search students" autocomplete="off" data-noswipe></label>
     <div class="nx-hits" id="nx-hits" hidden></div>
     <div id="nx-lists"><div class="nx-sec">Groups</div><div class="nx-list">${workGroups().map(grow).join('') || '<p class="nx-empty">No groups yet</p>'}</div>
-    ${solos.length ? `<div class="nx-sec">One to one</div><div class="nx-list"><button class="nx-row" data-nxpush="sgrp" data-g="solo"><span class="nx-tile" style="--c:#A2845E">${ic('UserRound')}</span><span class="nx-tx"><b>Individual students</b><small>${esc(solos.map((g) => g.students[0].name).sort().join(' · '))}</small></span><em>${solos.length}</em>${chev()}</button></div>` : ''}
+    ${solos.length ? `<div class="nx-sec">One to one</div><div class="nx-list"><button class="nx-row" data-nxpush="sgrp" data-g="solo"><span class="nx-tile" style="--c:${((S.wcol && S.wcol.solo) || '#A2845E')}">${ic('UserRound')}</span><span class="nx-tx"><b>Individual students</b><small>${esc(solos.map((g) => g.students[0].name).sort().join(' · '))}</small></span><em>${solos.length}</em>${chev()}</button></div>` : ''}
     <div class="nx-list"><button class="nx-row" data-nxpush="sarch"><span class="nx-tile" style="--c:#8E8E93">${ic('History')}</span><span class="nx-tx"><b>Archived</b><small>Students who left · their history is kept</small></span><em>${left}</em>${chev()}</button></div>
     <button class="nx-btn soft" data-sheet="group">${ic('Plus')} New group</button></div>`;
 }
@@ -81,7 +81,7 @@ function scSGrp(f) {
   const rows = list.map(({ g: x, st }) => { const s = nxSt(x, st, ym), two = classesOf(st).twins.length > 1;
     return `<button class="nx-row" data-nxpush="sprof" data-g="${x.id}" data-sid="${st.id}">${nxAv(st)}<span class="nx-tx"><b>${esc(st.name)}</b><small>${solo ? esc(LVNAME(x.lvl)) + ' · ' : ''}${two ? 'Also in another class' : ''}</small></span><span class="nx-st ${s.k}">${esc(s.t)}</span>${chev()}</button>`; }).join('');
   return `${backBar('Students', solo ? '' : `<button class="tp-pill" data-sheet="group" data-g="${g.id}">${ic('Pencil')} Edit</button>`)}<div class="tp-inner">
-    <div class="nx-title"><span class="nx-dot" style="background:${solo ? '#A2845E' : gColor(g)}"></span>${solo ? 'Individual students' : esc(g.name)}</div>
+    <div class="nx-title"><span class="nx-dot" style="background:${solo ? ((S.wcol && S.wcol.solo) || '#A2845E') : gColor(g)}"></span>${solo ? 'Individual students' : esc(g.name)}</div>
     <p class="nx-sub">${solo ? 'One-to-one lessons' : `${esc(LVNAME(g.lvl))} · ${g.days.map((d) => DAYS[d]).join(', ')} · ${g.time}`}</p>
     ${solo ? '' : `<div class="nx-tiles"><div><span>Price</span><b>${p && p.fee ? fmtSum(p.fee) : '—'}</b><small>a month</small></div><div><span>Now teaching</span><b>${cl ? `Week ${cl.w} · ${dayWord(g.lvl)} ${cl.l}` : '—'}</b><small>${cl ? esc((weekOf(g.lvl, cl.w).lessons[cl.l - 1] || {}).subtopic || '') : ''}</small></div></div>`}
     <div class="nx-sec">Students · A–Z</div><div class="nx-list">${rows || '<p class="nx-empty">No students yet</p>'}</div>
@@ -120,7 +120,7 @@ function scSProf(f) {
       body = `${att}<div class="nx-months">${mon.map((m) => { const r = at(m); if (!r || !r.charge) return `<div class="off">${miniRing(0, '#C7C7CC', 38, 5)}<span>${SHORT(m)}</span></div>`; const p = r.covered / r.charge, col = p >= 1 ? ST_COL.paid : p > 0 ? ST_COL.part : m < ym ? ST_COL.no : '#FF3B30'; return `<div>${miniRing(p, col, 38, 5)}<span>${SHORT(m)}</span></div>`; }).join('')}</div>
         ${cur.debt > 0 ? `<p class="nx-owe">Owes ${fmtSum(cur.debt)} so'm · ${cur.rows.filter((r) => r.charge - r.covered > 0).map((r) => SHORT(r.m)).join(', ')}</p>` : '<p class="nx-ok">Nothing owed</p>'}`;
     }
-    return `<div class="nx-card"><div class="nx-ch"><b><i style="background:${x.solo ? '#A2845E' : gColor(x)}"></i>${esc(x.solo ? 'Individual · ' + LVNAME(x.lvl) : x.name)}</b><span>${hasFee(x) ? fmtSum(price) + (single ? ' a lesson' : ' a month') : 'No fee'}</span></div>${body}
+    return `<div class="nx-card"><div class="nx-ch"><b><i style="background:${x.solo ? ((S.wcol && S.wcol.solo) || '#A2845E') : gColor(x)}"></i>${esc(x.solo ? 'Individual · ' + LVNAME(x.lvl) : x.name)}</b><span>${hasFee(x) ? fmtSum(price) + (single ? ' a lesson' : ' a month') : 'No fee'}</span></div>${body}
       ${hasFee(x) ? `<button class="nx-btn" data-nxpay="${x.id}|${s.id}">${ic('Wallet')} Pay</button>` : ''}</div>`;
   }).join('');
   const det = [['Boy or girl', P.g ? (P.g === 'f' ? 'Girl' : 'Boy') : (guessG(st.name) === 'f' ? 'Girl?' : 'Boy?')], ['Phone', P.phone || '—'], ['Parent’s phone', P.parent || '—'], ['Birthday', P.bday ? (() => { const [m, d] = P.bday.split('-'); return `${+d} ${MONTHS[+m - 1]}`; })() : '—'], ['Started', ymName(ymOf(new Date(st.added || g.created || Date.now())))], ['Notes', P.note || '—']];
@@ -154,7 +154,7 @@ function pgPayments() {
   return nxHead('Payments', v === 'm' ? ymName(ym) : ym.slice(0, 4)) + seg + (v === 'm' ? payMonth(ym) : payYear(ym.slice(0, 4)));
 }
 const payGroups = () => { const out = workGroups().filter(hasFee).map((g) => ({ id: g.id, name: g.name, col: gColor(g), items: feeStu(g, payState().ym, true).map((st) => ({ g, st })) }));
-  const solos = soloGroups().filter(hasFee); if (solos.length) out.push({ id: 'solo', name: 'Individual', col: '#A2845E', items: solos.flatMap((g) => feeStu(g, payState().ym, true).map((st) => ({ g, st }))) });
+  const solos = soloGroups().filter(hasFee); if (solos.length) out.push({ id: 'solo', name: 'Individual', col: ((S.wcol && S.wcol.solo) || '#A2845E'), items: solos.flatMap((g) => feeStu(g, payState().ym, true).map((st) => ({ g, st }))) });
   out.forEach((x) => x.items.sort((a, b) => byName(a.st, b.st))); return out; };
 function payMonth(ym) {
   const sc = statusCounts(ym), gs = payGroups(), FOLD = 2; // user, 16 Nov: 2 people, then "Show all"
@@ -250,7 +250,7 @@ function sheetNxWho(s) {
 function sheetNxAdd() {
   return `<div class="tp-sh-h"><button class="tp-back" data-sheet="quick">${ic('ChevronLeft')} Back</button><b>Add a student</b><span></span></div>
     <div class="nx-list">${workGroups().map((g) => `<button class="nx-row" data-sheet="group" data-g="${g.id}"><span class="nx-tile" style="--c:${gColor(g)}">${ic('Users')}</span><span class="nx-tx"><b>${esc(g.name)}</b><small>${g.students.length} students</small></span>${chev()}</button>`).join('')}
-    <button class="nx-row" data-sheet="group"><span class="nx-tile" style="--c:#A2845E">${ic('UserRound')}</span><span class="nx-tx"><b>One-to-one student</b><small>Their own lessons and price</small></span>${chev()}</button></div>`;
+    <button class="nx-row" data-sheet="group"><span class="nx-tile" style="--c:${((S.wcol && S.wcol.solo) || '#A2845E')}">${ic('UserRound')}</span><span class="nx-tx"><b>One-to-one student</b><small>Their own lessons and price</small></span>${chev()}</button></div>`;
 }
 function nextDays(g, n) { const out = []; for (let i = 0; i < 21 && out.length < n; i++) { const d = addDays(TODAY, i); if (hasLesson(g, d) && !(i === 0 && doneOn(g, d))) out.push(iso(d)); } return out; }
 function sheetNxLess(s) {

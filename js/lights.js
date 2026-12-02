@@ -31,7 +31,7 @@ function dotsGet() {
   let v = {}; try { v = JSON.parse(localStorage.getItem(DOT_KEY) || '{}') || {}; } catch (e) { /* standard */ }
   const ok = (a, d) => (Array.isArray(a) && a.length === 3 && a.every((x) => ACTIONS[x]) ? a : d);
   if (v.v !== 2) { v.inside = null; v.file = null; } // once: the dots inside a lesson and inside a file become "the first three files" (they can be changed again)
-  return { blurAmt: v.blur === false ? 0 : Number.isFinite(v.blurAmt) ? Math.max(0, Math.min(100, v.blurAmt)) : DOT_DEFAULT.blurAmt, style: 'icons' /* 17 Nov: one look only; the old 'plain' look drew square dots */, budget: v.budget === 'web' ? 'web' : 'app', home: ok(v.home, DOT_DEFAULT.home), tabs: ok(v.tabs, DOT_DEFAULT.tabs), inside: ok(v.inside, DOT_DEFAULT.inside), file: ok(v.file, DOT_DEFAULT.file) };
+  return { blurAmt: 0 /* 2 Dec (user): the swipe effect is gone; the pages just slide */, style: 'icons' /* 17 Nov: one look only; the old 'plain' look drew square dots */, budget: v.budget === 'web' ? 'web' : 'app', home: ok(v.home, DOT_DEFAULT.home), tabs: ok(v.tabs, DOT_DEFAULT.tabs), inside: ok(v.inside, DOT_DEFAULT.inside), file: ok(v.file, DOT_DEFAULT.file) };
 }
 const dotsSet = (c) => { try { localStorage.setItem(DOT_KEY, JSON.stringify({ ...c, v: 2 })); } catch (e) { /* not saved */ } };
 const lightsHtml = (where = 'home') => {
@@ -58,10 +58,8 @@ function dotsSettingsHtml() {
   const rows = (where, label) => `<div class="tp-f"><span>${label}</span>${c[where].map((a, i) => `<button class="tp-lrow dt-row" data-dotedit="${where}|${i}"><i class="dt-sw ${DOT_CLS[i]}"></i><span class="tx"><b>${ACTIONS[a][1]}</b></span><span class="tp-chev">${ic('ChevronRight')}</span></button>`).join('')}</div>`;
   return `<div class="tp-card2"><div class="h">${ic('Sliders')}Three dots</div>
     <p class="tp-small" style="text-align:left">Tap a row to change that dot. You can also press and hold a dot on any screen.</p>
-    <div class="tp-f"><span>Look</span><div class="tp-chips2 dr-fill"><button class="${c.style === 'icons' ? 'on' : ''}" data-dotstyle="icons">With icons</button><button class="${c.style === 'plain' ? 'on' : ''}" data-dotstyle="plain">Plain dots</button></div></div>
     ${DOT_WHERE.map(([w, l]) => rows(w, l)).join('')}
     <div class="tp-f"><span>Budget</span><div class="tp-chips2 dr-fill"><button class="${c.budget === 'app' ? 'on' : ''}" data-dotbud="app">Open the app</button><button class="${c.budget === 'web' ? 'on' : ''}" data-dotbud="web">Open in browser</button></div></div>
-    <div class="tp-f"><span>Swipe effect between tabs: <b data-dotamtv>${c.blurAmt ? c.blurAmt + '%' : 'Off'}</b></span><input class="dt-range" type="range" min="0" max="100" step="5" value="${c.blurAmt}" data-dotamt aria-label="Swipe effect strength"><div class="dt-scale"><span>Off</span><span>Soft</span><span>Strong</span></div></div>
     <button class="tp-dashed" data-dotreset>Back to the standard dots</button></div>`;
 }
 
@@ -406,19 +404,10 @@ function lightsPlay(el) {
   d.classList.remove('play'); void d.offsetWidth; d.classList.add('play'); clearTimeout(d._t); d._t = setTimeout(() => d.classList.remove('play'), 1100);
 }
 /* ---------- blur while a finger swipes between the tabs ---------- */
-function tabFx(p) { // p = the tab position as a fraction (1.4 = 40% of the way from Units to Attendance); the page you leave softens and slides a little slower, the next one arrives from a blur. Strength 0-100 (Profile and settings): 50 = the standard look
-  const amt = dotsGet().blurAmt, k = amt / 50, W = R.vp.offsetWidth;
-  R.pages.forEach((pg, i) => {
-    const s = i - p, d = Math.min(Math.abs(s), 1), e = d * d * (3 - 2 * d);
-    if (!amt || d < 0.002 || d >= 1) { if (pg._fx) { pg.style.filter = ''; pg.style.transform = ''; pg.style.opacity = ''; pg._fx = 0; } return; }
-    pg._fx = 1; pg.style.filter = `blur(${(e * 10 * k).toFixed(1)}px)`; pg.style.transform = `translate3d(${((s > 0 ? -1 : 1) * e * W * Math.min(0.2 * k, 0.36)).toFixed(1)}px,0,0) scale(${(1 - e * 0.07 * Math.min(k, 1.6)).toFixed(3)})`; pg.style.opacity = Math.max(0.25, 1 - e * 0.55 * Math.min(k, 1.5)).toFixed(2);
-  });
-}
-function tabFxTo(from, to, ms) { // the same effect while the page settles after the finger lets go
-  cancelAnimationFrame(tabFxTo.raf); if (!dotsGet().blurAmt) return tabFx(to);
-  const t0 = performance.now(), step = (t) => { const k = Math.min((t - t0) / ms, 1); tabFx(from + (to - from) * (1 - Math.pow(1 - k, 3.5))); if (k < 1) tabFxTo.raf = requestAnimationFrame(step); }; tabFxTo.raf = requestAnimationFrame(step);
-}
-document.addEventListener('input', (e) => { const s = e.target.closest && e.target.closest('input[data-dotamt]'); if (!s) return; const c = dotsGet(); c.blurAmt = +s.value; dotsSet(c); const v = document.querySelector('[data-dotamtv]'); if (v) v.textContent = c.blurAmt ? c.blurAmt + '%' : 'Off'; });
+// 2 Dec 2026 (user): the swipe blur setting is removed (he had it Off; it blurred and scaled every page on every finger move).
+// app.js still calls these two while a finger swipes the tabs: they now do nothing.
+function tabFx() { /* nothing */ }
+function tabFxTo() { /* nothing */ }
 
 /* speed: while a page swipes or scrolls, the glass tab bar stops blurring what moves under it (the blur is recomputed every frame) */
 // 9 Nov speed audit: switched OFF. Flipping a class on the whole page at every scroll made the phone restyle the entire app
