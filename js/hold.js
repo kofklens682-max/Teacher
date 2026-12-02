@@ -56,7 +56,10 @@
     const items = [
       ['pay', 'Pay', icon('Wallet', 'CreditCard'), ''],
       ['edit', 'Edit', icon('Pencil', 'PenLine'), ''],
-      ph ? ['call', 'Call', icon('Phone', 'Smartphone'), esc(ph)] : ['addph', 'Add a phone number', icon('Phone', 'Smartphone'), ''],
+      ph ? ['call', 'Call', icon('Smartphone'), esc(ph)] : ['addph', 'Add a phone number', icon('Smartphone'), ''],
+      // 2 Dec 2026 (idea Q1): also Message (Telegram) and Open the student's page
+      ...(ph ? [['msg', 'Message', icon('MessageCircle'), 'Telegram']] : []),
+      ['open', 'Open', icon('UserRound', 'User'), ''],
     ];
     const m = document.createElement('div'); m.className = 'f22-menu'; m.setAttribute('role', 'menu');
     m.innerHTML = `<div class="f22-name">${esc(s.w.st.name)}</div>` + items.map(([k, label, svg, sub]) => `<button role="menuitem" data-f22="${k}"><span><b>${label}</b>${sub ? `<small>${sub}</small>` : ''}</span>${svg}</button>`).join('');
@@ -86,6 +89,8 @@
       if (act === 'pay') openSheet({ s: 'nxpay', g, sid, by: 'card' });
       else if (act === 'edit' || act === 'addph') openSheet({ s: 'nxedit', g, sid });
       else if (act === 'call') location.href = 'tel:' + m.ph.replace(/[^\d+]/g, '');
+      else if (act === 'msg') window.open('https://t.me/+' + m.ph.replace(/\D/g, ''), '_blank', 'noopener');
+      else if (act === 'open') pushScreen({ s: 'sprof', g, sid });
     };
     if (viaTap && history.state && history.state.tp) {
       R.skipPop = (R.skipPop || 0) + 1;

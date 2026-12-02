@@ -3595,6 +3595,107 @@ html body .a2-opt:active { transform: scale(.94); }
 html.dark body .a2-opt { background: #2C2C2E; color: #fff; }
 
 </style>
+<style data-src="sp2.css">
+/* Teacher 10.22 (2 Dec 2026): the student page like an iPhone contact (js/sp2.js). Light look; Apple colors only. */
+html body .sp2-page .nx-phead { padding: 0 0 2px; }
+html body .sp2-page .nx-phead h2 { margin-top: 8px; }
+html body .sp2-page .nx-phead p { font-size: 14px; font-weight: 600; color: #8E8E93; }
+
+/* S2: facts strip */
+html body .sp2-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 9px; }
+html body .sp2-facts span { font-size: 12.5px; font-weight: 600; color: #3A3A3C; background: rgba(118,118,128,.12); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+
+/* four actions in one row, like Contacts */
+html body .sp2-acts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; margin-top: 14px; }
+html body .sp2-acts.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html body .sp2-a { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 2px 9px; border: 0; border-radius: 16px; background: #fff; color: #007AFF; font: inherit; font-size: 12px; font-weight: 600; text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+html body .sp2-a i { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: #fff; }
+html body .sp2-a i svg { width: 17px; height: 17px; }
+html body .sp2-a i.c1 { background: linear-gradient(180deg, #4CD964, #34C759); }
+html body .sp2-a i.c2 { background: linear-gradient(180deg, #5AC8FA, #007AFF); }
+html body .sp2-a i.c3 { background: linear-gradient(180deg, #FFB340, #FF9500); }
+html body .sp2-a i.c4 { background: linear-gradient(180deg, #BF5AF2, #AF52DE); }
+
+html body .sp2-page .r30-money { margin: 14px 0 10px; }
+
+/* next lesson */
+html body .sp2-next { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; border: 0; background: #fff; border-radius: 16px; padding: 11px 14px; font: inherit; text-align: left; color: #1C1C1E; margin-bottom: 14px; }
+html body .sp2-next span { display: block; min-width: 0; }
+html body .sp2-next b { display: block; font-size: 15px; font-weight: 700; }
+html body .sp2-next small { display: block; font-size: 13px; color: #8E8E93; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .sp2-next svg { width: 18px; height: 18px; color: #C7C7CC; flex: none; }
+
+/* tabs */
+html body .sp2-seg { display: grid; grid-template-columns: repeat(3, 1fr); background: rgba(118,118,128,.12); border-radius: 10px; padding: 2px; margin-bottom: 12px; }
+html body .sp2-seg.n4 { grid-template-columns: repeat(4, 1fr); }
+html body .sp2-seg button { text-align: center; justify-content: center; border: 0; background: transparent; font: inherit; font-size: 13.5px; font-weight: 600; color: #3A3A3C; padding: 7px 0; border-radius: 8px; transition: background-color .2s, box-shadow .2s, color .2s; }
+html body .sp2-seg button.on { background: #fff; color: #1C1C1E; box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.04); }
+html body .sp2-seg em { font-style: normal; font-size: 11px; font-weight: 700; color: #8E8E93; margin-left: 2px; }
+html body .sp2:not([data-tab="cls"]) [data-sp2p="cls"],
+html body .sp2:not([data-tab="pay"]) [data-sp2p="pay"],
+html body .sp2:not([data-tab="info"]) [data-sp2p="info"],
+html body .sp2:not([data-tab="att"]) [data-sp2p="att"] { display: none; }
+html body .sp2-pn > * + * { margin-top: 10px; }
+html body .sp2-pn .nx-card.sp2-one .nx-ch { display: none; }
+
+/* individual: this week only */
+html body .ic-cal.sp2-week .sp2-hide { display: none !important; }
+html body .sp2-more { display: block; width: 100%; border: 0; background: transparent; color: #007AFF; font: inherit; font-size: 14px; font-weight: 600; padding: 10px 0 4px; text-align: center; }
+html body .sp2-hint { font-size: 12px; color: #8E8E93; text-align: center; margin: 8px 0 0; }
+
+/* S3: swipe to remove */
+html body .nx-row.sp2-sw { position: relative; overflow: hidden; touch-action: pan-y; }
+html body .nx-row.sp2-sw > .nx-tx, html body .nx-row.sp2-sw > em { transform: translateX(var(--sx, 0px)); transition: transform .32s cubic-bezier(.32,.72,0,1); }
+html body .nx-row.sp2-sw.open > .nx-tx, html body .nx-row.sp2-sw.open > em { transform: translateX(-84px); }
+html body .nx-row.sp2-sw.drag > .nx-tx, html body .nx-row.sp2-sw.drag > em { transition: none; }
+html body .nx-row.sp2-sw > .f20-rm { position: absolute; top: 0; right: 0; bottom: 0; width: 84px; margin: 0; border-radius: 0; background: #FF3B30 !important; color: #fff !important; font-weight: 700;
+  transform: translateX(calc(84px + var(--sx, 0px))); transition: transform .32s cubic-bezier(.32,.72,0,1); }
+html body .nx-row.sp2-sw.open > .f20-rm { transform: translateX(0); }
+html body .nx-row.sp2-sw.drag > .f20-rm { transition: none; }
+html body .nx-row.sp2-sw:not(.open):not(.drag) > .f20-rm { visibility: hidden; transition: transform .32s cubic-bezier(.32,.72,0,1), visibility 0s .32s; }
+
+html.dark body .sp2-a, html.dark body .sp2-next, html.dark body .sp2-seg button.on { background: #1C1C1E; color: #fff; }
+html.dark body .sp2-facts span { color: #EBEBF5; }
+
+/* Came: this month, one square per lesson */
+html body .sp2-came { background: #fff; border-radius: 18px; padding: 12px 14px 12px; }
+html body .sp2-ch { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+html body .sp2-ch b { font-size: 16px; font-weight: 700; } html body .sp2-ch span { font-size: 13px; font-weight: 600; color: #8E8E93; }
+html body .sp2-cg { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
+html body .sp2-cg span { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 44px; border-radius: 11px; background: rgba(118,118,128,.1); color: #1C1C1E; }
+html body .sp2-cg small { font-size: 9.5px; font-weight: 600; opacity: .7; line-height: 1; } html body .sp2-cg b { font-size: 15px; font-weight: 700; line-height: 1.2; }
+html body .sp2-cg .c { background: #34C759; color: #fff; } html body .sp2-cg .l { background: #FF9500; color: #fff; } html body .sp2-cg .x { background: #FF3B30; color: #fff; }
+html body .sp2-cg .m { background: #fff; box-shadow: inset 0 0 0 1.5px #C7C7CC; } html body .sp2-cg .f { background: rgba(118,118,128,.08); color: #8E8E93; }
+html body .sp2-leg { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; font-size: 11.5px; font-weight: 600; color: #8E8E93; }
+html body .sp2-leg i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: 0; }
+html body .sp2-leg .c { background: #34C759; } html body .sp2-leg .l { background: #FF9500; } html body .sp2-leg .x { background: #FF3B30; } html body .sp2-leg .m { box-shadow: inset 0 0 0 1.5px #C7C7CC; }
+
+</style>
+<style data-src="ui2.css">
+/* Teacher 10.22 (2 Dec 2026): js/ui2.js ideas + B3. */
+
+/* B3: pop-ups are solid (no glass blur behind them): the blur was redrawn the moment a pop-up stopped moving */
+html.glass body .tp-sheet .panel, html body .tp-sheet .panel { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: #F2F2F7 !important; }
+
+/* Q2: swipe a Payments row to the right = Pay */
+html body .r30-row, html body .nx-prow { position: relative; }
+html body :is(.r30-row,.nx-prow).q2-drag { overflow: hidden; touch-action: pan-y; background: linear-gradient(90deg, #34C759 var(--q2, 0px), #fff var(--q2, 0px)) !important; }
+html body :is(.r30-row,.nx-prow).q2-drag > * { transform: translateX(var(--q2, 0px)); }
+html body :is(.r30-row,.nx-prow).q2-drag::before { content: "Pay"; position: absolute; left: 16px; top: 50%; transform: translateY(-50%) scale(.9); color: #fff; font-weight: 700; font-size: 15px; opacity: .75; transition: transform .15s, opacity .15s; }
+html body :is(.r30-row,.nx-prow).q2-drag.q2-go::before { transform: translateY(-50%) scale(1.06); opacity: 1; }
+
+/* Q3: pull Home down = Search */
+html body .q3-pill { position: fixed; z-index: 90; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 14px); display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
+  background: #fff; color: #8E8E93; font-size: 14px; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,.12);
+  transform: translate(-50%, calc((var(--k, 0) - 1) * 24px)); opacity: var(--k, 0); pointer-events: none; }
+html body .q3-pill svg { width: 16px; height: 16px; }
+html body .q3-pill.ready { color: #007AFF; }
+html body .q3-f { display: flex; align-items: center; gap: 8px; background: rgba(118,118,128,.12); border-radius: 12px; padding: 0 12px; margin: 4px 0 12px; }
+html body .q3-f svg { width: 18px; height: 18px; color: #8E8E93; flex: none; }
+html body .q3-f input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 17px; padding: 11px 0; outline: none; color: #1C1C1E; }
+html body .q3-tip { color: #8E8E93; font-size: 14px; text-align: center; margin: 18px 0; }
+
+</style>
   <script>try { screen.orientation.lock('portrait-primary').catch(function () {}); } catch (e) {}</script>
 </head>
 <body>
@@ -5585,7 +5686,7 @@ document.addEventListener('DOMContentLoaded', () => { if (typeof SHEETS !== 'und
 /* The teacher app: Home (group tiles) · Units (the course) · Attendance ("everyone is here, tap who isn't") · Books.
    Built from the model the user approved in the Teen Course Plan page. C = the course (data/course.js), S = your data (store.js). */
 
-const VERSION_LABEL = 'Teacher 10.21';
+const VERSION_LABEL = 'Teacher 10.22';
 const GRAD = { A1: ['#34C759', '#248A3D'], A2: ['#32ADE6', '#007AFF'], B1: ['#5856D6', '#5856D6'], 'B1+': ['#5856D6', '#5856D6'], B2: ['#AF52DE', '#8944AB'], I1: ['#FF2D55', '#FF2D55'], I2: ['#FF9500', '#FF3B30'], IT: ['#FF3B30', '#D30F45'], K2: ['#FF9500', '#FF2D55'], K3: ['#00C7BE', '#0C817B'], K4: ['#32ADE6', '#0071A4'], K5: ['#AF52DE', '#8944AB'], own: ['#FF9500', '#FF9500'] };
 const TOPIC = ['#34C759', '#248A3D', '#FF9500', '#FF2D55', '#32ADE6', '#007AFF', '#5856D6', '#5856D6', '#FF9500', '#FF3B30', '#5856D6', '#5856D6', '#00C7BE', '#0C817B', '#32ADE6', '#0071A4', '#FF9500', '#FF9500'];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -11333,7 +11434,10 @@ SHEETS.acct = (s) => sheetAcct(s);
     const items = [
       ['pay', 'Pay', icon('Wallet', 'CreditCard'), ''],
       ['edit', 'Edit', icon('Pencil', 'PenLine'), ''],
-      ph ? ['call', 'Call', icon('Phone', 'Smartphone'), esc(ph)] : ['addph', 'Add a phone number', icon('Phone', 'Smartphone'), ''],
+      ph ? ['call', 'Call', icon('Smartphone'), esc(ph)] : ['addph', 'Add a phone number', icon('Smartphone'), ''],
+      // 2 Dec 2026 (idea Q1): also Message (Telegram) and Open the student's page
+      ...(ph ? [['msg', 'Message', icon('MessageCircle'), 'Telegram']] : []),
+      ['open', 'Open', icon('UserRound', 'User'), ''],
     ];
     const m = document.createElement('div'); m.className = 'f22-menu'; m.setAttribute('role', 'menu');
     m.innerHTML = `<div class="f22-name">${esc(s.w.st.name)}</div>` + items.map(([k, label, svg, sub]) => `<button role="menuitem" data-f22="${k}"><span><b>${label}</b>${sub ? `<small>${sub}</small>` : ''}</span>${svg}</button>`).join('');
@@ -11363,6 +11467,8 @@ SHEETS.acct = (s) => sheetAcct(s);
       if (act === 'pay') openSheet({ s: 'nxpay', g, sid, by: 'card' });
       else if (act === 'edit' || act === 'addph') openSheet({ s: 'nxedit', g, sid });
       else if (act === 'call') location.href = 'tel:' + m.ph.replace(/[^\d+]/g, '');
+      else if (act === 'msg') window.open('https://t.me/+' + m.ph.replace(/\D/g, ''), '_blank', 'noopener');
+      else if (act === 'open') pushScreen({ s: 'sprof', g, sid });
     };
     if (viaTap && history.state && history.state.tp) {
       R.skipPop = (R.skipPop || 0) + 1;
@@ -12932,6 +13038,327 @@ document.addEventListener('click', (e) => {
     const [g, n] = o.dataset.a2g.split('|'); S.gicon = Object.assign({}, S.gicon || {}, { [g]: n }); if (n === 'people') delete S.gicon[g];
     save(); draw();
   }, true);
+})();
+
+</script>
+<script data-src="js/sp2.js">
+'use strict';
+/* Teacher 10.22 (2 Dec 2026): the student page, rearranged like an iPhone contact (his "really badly organized", ideas S1-S3).
+   It reuses every piece the old page already draws (so all buttons keep working) and only puts them in a new order:
+   - top: picture, name, one line about the class (group: days + time; individual: course + week + lesson);
+   - S2: a strip of facts that sat at the very bottom (with you N months, paid in total, usually pays around..., mostly by ...);
+   - four actions in one row (Call, Message or Add phone, Note, Class / Lesson); Pay is ONLY on the money card now;
+   - the money card, then "Next lesson";
+   - three tabs instead of one long scroll: Months (or Lessons) | Payments | Info. Empty details are hidden behind "Add info";
+   - an individual's month calendar shows THIS WEEK only, "Show the whole month" opens it;
+   - S3: a payment is removed by swiping its row to the left (the red button is no longer on every row).
+   Remove this file (and sp2.css) from index.src.html to get the old page back. */
+(function () {
+  if (typeof PUSH === 'undefined' || typeof PUSH.sprof !== 'function') return;
+  const _sp = PUSH.sprof;
+  PUSH.sprof = function (sc) {
+    const h = _sp.apply(this, arguments);
+    if (!sc || typeof h !== 'string') return h;
+    if (sc._sp2in === h && typeof sc._sp2out === 'string' && sc._sp2k === key(sc)) return sc._sp2out;
+    let out = h;
+    try { out = build(sc, h); } catch (e) { out = h; }
+    sc._sp2in = h; sc._sp2out = out; sc._sp2k = key(sc);
+    return out;
+  };
+  const key = (sc) => (sc._sp2tab || '') + '|' + (sc._sp2cal ? 1 : 0);
+  const PHONE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+  const txt = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
+
+  function nextLesson(g) { // the next lesson of this class: today if it has not ended, else the next lesson day
+    for (let i = 0; i < 40; i++) {
+      const d = addDays(TODAY, i);
+      if (!hasLesson(g, d)) continue;
+      if (i === 0 && (doneOn(g, d) || nowMin() >= endMin(g, d))) continue;
+      const when = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : `${DAYS_LONG[wd(d)]} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`;
+      let topic = '';
+      try { if (planned(g.lvl)) { const c = curLes(g), W = weekOf(g.lvl, c.w), l = W && (W.lessons[c.l - 1] || W.lessons[0]); topic = l && l.subtopic ? String(l.subtopic).replace(/^(Day|Lesson) \d+ · /, '') : ''; } } catch (e) { /* no topic */ }
+      return { when, time: timeOn(g, d), topic };
+    }
+    return null;
+  }
+
+  function came(g, sid) { // this month's lessons of the class: came / late / missed / not marked / coming
+    const y = TODAY.getFullYear(), m = TODAY.getMonth(), last = new Date(y, m + 1, 0).getDate(), out = []; let here = 0, held = 0;
+    for (let d = 1; d <= last; d++) {
+      const dt = new Date(y, m, d), k = iso(dt), r = ((S.rec[g.id] || {})[k] || {})[sid];
+      if (!hasLesson(g, dt) && !r) continue;
+      const past = dt <= TODAY, c = r === 'here' ? 'c' : r === 'late' ? 'l' : r === 'absent' ? 'x' : past ? 'm' : 'f';
+      if (r) { held++; if (r !== 'absent') here++; }
+      out.push(`<span class="${c}"><small>${DAYS[wd(dt)].slice(0, 2)}</small><b>${d}</b></span>`);
+    }
+    if (!out.length) return '<p class="sp2-hint">No lessons this month</p>';
+    return `<div class="sp2-came"><div class="sp2-ch"><b>${MONTHS[m]}</b><span>${held ? `Came ${here} of ${held}` : 'Nothing marked yet'}</span></div><div class="sp2-cg">${out.join('')}</div>
+      <div class="sp2-leg"><span><i class="c"></i>Came</span><span><i class="l"></i>Late</span><span><i class="x"></i>Missed</span><span><i class="m"></i>Not marked</span></div></div>`;
+  }
+
+  function build(sc, h) {
+    const g = gById(sc.g); if (!g) return h;
+    const t = document.createElement('template'); t.innerHTML = h;
+    const inner = t.content.querySelector('.tp-inner'), head = inner && inner.querySelector('.nx-phead'); if (!head) return h;
+    const solo = !!g.solo, kids = [...inner.children];
+    const tab = sc._sp2tab || 'cls';
+
+    // ---- top line ----
+    const p = head.querySelector('p');
+    if (p && !/\+|archived/.test(p.textContent)) {
+      if (solo) { let s = LVNAME(g.lvl); try { if (planned(g.lvl)) { const c = curLes(g); s += ` · Week ${c.w} · ${dayWord(g.lvl)} ${c.l}`; } } catch (e) { /* course only */ } p.textContent = 'Individual · ' + s; }
+      else p.textContent = `${g.name} · ${(g.days || []).map((d) => DAYS[d]).join(' ')} · ${g.time}`;
+    }
+
+    // ---- S2: the facts strip (from the tiles that were at the bottom) ----
+    const tiles = inner.querySelector('.nx-tiles');
+    if (tiles) {
+      const f = [...tiles.children].map((d) => [txt(d.querySelector('span')), txt(d.querySelector('b'))]);
+      const chips = [];
+      f.forEach(([k, v]) => {
+        if (!v || v === '—' || v === '0') return;
+        if (/with you/i.test(k)) chips.push(`${v} with you`);
+        else if (/paid in total/i.test(k)) chips.push(`${v} paid in all`);
+        else if (/usually/i.test(k)) chips.push(`Pays ${v}`);
+        else if (/mostly/i.test(k)) chips.push(`Mostly ${v}`);
+      });
+      tiles.remove();
+      if (chips.length) (p || head.querySelector('h2')).insertAdjacentHTML('afterend', `<div class="sp2-facts" data-noswipe>${chips.map((c) => `<span>${esc(c)}</span>`).join('')}</div>`);
+    }
+
+    // ---- four actions ----
+    const acts = head.querySelector('.nx-pacts');
+    if (acts) {
+      const call = acts.querySelector('a[href^="tel:"]'), tg = acts.querySelector('a[href*="t.me"]');
+      const ed = `data-sheet="nxedit" data-g="${g.id}" data-sid="${esc(sc.sid)}"`;
+      const a = [];
+      if (call) a.push(`<a class="sp2-a" href="${call.getAttribute('href')}"><i class="c1">${PHONE}</i>Call</a>`);
+      if (tg) a.push(`<a class="sp2-a" href="${tg.getAttribute('href')}" target="_blank" rel="noopener"><i class="c2">${ic('MessageCircle')}</i>Message</a>`);
+      if (!call) a.push(`<button class="sp2-a" ${ed}><i class="c1">${PHONE}</i>Add phone</button>`);
+      a.push(`<button class="sp2-a" ${ed} data-sp2note><i class="c3">${ic('StickyNote') || ic('Pencil')}</i>Note</button>`);
+      a.push(solo ? `<button class="sp2-a" ${openLessonAttr(g)}><i class="c4">${ic('BookOpen')}</i>Lesson</button>` : `<button class="sp2-a" data-nxpush="sgrp" data-g="${g.id}"><i class="c4">${ic('Users')}</i>Class</button>`);
+      acts.outerHTML = `<div class="sp2-acts n${a.length}">${a.join('')}</div>`;
+    }
+
+    // ---- sections -> tabs ----
+    const secs = {}; let cur = null; const top = [];
+    kids.forEach((el) => {
+      if (el === head || el === tiles) return;
+      if (el.classList.contains('nx-sec')) { const n = txt(el).toLowerCase(); cur = /payment/.test(n) ? 'pay' : /detail/.test(n) ? 'info' : 'cls'; (secs[cur] = secs[cur] || []); el.remove(); return; }
+      if (el.querySelector && el.querySelector('[data-sheet="leave"]')) { (secs.end = secs.end || []).push(el); el.remove(); return; }
+      if (!cur) { top.push(el); return; } // the money card and anything before the first heading stay on top
+      secs[cur].push(el); el.remove();
+    });
+
+    // one class only: its card does not repeat the class name, the price or a second Pay button
+    const cards = (secs.cls || []).filter((x) => x.classList.contains('nx-card'));
+    if (cards.length === 1) { const c = cards[0]; c.classList.add('sp2-one'); c.querySelectorAll('.nx-btn[data-nxpay],.nx-owe,.nx-ok').forEach((x) => x.remove()); }
+    // "Paid days 0 of 0" next to "All paid" said nothing: hidden when there are no lessons to pay
+    (secs.cls || []).forEach((x) => x.querySelectorAll('.f30-prow').forEach((r) => { if (/\b0 of 0\b/.test(r.textContent)) x.remove(); }));
+
+    // individual: this week of the calendar only
+    let calBtn = '';
+    (secs.cls || []).forEach((x) => x.querySelectorAll('.ic-cal').forEach((cal) => {
+      const grid = cal.querySelector('.ic-g'), today = grid && grid.querySelector('.today'); if (!grid || !today) return;
+      const cells = [...grid.children], k = cells.indexOf(today), row = Math.floor(k / 7);
+      if (!sc._sp2cal) { cells.forEach((c, i) => { if (Math.floor(i / 7) !== row) c.classList.add('sp2-hide'); }); cal.classList.add('sp2-week'); }
+      calBtn = `<button class="sp2-more" data-sp2cal>${sc._sp2cal ? 'Show this week' : 'Show the whole month'}</button>`;
+      cal.insertAdjacentHTML('afterend', calBtn);
+    }));
+
+    // Info: only what is filled in; the rest behind "Add info"
+    let missing = 0;
+    (secs.info || []).forEach((list) => list.querySelectorAll('.nx-row.still').forEach((r) => { const v = txt(r.querySelector('em.v')); if (!v || v === '—' || /\?$/.test(v)) { r.remove(); missing++; } }));
+    const addInfo = missing ? `<button class="sp2-more" data-sheet="nxedit" data-g="${g.id}" data-sid="${esc(sc.sid)}">Add info</button>` : '';
+
+    // payments: swipe a row left to remove it
+    const nPay = (secs.pay || []).reduce((a, x) => a + x.querySelectorAll('.f20-pay').length, 0);
+    (secs.pay || []).forEach((x) => x.querySelectorAll('.f20-pay').forEach((r) => { r.classList.add('sp2-sw'); r.setAttribute('data-noswipe', ''); }));
+    const payHint = nPay ? '<p class="sp2-hint">Swipe a payment to the left to remove it</p>' : '';
+
+    // next lesson
+    const nx = nextLesson(g);
+    const next = nx ? `<button class="sp2-next" ${openLessonAttr(g)}><span><b>Next lesson</b><small>${esc(nx.when)} · ${esc(nx.time)}${nx.topic ? ' · ' + esc(nx.topic) : ''}</small></span>${ic('ChevronRight')}</button>` : '';
+
+    const L = solo ? 'Lessons' : 'Months';
+    const panel = (k, nodes, extra) => `<div class="sp2-pn" data-sp2p="${k}">${(nodes || []).map((n) => n.outerHTML).join('')}${extra || ''}</div>`;
+    const tabs = solo ? [['cls', L]] : [['cls', L], ['att', 'Came']];
+    const seg = `<div class="sp2-seg n${tabs.length + 2}" data-noswipe role="tablist">${[...tabs, ['pay', 'Payments' + (nPay ? ` <em>${nPay}</em>` : '')], ['info', 'Info']].map(([k, n]) => `<button role="tab" data-sp2tab="${k}" class="${k === tab ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+
+    inner.innerHTML = '';
+    inner.append(head); top.forEach((x) => inner.append(x));
+    inner.insertAdjacentHTML('beforeend', `${next}<div class="sp2" data-tab="${tab}">${seg}${panel('cls', secs.cls)}${solo ? '' : panel('att', [], came(g, sc.sid))}${panel('pay', secs.pay, payHint)}${panel('info', secs.info, addInfo + (secs.end || []).map((n) => n.outerHTML).join(''))}</div>`);
+    inner.classList.add('sp2-page');
+    return t.innerHTML;
+  }
+
+  // ---- taps: tabs, calendar week/month, Note ----
+  document.addEventListener('click', (e) => {
+    const tb = e.target.closest && e.target.closest('[data-sp2tab]');
+    if (tb) {
+      e.preventDefault(); e.stopPropagation();
+      const box = tb.closest('.sp2'), k = tb.dataset.sp2tab; if (!box || box.dataset.tab === k) return;
+      box.dataset.tab = k; box.querySelectorAll('[data-sp2tab]').forEach((b) => b.classList.toggle('on', b === tb));
+      const sc = T.push[T.push.length - 1]; if (sc && sc.s === 'sprof') sc._sp2tab = k; // remembered while this page is open (not part of what is saved)
+      const pn = box.querySelector(`[data-sp2p="${k}"]`); if (pn) { try { pn.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' }); } catch (x) { /* shows at once */ } }
+      return;
+    }
+    const cb = e.target.closest && e.target.closest('[data-sp2cal]');
+    if (cb) { e.preventDefault(); e.stopPropagation(); const sc = T.push[T.push.length - 1]; if (sc && sc.s === 'sprof') { sc._sp2cal = !sc._sp2cal; draw(); } return; }
+    if (e.target.closest && e.target.closest('[data-sp2note]')) setTimeout(() => { const n = document.getElementById('nx-note'); if (n) { try { n.focus({ preventScroll: false }); n.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (x) { /* fine */ } } }, 450);
+  }, true);
+
+  // ---- S3: swipe a payment row to the left -> its red Remove shows; tap anywhere else closes it ----
+  let sw = null;
+  const closeAll = (but) => document.querySelectorAll('.sp2-sw.open').forEach((r) => { if (r !== but) r.classList.remove('open'); });
+  document.addEventListener('pointerdown', (e) => {
+    const r = e.target.closest && e.target.closest('.sp2-sw');
+    if (!r) { closeAll(); return; }
+    if (e.target.closest('.f20-rm')) return;
+    closeAll(r);
+    sw = { r, x: e.clientX, y: e.clientY, dx: 0, on: false, base: r.classList.contains('open') ? -84 : 0 };
+  }, true);
+  document.addEventListener('pointermove', (e) => {
+    if (!sw) return;
+    const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+    if (!sw.on) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { sw = null; return; } if (Math.abs(dx) < 8) return; sw.on = true; sw.r.classList.add('drag'); }
+    sw.dx = Math.max(-110, Math.min(0, sw.base + dx));
+    sw.r.style.setProperty('--sx', sw.dx + 'px');
+  }, true);
+  const end = () => {
+    if (!sw) return; const s = sw; sw = null; if (!s.on) return;
+    s.r.classList.remove('drag'); s.r.style.removeProperty('--sx');
+    s.r.classList.toggle('open', s.dx < -42);
+    const stop = (ev) => { ev.preventDefault(); ev.stopPropagation(); }; // the finger lifting after a swipe is not a tap
+    document.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => document.removeEventListener('click', stop, true), 60);
+  };
+  document.addEventListener('pointerup', end, true);
+  document.addEventListener('pointercancel', end, true);
+})();
+
+</script>
+<script data-src="js/ui2.js">
+'use strict';
+/* Teacher 10.22 (2 Dec 2026): ideas from "Teacher Next Ideas" he asked to try in the real app (he keeps or removes each one).
+   B2  a tiny buzz on the important taps: Pay, Approve (the pop-up's main button), Paid ticks.
+   Q2  Payments: swipe a student's row to the RIGHT -> the Pay pop-up opens for that student. (A swipe that starts on a row no
+       longer changes the tab; swiping on the headings or empty space still does.)
+   Q3  Home: pull the page down from the top -> Search (students, classes, lessons of your classes).
+   B3  is only CSS (ui2.css): pop-ups are solid, no glass blur behind them.
+   Each part is its own block: delete a block to drop that idea. */
+(function () {
+  if (typeof R === 'undefined' || typeof openSheet !== 'function') return;
+  const buzz = () => { try { navigator.vibrate && navigator.vibrate(10); } catch (e) { /* no buzz on this phone */ } };
+
+  /* ---------- B2: buzz ---------- */
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest && e.target.closest('[data-nxpay],.tp-sheet .nx-btn.big,.nx-tick.arm');
+    if (t) buzz();
+  }, true);
+
+  /* ---------- Q2: swipe right on a Payments row = Pay ---------- */
+  {
+    let q = null;
+    const reset = (row) => { row.classList.remove('q2-drag', 'q2-go'); row.style.removeProperty('--q2'); setTimeout(() => row.removeAttribute('data-noswipe'), 0); };
+    document.addEventListener('pointerdown', (e) => {
+      if (e.button > 0 || T.tab !== 4 || T.push.length || T.sheet) return;
+      const row = e.target.closest && e.target.closest('.r30-row,.nx-prow'); if (!row || !R.pages[4].contains(row)) return;
+      if (e.target.closest('.nx-tick,[data-nxtick],[data-f20untick],button.nx-mini,.r30-pay')) return;
+      const who = row.querySelector('[data-nxpush="sprof"][data-g][data-sid]'); if (!who) return;
+      row.setAttribute('data-noswipe', ''); // this finger belongs to the row, not to the tab swipe
+      q = { row, g: who.dataset.g, sid: who.dataset.sid, x: e.clientX, y: e.clientY, dx: 0, on: false };
+    }, true);
+    document.addEventListener('pointermove', (e) => {
+      if (!q) return;
+      const dx = e.clientX - q.x, dy = e.clientY - q.y;
+      if (!q.on) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { reset(q.row); q = null; return; } // a scroll
+        if (dx < -10) { reset(q.row); q = null; return; }
+        if (dx < 10) return;
+        q.on = true; q.row.classList.add('q2-drag');
+      }
+      q.dx = Math.max(0, Math.min(130, dx));
+      q.row.style.setProperty('--q2', q.dx + 'px');
+      const go = q.dx > 72; if (go !== q.row.classList.contains('q2-go')) { q.row.classList.toggle('q2-go', go); if (go) buzz(); }
+    }, true);
+    const end = () => {
+      if (!q) return; const s = q; q = null;
+      if (!s.on) { setTimeout(() => s.row.removeAttribute('data-noswipe'), 0); return; }
+      const go = s.dx > 72; reset(s.row);
+      const stop = (ev) => { ev.preventDefault(); ev.stopPropagation(); }; // the lifting finger is not a tap on the name
+      document.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => document.removeEventListener('click', stop, true), 60);
+      if (go) setTimeout(() => openSheet({ s: 'nxpay', g: s.g, sid: s.sid, by: 'card' }), 120);
+    };
+    document.addEventListener('pointerup', end, true);
+    document.addEventListener('pointercancel', () => { if (q) { reset(q.row); q = null; } }, true);
+  }
+
+  /* ---------- Q3: pull Home down = Search ---------- */
+  {
+    let p = null, pill = null;
+    const page = () => R.pages && R.pages[0];
+    const showPill = (k) => {
+      if (!pill) { pill = document.createElement('div'); pill.className = 'q3-pill'; pill.innerHTML = `${ic('Search')}<span>Pull to search</span>`; document.body.appendChild(pill); }
+      pill.style.setProperty('--k', Math.min(1, k).toFixed(3)); pill.classList.toggle('ready', k >= 1);
+      pill.querySelector('span').textContent = k >= 1 ? 'Release to search' : 'Pull to search';
+    };
+    const hidePill = () => { if (pill) { pill.remove(); pill = null; } };
+    document.addEventListener('touchstart', (e) => {
+      const pg = page(); if (T.tab !== 0 || T.push.length || T.sheet || !pg || pg.scrollTop > 2 || e.touches.length !== 1) return;
+      if (!pg.contains(e.target) || e.target.closest('[data-noswipe],input,textarea')) return;
+      p = { y: e.touches[0].clientY, x: e.touches[0].clientX, k: 0 };
+    }, { passive: true, capture: true });
+    document.addEventListener('touchmove', (e) => {
+      if (!p) return; const t = e.touches[0], dy = t.clientY - p.y, dx = t.clientX - p.x;
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 12) { p = null; hidePill(); return; }
+      if (dy < 0 || page().scrollTop > 2) { p.k = 0; hidePill(); return; }
+      p.k = dy / 110; if (dy > 24) showPill(p.k);
+    }, { passive: true, capture: true });
+    const end = () => { if (!p) return; const go = p.k >= 1; p = null; hidePill(); if (go) { buzz(); openSheet({ s: 'q3' }); } };
+    document.addEventListener('touchend', end, { capture: true });
+    document.addEventListener('touchcancel', () => { p = null; hidePill(); }, { capture: true });
+
+    // the Search pop-up: drawn once; typing only changes the list under the field
+    if (typeof SHEETS !== 'undefined') SHEETS.q3 = () => `<div class="tp-sh-h"><span></span><b>Search</b><button class="tp-back strong" data-closesheet>Done</button></div>
+      <label class="q3-f">${ic('Search')}<input id="q3-q" type="search" placeholder="Students, classes, lessons" autocomplete="off" enterkeyhint="search"></label>
+      <div id="q3-res"><p class="q3-tip">Type a name, a class, or a lesson topic.</p></div>`;
+    const norm = (x) => String(x || '').toLowerCase();
+    function find(q) {
+      const out = { st: [], gr: [], ls: [] };
+      S.groups.forEach((g) => {
+        if (norm(g.name).includes(q) && !g.solo) out.gr.push(g);
+        (typeof stuAll === 'function' ? stuAll(g) : g.students).forEach((st) => { if (norm(st.name).includes(q)) out.st.push({ g, st }); });
+      });
+      const seen = new Set();
+      S.groups.filter((g) => g.students.length && planned(g.lvl)).forEach((g) => {
+        if (seen.has(g.lvl)) return; seen.add(g.lvl);
+        const L0 = lv(g.lvl); ((L0 && L0.units) || []).forEach((u, wi) => (u.lessons || []).forEach((l, li) => {
+          const t = `${l.subtopic || ''} ${l.topic || ''} ${u.title || u.name || ''}`;
+          if (out.ls.length < 30 && norm(t).includes(q)) out.ls.push({ g, w: wi + 1, l: li + 1, t: String(l.subtopic || l.topic || u.title || '').replace(/^(Day|Lesson) \d+ · /, '') });
+        }));
+      });
+      return out;
+    }
+    document.addEventListener('input', (e) => {
+      if (!e.target || e.target.id !== 'q3-q') return;
+      const q = norm(e.target.value.trim()), box = document.getElementById('q3-res'); if (!box) return;
+      if (!q) { box.innerHTML = '<p class="q3-tip">Type a name, a class, or a lesson topic.</p>'; return; }
+      const r = find(q), sec = (n, rows) => (rows.length ? `<div class="nx-sec">${n}</div><div class="nx-list">${rows.join('')}</div>` : '');
+      const html = sec('Students', r.st.slice(0, 20).map(({ g, st }) => `<button class="nx-row" data-q3="sprof|${g.id}|${st.id}">${nxAv(st)}<span class="nx-tx"><b>${esc(st.name)}</b><small>${esc(g.solo ? 'Individual' : g.name)}</small></span></button>`))
+        + sec('Classes', r.gr.map((g) => `<button class="nx-row" data-q3="sgrp|${g.id}"><span class="nx-tile" style="--c:${gColor(g)}">${ic('Users')}</span><span class="nx-tx"><b>${esc(g.name)}</b><small>${esc(LVNAME(g.lvl))}</small></span></button>`))
+        + sec('Lessons', r.ls.map((x) => `<button class="nx-row" data-q3="lesson|${x.g.id}|${x.w}|${x.l}"><span class="nx-tile" style="--c:#AF52DE">${ic('BookOpen')}</span><span class="nx-tx"><b>${esc(x.t)}</b><small>${esc(LVNAME(x.g.lvl))} · Week ${x.w} · ${esc(dayWord(x.g.lvl))} ${x.l}</small></span></button>`));
+      box.innerHTML = html || '<p class="q3-tip">Nothing found</p>';
+    }, true);
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest && e.target.closest('[data-q3]'); if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      const [k, gid, a, c] = b.dataset.q3.split('|'), g = gById(gid);
+      const sc = k === 'sprof' ? { s: 'sprof', g: gid, sid: a } : k === 'sgrp' ? { s: 'sgrp', g: gid } : { s: 'lesson', lvl: g.lvl, w: +a, l: +c, g: gid };
+      T.sheet = null; T.push.push(sc); draw(true); // the pop-up's history step now belongs to the screen
+    }, true);
+    // the field gets the keyboard as soon as the pop-up is up
+    if (typeof syncSheet === 'function') { const _s = syncSheet; syncSheet = function () { const r = _s.apply(this, arguments); if (T.sheet && T.sheet.s === 'q3') setTimeout(() => { const i = document.getElementById('q3-q'); if (i && document.activeElement !== i) i.focus(); }, 350); return r; }; } // eslint-disable-line no-global-assign
+  }
 })();
 
 </script>
