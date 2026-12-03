@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FF3 Unit 14: group pack</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* Group pack for the teacher (3 Dec 2026): 1 board guide, 2 words + sentences, 3 speaking. Read on the phone, copied to the board. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1530);--ink:light-dark(#141a2e,#eef1fb);--mut:light-dark(#4a5375,#aab3d4);--blue:light-dark(#1f4fd1,#7b9dff);--band:light-dark(#1f4fd1,#16224a);--red:light-dark(#d62828,#ff6b6a);--grn:light-dark(#178a3a,#4cd27a);--card:light-dark(#f3f6ff,#18224a);--line:light-dark(#d7def3,#2b3870)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3.5vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:980px;margin:0 auto}
+h1{font-weight:900;font-size:clamp(28px,5vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h2{font-weight:900;font-size:clamp(22px,3vw,28px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+h3{font-weight:800;font-size:18px;margin:18px 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.top{background:var(--band);color:#fff}.top p{color:#dfe7ff}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+.tabs button{flex:none;font:inherit;font-weight:800;color:var(--ink);background:none;border:0;padding:10px 16px;border-radius:12px;min-height:44px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.view{display:none}.view.on{display:block}
+.board{background:#fdfdfb;border:12px solid #b9c0cc;border-radius:10px;box-shadow:0 10px 0 -4px #8c94a3;padding:16px clamp(12px,2.4vw,26px) 20px;font-family:"Patrick Hand",cursive;color:#1b2340;font-size:clamp(18px,2vw,22px);line-height:1.35;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.board .wide{grid-column:1/-1}.board .bh{color:#d62828;text-decoration:underline;text-underline-offset:4px}
+.sn{color:#178a3a;font-weight:700}.bl{color:#1f4fd1}.x{color:#d62828;text-decoration:line-through}
+.tray{height:12px;margin:0 6%;background:#8c94a3;border-radius:0 0 8px 8px}
+.cap{font-size:14px;color:var(--mut);margin-top:10px}
+.step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.n{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;display:grid;place-items:center}
+.say{background:var(--card);border-left:4px solid var(--blue);border-radius:0 10px 10px 0;padding:8px 12px;margin:6px 0}
+.write{font-family:"Patrick Hand",cursive;font-size:20px;background:#fdfdfb;color:#1b2340;border:1px solid #d7def3;border-radius:8px;padding:6px 12px;margin:6px 0}
+.ru{color:var(--mut);font-style:italic}
+.t{color:var(--mut);font-weight:800;font-size:14px;white-space:nowrap}
+.dont{background:light-dark(#fff1f1,#3a1520);border-radius:14px;padding:12px 16px;margin-top:16px}.dont b{color:var(--red)}
+.list{list-style:none;margin:0;padding:0}.list li{padding:10px 0;border-top:1px solid var(--line)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px 18px;margin-top:8px}
+.w{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.w b{font-weight:800}.w span{color:var(--mut);text-align:right}
+.chip{display:inline-block;font-size:13px;font-weight:800;border-radius:8px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.c1{background:#dfe8ff;color:#1f4fd1}.c2{background:#ffe9a8;color:#6b4e00}.c3{background:#ffd9d9;color:#a11}
+.en{font-weight:800}.ruq{display:block;color:var(--mut);font-size:15px}.fix{display:block;color:var(--grn);font-weight:800;font-size:15px}
+details summary{cursor:pointer;font-weight:800;color:var(--blue);min-height:32px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.filters button{font:inherit;font-weight:800;border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.warn{display:block;margin-top:4px;font-size:14px;color:var(--red);font-weight:700}.swap{display:block;font-size:15px;color:var(--grn);font-weight:700}
+@media(max-width:640px){.board{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in"><h1 id="h1"></h1><p id="intro"></p></div></header>
+<nav class="tabs" aria-label="Files"><button data-v="board" aria-pressed="true">1 · Board guide</button><button data-v="words" aria-pressed="false">2 · Words + sentences</button><button data-v="speaking" aria-pressed="false">3 · Speaking</button></nav>
+<main>
+<section class="view band on" id="board"><div class="in">
+<h2 id="idea"></h2><p id="ideaP"></p>
+<div class="board" id="bd"></div><div class="tray"></div>
+<p class="cap" id="bcap"></p>
+<h3>Step by step</h3><div id="steps"></div>
+<div class="dont" id="dont"></div>
+<h3>Mistakes to listen for</h3><ul class="list" id="listen"></ul>
+</div></section>
+<section class="view band" id="words"><div class="in">
+<h2>New words</h2><p>Write the book words first, then add the extra ones that fit your group.</p>
+<div id="wgroups"></div>
+<h2 style="margin-top:28px">Sentences to make</h2>
+<p>You say the Russian, they make the English. Each one needs the new grammar and the new words. Pick the ones that suit the group.</p>
+<div class="filters" id="lv"><button data-l="0" aria-pressed="true">All</button><button data-l="1">Easy</button><button data-l="2">Medium</button><button data-l="3">Hard</button></div>
+<ul class="list" id="sent"></ul>
+<h2 style="margin-top:28px">Spot the mistake</h2>
+<p>Read it aloud exactly as written. Kids find and fix the mistake. Tap to see the answer.</p>
+<ul class="list" id="mist"></ul>
+</div></section>
+<section class="view band" id="speaking"><div class="in">
+<h2>Speaking</h2>
+<p>Choose 3 to 5 from each list. <span style="color:var(--red);font-weight:800">Red notes</span> mark questions about family, home or money: use the green swap if they don't fit a child.</p>
+<h3>Discussion: the whole group, different opinions</h3><p class="cap">Ask, let 3 or 4 kids answer, then ask "Who agrees? Why?"</p><ul class="list" id="disc"></ul>
+<h3>Personal: one child answers</h3><p class="cap" id="pcap"></p><ul class="list" id="pers"></ul>
+</div></section>
+</main>
+<script>
+{
+const D={"intro": "Only you see this. Copy it to the board and read it aloud. Grammar: past questions with did: Did …? Yes, … did. / No, … didn't. · What / When / Where did …?", "idea": "How to explain it: did is a thief", "ideaP": "No grammar words. One picture: <b>did is a thief<\/b>. In a past question, did runs to the front and <b>steals the -ed<\/b> (or the past form) from the verb, so the verb is plain again: you play<b>ed<\/b> → <b>Did<\/b> you play? Kids become detectives who ask the questions.", "board": "<div><div class=\"bh\">🕵️ DID IS A THIEF<\/div>You play<span class=\"bl\">ed<\/span>. → <span class=\"bl\">Did<\/span> you play?<br>He paint<span class=\"bl\">ed<\/span>. → <span class=\"bl\">Did<\/span> he paint?<br>She <span class=\"bl\">had<\/span> gym. → <span class=\"bl\">Did<\/span> she have gym?<\/div><div><div class=\"bh\">✅ ❌ short answers<\/div>Yes, I <span class=\"bl\">did<\/span>. / No, I <span class=\"bl\">didn't<\/span>.<br>Yes, she <span class=\"bl\">did<\/span>. / No, she <span class=\"bl\">didn't<\/span>.<br><br>What / When / Where + <span class=\"bl\">did<\/span> + you + play?<\/div><div class=\"wide\">📒 What did you use? · When did you have art? · Where did you go? &nbsp;&nbsp; <span class=\"x\">Did you played?<\/span> → Did you play?<\/div>", "bcap": "This is how the board looks at the end. Build it in the steps below. About 12 minutes.", "steps": [["The crime", "2 min", "<div class=\"say\">\"Somebody ate my lunch! I need detectives. You are detectives. Detectives ask questions!\"<\/div><p>Draw a lunch box with a big ? on the board.<\/p>"], ["Did is a thief", "3 min", "<p>Write <b>You played soccer.<\/b> Draw a little thief (a stick man with a mask) and write DID on him.<\/p><div class=\"say\">\"Did runs to the front and steals the -ed! The verb is plain again.\"<\/div><div class=\"write\"><span class=\"bl\">Did<\/span> you play soccer?<\/div><p>Cross out the -ed with a big X. Do 2 more: painted → Did he paint? had → Did she have?<\/p><div class=\"say ru\">По-русски: «did ворует прошлое у глагола: глагол снова простой».<\/div>"], ["Short answers", "2 min", "<p>Write Yes, I did. / No, I didn't. Ask kids fast: \"Did you have breakfast? Did you walk to school? Did you watch TV last night?\"<\/p><div class=\"say\">They answer only \"Yes, I did\" or \"No, I didn't\". No \"Yes, I had\"!<\/div>"], ["The interview", "3 min", "<p>Two kids are \"suspects\", the class are detectives. Each detective asks one Did question: \"Did you eat the lunch? Did you have art? Did you go to the lockers?\" The suspects answer with short answers.<\/p>"], ["The detective's notebook", "2 min", "<p>Write What / When / Where in front of did: <b>What did you use? When did you have art? Where did you go?<\/b> \"The question word stands before the thief.\"<\/p><div class=\"write\">What + did + you + use?<\/div>"]], "dont": "<b>Don't say:<\/b> \"auxiliary verb\", \"past simple interrogative\", \"infinitive\". <b>Do say:<\/b> \"did is a thief\", \"the verb is plain again\", \"detectives ask\". Use the same picture every time.", "listen": ["Did you played? → Did you <b>play<\/b>?", "Did he went? → Did he <b>go<\/b>?", "What you watched? → What <b>did<\/b> you <b>watch<\/b>?", "Yes, I had. → Yes, I <b>did<\/b>.", "Do you have gym yesterday? → <b>Did<\/b> you have gym yesterday?"], "words": [["From the book", [["paint", "краска"], ["paintbrush", "кисточка"], ["calculator", "калькулятор"], ["lunch box", "ланчбокс"], ["dictionary", "словарь"], ["gym clothes", "спортивная форма"], ["backpack", "рюкзак"], ["apron", "фартук"]]], ["From the reading (book)", [["tent", "палатка"], ["sleeping bag", "спальный мешок"], ["frying pan", "сковорода"], ["matches", "спички"], ["rope", "верёвка"], ["flashlight", "фонарик"]]], ["Question words", [["What did …?", "Что …?"], ["When did …?", "Когда …?"], ["Where did …?", "Где / куда …?"], ["Who …?", "Кто …?"]]], ["Extra words", [["detective", "детектив"], ["clue", "улика"], ["crumbs", "крошки"], ["suspect", "подозреваемый"], ["locker", "шкафчик"], ["hungry", "голодный"], ["notebook", "тетрадь"], ["ruler", "линейка"], ["scissors", "ножницы"], ["glue", "клей"], ["pencil case", "пенал"]]]], "sent": [[1, "У тебя был хороший день? Да.", "Did you have a good day? Yes, I did."], [1, "Ты взял мой ланчбокс? Нет, не брал.", "Did you take my lunch box? No, I didn't."], [1, "Он пользовался калькулятором?", "Did he use a calculator?"], [1, "У Зои была физкультура? Да, была.", "Did Zoe have gym? Yes, she did."], [1, "Вы смотрели фильм вчера вечером?", "Did you watch a movie last night?"], [1, "Что ты рисовал?", "What did you paint?"], [2, "Бен надел фартук и рисовал кисточкой на уроке рисования.", "Ben wore his apron and painted with his paintbrush in art."], [2, "Ты взял спортивную форму и ланчбокс сегодня утром?", "Did you take your gym clothes and your lunch box this morning?"], [2, "Когда у вас был урок математики, и что вы использовали?", "When did you have math, and what did you use?"], [2, "Детектив нашёл крошки рядом со шкафчиком.", "The detective found crumbs next to the locker."], [2, "Они взяли палатку и спальные мешки в поход?", "Did they take a tent and sleeping bags on the camping trip?"], [2, "Где вы играли в баскетбол на прошлой неделе?", "Where did you play basketball last week?"], [3, "Ты пользовался словарём, когда делал домашнее задание вчера?", "Did you use a dictionary when you did your homework yesterday?"], [3, "Детектив спросил всех детей, но никто не взял ланчбокс.", "The detective asked all the children, but nobody took the lunch box."], [3, "Они взяли фонарик и спички? Нет, и ночью было очень темно.", "Did they take a flashlight and matches? No, they didn't, and it was very dark at night."], [3, "Где ты был в субботу и что ты делал с друзьями?", "Where were you on Saturday, and what did you do with your friends?"], [3, "Детектив съел обед Кэти, потому что не позавтракал.", "The detective ate Katie's lunch because he didn't have breakfast."]], "mist": [["Did you played soccer?", "Did you play soccer?"], ["Did he went to school?", "Did he go to school?"], ["What you watched last night?", "What did you watch last night?"], ["Did you have a good day? Yes, I had.", "Yes, I did."], ["Did she took the bus?", "Did she take the bus?"], ["Do you have gym yesterday?", "Did you have gym yesterday?"], ["Where did they went?", "Where did they go?"], ["Did Ben eat it? No, he don't.", "No, he didn't."], ["When you had art?", "When did you have art?"], ["Did they used a dictionary?", "Did they use a dictionary?"]], "disc": ["Is it OK to eat a friend's lunch if you are very hungry?", "What is a good detective like? Is it a good job?", "Which is better: art or gym? Why?", "Is a camping trip fun or scary? Why?", "What is the most useful thing in your backpack?", "Do we need a dictionary today, or is a phone better?", "Was school better when our parents were kids?", "What makes a day a good day?"], "pcap": "Follow up with \"And your friend? Did he …?\" so they use he / she did.", "pers": [["Did you have a good day yesterday?"], ["What did you have for breakfast today?"], ["When did you get up today?"], ["Did you walk to school today?"], ["What did you watch last night?"], ["Where did you go last weekend?"], ["Did you play with your friends yesterday?"], ["What did you use in art this week?"], ["What did your mom make for dinner yesterday?", "Family", "What did you have for dinner yesterday?"], ["Did your dad take you to school?", "Family", "How did you come to school today?"], ["Did you get a present last weekend?", "Money / home", "What was the best thing you did last weekend?"]], "title": "FF3 Unit 14: group pack"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("h1").textContent=D.title;$("intro").textContent=D.intro;$("idea").textContent=D.idea;$("ideaP").innerHTML=D.ideaP;
+$("bd").innerHTML=D.board;$("bcap").textContent=D.bcap;$("dont").innerHTML=D.dont;$("pcap").textContent=D.pcap;
+$("steps").innerHTML=D.steps.map((s,i)=>`<div class="step"><span class="n">${i+1}</span><div><b>${esc(s[0])}</b> <span class="t">${esc(s[1])}</span>${s[2]}</div></div>`).join("");
+$("listen").innerHTML=D.listen.map(m=>`<li>${m}</li>`).join("");
+$("wgroups").innerHTML=D.words.map(g=>`<h3>${esc(g[0])}</h3><div class="words">${g[1].map(([e,r])=>`<div class="w"><b>${esc(e)}</b><span>${esc(r)}</span></div>`).join("")}</div>`).join("");
+const LV=["","Easy","Medium","Hard"],LC=["","c1","c2","c3"];
+const drawS=l=>{$("sent").innerHTML=D.sent.filter(s=>!l||s[0]==l).map(s=>`<li><span class="ruq">${esc(s[1])}<span class="chip ${LC[s[0]]}">${LV[s[0]]}</span></span><span class="en">${esc(s[2])}</span></li>`).join("");
+document.querySelectorAll("#lv button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==l))};
+$("lv").onclick=e=>{const b=e.target.closest("button");if(b)drawS(+b.dataset.l)};drawS(0);
+$("mist").innerHTML=D.mist.map(m=>`<li><span class="en">${esc(m[0])}</span><details><summary>Answer</summary><span class="fix">${esc(m[1])}</span></details></li>`).join("");
+$("disc").innerHTML=D.disc.map(q=>`<li>${esc(q)}</li>`).join("");
+$("pers").innerHTML=D.pers.map(p=>`<li>${esc(p[0])}${p[1]?`<span class="warn">Careful: ${esc(p[1])}</span><span class="swap">Swap: ${esc(p[2])}</span>`:""}</li>`).join("");
+const tabs=document.querySelectorAll(".tabs button");
+tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===b.dataset.v));scrollTo(0,0)});
+}
+</script>
+</body>
+</html>

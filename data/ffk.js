@@ -1,0 +1,3 @@
+'use strict';
+/* FF2-FF4 unit packs (Solo / Group). Written by data\ffsys\ffk_to_app.py. Don't edit by hand. */
+for (const [k, v] of Object.entries({"k3-w12-l3":{"ks":["ff3u14-story.14cc1289.pdf",1493],"kx":["ff3u14-exercises.aae69fab.pdf",808],"kq":["ff3u14-speaking.683d0586.pdf",110],"kg":["ff3u14-group.db0e4294.html",17],"kh":["ff3u14-game.8b3ae350.html",7]},"k3-w13-l1":{"ks":["ff3u14-story.14cc1289.pdf",1493],"kx":["ff3u14-exercises.aae69fab.pdf",808],"kq":["ff3u14-speaking.683d0586.pdf",110],"kg":["ff3u14-group.db0e4294.html",17],"kh":["ff3u14-game.8b3ae350.html",7]}})) PACKS[k] = Object.assign(PACKS[k] || {}, v);
