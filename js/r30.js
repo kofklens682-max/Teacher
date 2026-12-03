@@ -119,7 +119,7 @@ payMonth = function (ym) { // eslint-disable-line no-global-assign
       const last = S.pay.pays.filter((p) => p.sid === st.id && p.m === ym).sort((a, b) => (a.date || '').localeCompare(b.date || '')).pop();
       let sub;
       if (s.k === 'paid') { nPaid++; sub = last ? `Paid ${+last.date.slice(8, 10)} ${mon(last.date.slice(0, 7))}${last.by ? ' · ' + (last.by === 'card' ? 'Card' : 'Cash') : ''}` : L.credit > 0 ? `Paid ahead · ${fmtSum(L.credit)} extra` : 'Paid'; }
-      else { nDue++; toGet += L.debt; sub = owedMs.length >= 2 ? `Owes ${fmtSum(L.debt)} · ${owedMs.map((r) => mon(r.m)).join(', ')}` : c.covered > 0 ? `Owes ${fmtSum(L.debt)} · paid ${fmtSum(c.covered)}` : `Owes ${fmtSum(L.debt)} · ${mon(ym)}`; }
+      else { nDue++; toGet += Math.max(0, c.charge - c.covered); /* 3 Dec 2026 (user): only this month, not older debts carried in */ sub = owedMs.length >= 2 ? `Owes ${fmtSum(L.debt)} · ${owedMs.map((r) => mon(r.m)).join(', ')}` : c.covered > 0 ? `Owes ${fmtSum(L.debt)} · paid ${fmtSum(c.covered)}` : `Owes ${fmtSum(L.debt)} · ${mon(ym)}`; }
       got += paidIn(st.id, ym);
       return { g, st, k: s.k === 'paid' ? 'paid' : s.k, sub, left: st.until && st.until < ym ? ' <span class="r30-left">left</span>' : '' };
     }).filter(Boolean);

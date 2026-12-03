@@ -64,7 +64,7 @@ const card = (title, right, body) => `<div class="tp-sec dr-sec"><h4>${title}</h
 // 10 Nov (audit T35): each group keeps the color number it got when it was made (g.ci), so adding or removing a group never repaints the others
 const gci = (g) => (Number.isInteger(g.ci) ? g.ci : Math.max(0, S.groups.indexOf(g)));
 const newCi = () => { const used = new Set(S.groups.map(gci)); let n = 0; while (used.has(n)) n++; return n; };
-const grpColor = (g) => PIE[gci(g) % PIE.length];
+const grpColor = (g) => hc(g); // 3 Dec 2026: one color per class everywhere, Budget too (was PIE, a second list with repeats; see ucolors.js)
 
 const monthNav = () => { const ym = payState().ym, cur = ymOf(TODAY); return `<div class="h2-mn"><button class="tp-iconbtn" data-paymonth="-1" ${ym <= S.pay.start ? 'disabled' : ''} aria-label="Previous month">${ic('ChevronLeft')}</button><b>${ymName(ym)}</b><button class="tp-iconbtn" data-paymonth="1" ${ym >= ymAdd(cur, MAXAHEAD) ? 'disabled' : ''} aria-label="Next month">${ic('ChevronRight')}</button></div>`; };
 function secPaid() { // the big picture: how many students, who paid, who did not

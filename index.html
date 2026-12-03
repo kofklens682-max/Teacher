@@ -4333,7 +4333,7 @@ const card = (title, right, body) => `<div class="tp-sec dr-sec"><h4>${title}</h
 // 10 Nov (audit T35): each group keeps the color number it got when it was made (g.ci), so adding or removing a group never repaints the others
 const gci = (g) => (Number.isInteger(g.ci) ? g.ci : Math.max(0, S.groups.indexOf(g)));
 const newCi = () => { const used = new Set(S.groups.map(gci)); let n = 0; while (used.has(n)) n++; return n; };
-const grpColor = (g) => PIE[gci(g) % PIE.length];
+const grpColor = (g) => hc(g); // 3 Dec 2026: one color per class everywhere, Budget too (was PIE, a second list with repeats; see ucolors.js)
 
 const monthNav = () => { const ym = payState().ym, cur = ymOf(TODAY); return `<div class="h2-mn"><button class="tp-iconbtn" data-paymonth="-1" ${ym <= S.pay.start ? 'disabled' : ''} aria-label="Previous month">${ic('ChevronLeft')}</button><b>${ymName(ym)}</b><button class="tp-iconbtn" data-paymonth="1" ${ym >= ymAdd(cur, MAXAHEAD) ? 'disabled' : ''} aria-label="Next month">${ic('ChevronRight')}</button></div>`; };
 function secPaid() { // the big picture: how many students, who paid, who did not
@@ -5594,7 +5594,7 @@ document.addEventListener('DOMContentLoaded', () => { if (typeof SHEETS !== 'und
 /* The teacher app: Home (group tiles) · Units (the course) · Attendance ("everyone is here, tap who isn't") · Books.
    Built from the model the user approved in the Teen Course Plan page. C = the course (data/course.js), S = your data (store.js). */
 
-const VERSION_LABEL = 'Teacher 10.27';
+const VERSION_LABEL = 'Teacher 10.28';
 const GRAD = { A1: ['#34C759', '#248A3D'], A2: ['#32ADE6', '#007AFF'], B1: ['#5856D6', '#5856D6'], 'B1+': ['#5856D6', '#5856D6'], B2: ['#AF52DE', '#8944AB'], I1: ['#FF2D55', '#FF2D55'], I2: ['#FF9500', '#FF3B30'], IT: ['#FF3B30', '#D30F45'], K2: ['#FF9500', '#FF2D55'], K3: ['#00C7BE', '#0C817B'], K4: ['#32ADE6', '#0071A4'], K5: ['#AF52DE', '#8944AB'], own: ['#FF9500', '#FF9500'] };
 const TOPIC = ['#34C759', '#248A3D', '#FF9500', '#FF2D55', '#32ADE6', '#007AFF', '#5856D6', '#5856D6', '#FF9500', '#FF3B30', '#5856D6', '#5856D6', '#00C7BE', '#0C817B', '#32ADE6', '#0071A4', '#FF9500', '#FF9500'];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -11712,7 +11712,7 @@ payMonth = function (ym) { // eslint-disable-line no-global-assign
       const last = S.pay.pays.filter((p) => p.sid === st.id && p.m === ym).sort((a, b) => (a.date || '').localeCompare(b.date || '')).pop();
       let sub;
       if (s.k === 'paid') { nPaid++; sub = last ? `Paid ${+last.date.slice(8, 10)} ${mon(last.date.slice(0, 7))}${last.by ? ' · ' + (last.by === 'card' ? 'Card' : 'Cash') : ''}` : L.credit > 0 ? `Paid ahead · ${fmtSum(L.credit)} extra` : 'Paid'; }
-      else { nDue++; toGet += L.debt; sub = owedMs.length >= 2 ? `Owes ${fmtSum(L.debt)} · ${owedMs.map((r) => mon(r.m)).join(', ')}` : c.covered > 0 ? `Owes ${fmtSum(L.debt)} · paid ${fmtSum(c.covered)}` : `Owes ${fmtSum(L.debt)} · ${mon(ym)}`; }
+      else { nDue++; toGet += Math.max(0, c.charge - c.covered); /* 3 Dec 2026 (user): only this month, not older debts carried in */ sub = owedMs.length >= 2 ? `Owes ${fmtSum(L.debt)} · ${owedMs.map((r) => mon(r.m)).join(', ')}` : c.covered > 0 ? `Owes ${fmtSum(L.debt)} · paid ${fmtSum(c.covered)}` : `Owes ${fmtSum(L.debt)} · ${mon(ym)}`; }
       got += paidIn(st.id, ym);
       return { g, st, k: s.k === 'paid' ? 'paid' : s.k, sub, left: st.until && st.until < ym ? ' <span class="r30-left">left</span>' : '' };
     }).filter(Boolean);
@@ -12959,6 +12959,63 @@ try { document.documentElement.classList.remove('b2old'); localStorage.removeIte
     const t = e.target.closest && e.target.closest('[data-nxpay],.tp-sheet .nx-btn.big,.nx-tick.arm');
     if (t) buzz();
   }, true);
+})();
+
+</script>
+<script data-src="js/ucolors.js">
+'use strict';
+/* 3 Dec 2026 (user): "make a rule so that one thing cannot have the same color as another. Every single class that I make has its own
+   unique color." Before: Budget's schedule got colors from a second list (PIE, which has repeats in it), and Teacher's own list (IOS,
+   10 colors) starts again after 10 classes, so 1B and Imron could both be red.
+   Now: one owner, hc(g) (Teacher's group color, Settings > Look > Widget colors), and Budget reads the same (grpColor = hc).
+   Rule, checked on every save: no two classes (individual students included) share a color family (red, orange, yellow, green,
+   mint, teal, cyan, blue, indigo, purple, pink, brown). A color you chose yourself wins; a class that clashes moves to the first
+   free Apple color (then to the other shades when all 12 are taken). Choosing a color another class has = the two swap. */
+(function () {
+  if (typeof IOS === 'undefined' || typeof hc !== 'function' || IOS.length < 200) return;
+  const FAMS = [['#D70015', '#FF3B30', '#FF453A', '#FF6961'], ['#C93400', '#FF9500', '#FF9F0A', '#FFB340'], ['#B25000', '#FFCC00', '#FFD60A', '#FFD426'],
+    ['#248A3D', '#34C759', '#30D158', '#30DB5B'], ['#0C817B', '#00C7BE', '#63E6E2', '#66D4CF'], ['#008299', '#30B0C7', '#40C8E0', '#5DE6FF'],
+    ['#0071A4', '#32ADE6', '#64D2FF', '#70D7FF'], ['#0040DD', '#007AFF', '#0A84FF', '#409CFF'], ['#3634A3', '#5856D6', '#5E5CE6', '#7D7AFF'],
+    ['#8944AB', '#AF52DE', '#BF5AF2', '#DA8FFF'], ['#D30F45', '#FF2D55', '#FF375F', '#FF6482'], ['#7F6545', '#A2845E', '#AC8E68', '#B59469']];
+  const fam = (c) => { const u = String(c || '').toUpperCase(); const i = FAMS.findIndex((l) => l.includes(u)); return i < 0 ? u : 'f' + i; };
+  // the order new colors are given: the 12 actual Apple colors first, then the bright shades, then the darker ones
+  const ORDER = [1, 2, 0, 3].flatMap((s) => [7, 3, 1, 9, 10, 4, 2, 8, 6, 0, 5, 11].map((f) => FAMS[f][s]));
+  const slotOf = (c) => { const i = IOS.indexOf(c, 200); return i >= 200 ? i : -1; };
+  const picked = (g) => !!(S.wcol && S.wcol.orig && g.id in S.wcol.orig);
+  function uniqueColors() {
+    const used = new Map(); let changed = false; // family -> group id
+    const gs = S.groups.slice().sort((a, b) => (picked(b) - picked(a)) || ((a.created || 0) - (b.created || 0)));
+    gs.forEach((g) => {
+      const f = fam(hc(g));
+      if (!used.has(f)) { used.set(f, g.id); return; }
+      // clash: the first color nobody has (by family; when all 12 families are taken, the first color not used exactly)
+      const taken = new Set(S.groups.filter((x) => x !== g).map((x) => hc(x).toUpperCase()));
+      const c = ORDER.find((x) => !used.has(fam(x))) || ORDER.find((x) => !taken.has(x.toUpperCase()));
+      const s = c ? slotOf(c) : -1; if (s < 0) return;
+      g.ci = s; used.set(fam(c), g.id); changed = true;
+    });
+    return changed;
+  }
+  window.ucUnique = uniqueColors;
+  // Budget's schedule reads the same color as Teacher
+  { const _save = save; save = function () { try { uniqueColors(); } catch (e) { /* colors stay */ } return _save.apply(this, arguments); }; } // eslint-disable-line no-global-assign
+  // picking a color another class already has: that class takes your old color (a swap)
+  if (typeof home2Click === 'function') {
+    const _hc = home2Click;
+    home2Click = function (b, d) { // eslint-disable-line no-global-assign
+      if (d && d.wcset !== undefined && /^g:/.test(d.wcset)) {
+        const i = d.wcset.indexOf('|'), gid = d.wcset.slice(2, i), c = d.wcset.slice(i + 1), me = S.groups.find((x) => x.id === gid);
+        const was = me ? hc(me) : null, other = c && S.groups.find((x) => x.id !== gid && fam(hc(x)) === fam(c));
+        const r = _hc.apply(this, arguments);
+        if (other && was) { const s = slotOf(was.toUpperCase()) >= 0 ? slotOf(was.toUpperCase()) : slotOf(ORDER.find((x) => fam(x) === fam(was)) || ''); if (s >= 0) { other.ci = s; save(); if (typeof draw === 'function') draw(); } }
+        return r;
+      }
+      return _hc.apply(this, arguments);
+    };
+  }
+  // once at start: fix what is already there
+  const start = () => { try { if (S && S.groups && S.groups.length && uniqueColors()) save(); } catch (e) { /* next save */ } };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(start, 300)); else setTimeout(start, 300);
 })();
 
 </script>
