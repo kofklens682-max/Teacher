@@ -1,6 +1,6 @@
 // Offline support. Bump VERSION whenever the app files change so phones pick up the update:
 // the new worker installs, takes over, and the open app reloads into the new version.
-const VERSION = 'teacher-v145';
+const VERSION = 'teacher-v146';
 const SHELL = [
   './',
   './index.html',
@@ -67,3 +67,6 @@ self.addEventListener('fetch', (e) => {
     })
   );
 });
+
+// 4 Dec 2026: the Update button in Settings can tell a waiting version to take over now
+self.addEventListener('message', (e) => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });
