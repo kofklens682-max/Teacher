@@ -64,3 +64,33 @@
     payToast(`${st.name} · paid ahead · ${fmtSum(amt)} so'm${n ? ' · ' + n + ' lesson' + (n > 1 ? 's' : '') : ''}`, () => { S.pay.pays = S.pay.pays.filter((x) => x !== p); tbSend('del', p); });
   };
 }
+
+/* 4 Dec 2026 (user: "she paid for 7 Dec too, but I can't see Paid written on 7 Dec"): the calendar marked only lessons already done.
+   Now the next lesson days that the money paid ahead covers say "Paid" too (same look). The "Paid days" row counts them as well. */
+{
+  const upcoming = (g) => { const done = new Set(savedDates(g)), out = [], d = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
+    for (let i = 0; i < 400 && out.length < 60; i++, d.setDate(d.getDate() + 1)) { const k = iso(d); if (!done.has(k) && hasLesson(g, d)) out.push(k); } return out; };
+  window.aheadDays = (g, st) => { try { const n = aheadLessons(g, st); return n > 0 ? upcoming(g).slice(0, n) : []; } catch (e) { return []; } };
+  const cal = soloCal;
+  soloCal = function (g) { // eslint-disable-line no-global-assign
+    let h = cal.apply(this, arguments);
+    try {
+      const st = g.students[0]; if (!st || !hasFee(g) || f19Mode(g, st) !== 'single') return h;
+      const A = new Set(aheadDays(g, st)); if (!A.size) return h;
+      h = h.replace(/(class="ic-d [^"]*)(" data-solod="[^|"]+\|(\d{4}-\d\d-\d\d)"[^>]*><b>\d+<\/b>)/g, (all, a, b, k) => (A.has(k) && !/f19-pd/.test(a) ? `${a} f19-pd ah-pd${b}<small>Paid</small>` : all));
+    } catch (e) { /* plain calendar */ }
+    return h;
+  };
+  const sp = PUSH.sprof;
+  PUSH.sprof = function (f) {
+    let h = sp.apply(this, arguments);
+    try {
+      const g = gById(f.g), st = g && stuOf(g, f.sid); if (!st) return h;
+      classesOf(st).all.forEach(({ g: x, st: s }) => {
+        if (!hasFee(x) || f19Mode(x, s) !== 'single') return; const n = aheadDays(x, s).length; if (!n) return;
+        h = h.replace(new RegExp(`(data-sheet="f30days" data-g="${x.id}" data-sid="${s.id}"[\\s\\S]*?<small>\\d+ of \\d+ paid)`), (all) => `${all} · ${n} ahead`);
+      });
+    } catch (e) { /* the page stays as it was */ }
+    return h;
+  };
+}
