@@ -31,6 +31,8 @@ function normalize(d) {
     left: (Array.isArray(g.left) ? g.left : []).filter((s) => s && s.id && s.name && /^\d{4}-\d\d$/.test(s.until || '')).map((s) => ({ id: String(s.id), name: String(s.name), until: s.until, ...(s.added ? { added: +s.added } : {}) })), // students who stopped coming: their old months stay on the books
     color: String(g.color || ''), gone: Array.isArray(g.gone) ? g.gone : [], created: g.created || Date.now(), ...(g.solo ? { solo: true } : {}),
   }));
+  // 4 Dec 2026: an individual saved with no student (the name only) gets the name as its student, so Students, Payments and Units show it
+  out.groups.forEach((g) => { if (g.solo && !g.students.length && !g.left.length && !g.gone.length) g.students.push({ id: g.id + 's', name: g.name, added: +g.created || Date.now() }); });
   // 23 Nov 2026 (teacher): Round-Up Starter restarted with the new 1-2-weeks-ahead plan; once, every Round-Up group goes back to week 1 lesson 1 (24 Nov).
   if (!out.ruNew2311) { out.groups.forEach((g) => { if (g.lvl === 'RU') { g.week = 1; g.les = 1; } }); out.ruNew2311 = 1; }
   const P = out.pay && typeof out.pay === 'object' && !Array.isArray(out.pay) ? out.pay : {}, bp = blankPay();

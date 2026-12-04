@@ -3809,6 +3809,8 @@ function normalize(d) {
     left: (Array.isArray(g.left) ? g.left : []).filter((s) => s && s.id && s.name && /^\d{4}-\d\d$/.test(s.until || '')).map((s) => ({ id: String(s.id), name: String(s.name), until: s.until, ...(s.added ? { added: +s.added } : {}) })), // students who stopped coming: their old months stay on the books
     color: String(g.color || ''), gone: Array.isArray(g.gone) ? g.gone : [], created: g.created || Date.now(), ...(g.solo ? { solo: true } : {}),
   }));
+  // 4 Dec 2026: an individual saved with no student (the name only) gets the name as its student, so Students, Payments and Units show it
+  out.groups.forEach((g) => { if (g.solo && !g.students.length && !g.left.length && !g.gone.length) g.students.push({ id: g.id + 's', name: g.name, added: +g.created || Date.now() }); });
   // 23 Nov 2026 (teacher): Round-Up Starter restarted with the new 1-2-weeks-ahead plan; once, every Round-Up group goes back to week 1 lesson 1 (24 Nov).
   if (!out.ruNew2311) { out.groups.forEach((g) => { if (g.lvl === 'RU') { g.week = 1; g.les = 1; } }); out.ruNew2311 = 1; }
   const P = out.pay && typeof out.pay === 'object' && !Array.isArray(out.pay) ? out.pay : {}, bp = blankPay();
@@ -5600,7 +5602,7 @@ document.addEventListener('DOMContentLoaded', () => { if (typeof SHEETS !== 'und
 /* The teacher app: Home (group tiles) · Units (the course) · Attendance ("everyone is here, tap who isn't") · Books.
    Built from the model the user approved in the Teen Course Plan page. C = the course (data/course.js), S = your data (store.js). */
 
-const VERSION_LABEL = 'Teacher 10.31';
+const VERSION_LABEL = 'Teacher 10.32';
 const GRAD = { A1: ['#34C759', '#248A3D'], A2: ['#32ADE6', '#007AFF'], B1: ['#5856D6', '#5856D6'], 'B1+': ['#5856D6', '#5856D6'], B2: ['#AF52DE', '#8944AB'], I1: ['#FF2D55', '#FF2D55'], I2: ['#FF9500', '#FF3B30'], IT: ['#FF3B30', '#D30F45'], K2: ['#FF9500', '#FF2D55'], K3: ['#00C7BE', '#0C817B'], K4: ['#32ADE6', '#0071A4'], K5: ['#AF52DE', '#8944AB'], own: ['#FF9500', '#FF9500'] };
 const TOPIC = ['#34C759', '#248A3D', '#FF9500', '#FF2D55', '#32ADE6', '#007AFF', '#5856D6', '#5856D6', '#FF9500', '#FF3B30', '#5856D6', '#5856D6', '#00C7BE', '#0C817B', '#32ADE6', '#0071A4', '#FF9500', '#FF9500'];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -6198,7 +6200,7 @@ function sheetGroup(s) {
   const g = s.g ? gById(s.g) : null;
   const pl = g && S.pay.plan[g.id];
   if (!s.form) s.form = g ? { name: g.name, lvl: g.lvl, book: g.book || '', days: [...g.days], time: g.time, times: { ...(g.times || {}) }, len: g.len || 80, len0: g.len || 80, color: g.color || '', week: g.week, les: g.les, students: g.students.map((x) => ({ ...x })), solo: !!g.solo, feeKind: pl ? pl.kind : 'group', fee: pl ? (pl.kind === 'single' ? pl.rate : pl.fee) : '', step: 1 }
-    : { name: '', lvl: 'A1', book: '', days: [0, 2, 4], time: '15:00', times: {}, len: 80, color: '', week: 1, les: 1, students: [], feeKind: 'group', fee: '', step: 1 };
+    : { name: '', lvl: 'A1', book: '', days: [0, 2, 4], time: '15:00', times: {}, len: 80, color: '', week: 1, les: 1, students: [], feeKind: s.kind === 'solo' ? 'single' : 'group', fee: '', step: 1, ...(s.kind === 'solo' ? { solo: true } : {}) }; // 4 Dec: 'One-to-one student' opens as Individual
   const F = s.form, L = F.lvl !== 'own' ? lv(F.lvl) : null, step = F.step || 1, fresh = !g; // 1 Nov: a new group is two short pages (the group, then the people and money)
   const head = `<div class="tp-sh-h">${fresh && step === 2 ? '<button class="tp-back" data-f-step="1">Back</button>' : '<button class="tp-back" data-closesheet>Cancel</button>'}<b>${g ? 'Edit group' : 'New group'}</b>${fresh && step === 1 ? '<button class="tp-back strong" data-f-step="2">Next</button>' : '<button class="tp-back strong" data-savegroup>Save</button>'}</div>
     <div class="tp-chips2 f-steps"><button class="${step === 1 ? 'on' : ''}" data-f-step="1"><b>1</b>The group</button><button class="${step === 2 ? 'on' : ''}" data-f-step="2"><b>2</b>Students and fee</button></div>`;
@@ -6956,6 +6958,7 @@ function saveGroup() {
   // 10 Nov (audit T26): an empty fee box no longer takes the fee away without a word: the first Save asks
   if (old && planOf(old) && !(+F.fee > 0) && !(T.sheet.noFee && Date.now() - T.sheet.noFee < 5000)) { T.sheet.noFee = Date.now(); return toast('The fee is empty. Tap Save again to remove the fee from this group.'); }
   const pending = val('f-stu'); if (pending) F.students.push({ id: uid(), name: pending, added: Date.now() });
+  if (F.solo && !F.students.length && !(old && (old.left || []).length)) F.students.push({ id: uid(), name: F.name, added: Date.now() }); // 4 Dec: an individual saved with no student was a class with nobody in it (missing from Students, Payments, Units): the name is the student
   if (old && S.done && `${old.lvl}|${old.week}|${old.les}` !== `${F.lvl}|${+F.week || 1}|${+F.les || 1}`) delete S.done[old.id]; // 11 Nov: a new place in the course starts the list of taught lessons again
   const g = Object.assign(old || { id: uid(), created: Date.now(), gone: [], ci: newCi() }, { name: F.name, lvl: F.lvl, book: F.lvl === 'own' ? F.book || 'Own book' : '', days: F.days, time: (F.times || {})[[...F.days].sort((a, b) => a - b)[0]] || F.time || '15:00', times: Object.fromEntries(F.days.map((d) => [d, (F.times || {})[d] || F.time || '15:00'])), len: +F.len || 80, color: F.color || '', week: +F.week || 1, les: +F.les || 1, solo: !!F.solo });
   if (old && g.lens && !(+F.len === (T.sheet.form.len0 || +F.len))) delete g.lens; // a new length for all days replaces the per-day lengths from Budget
@@ -8638,7 +8641,7 @@ function sheetNxWho(s) {
 function sheetNxAdd() {
   return `<div class="tp-sh-h"><button class="tp-back" data-sheet="quick">${ic('ChevronLeft')} Back</button><b>Add a student</b><span></span></div>
     <div class="nx-list">${workGroups().map((g) => `<button class="nx-row" data-sheet="group" data-g="${g.id}"><span class="nx-tile" style="--c:${gColor(g)}">${ic('Users')}</span><span class="nx-tx"><b>${esc(g.name)}</b><small>${g.students.length} students</small></span>${chev()}</button>`).join('')}
-    <button class="nx-row" data-sheet="group"><span class="nx-tile" style="--c:${((S.wcol && S.wcol.solo) || '#A2845E')}">${ic('UserRound')}</span><span class="nx-tx"><b>One-to-one student</b><small>Their own lessons and price</small></span>${chev()}</button></div>`;
+    <button class="nx-row" data-sheet="group" data-kind="solo"><span class="nx-tile" style="--c:${((S.wcol && S.wcol.solo) || '#A2845E')}">${ic('UserRound')}</span><span class="nx-tx"><b>One-to-one student</b><small>Their own lessons and price</small></span>${chev()}</button></div>`;
 }
 function nextDays(g, n) { const out = []; for (let i = 0; i < 21 && out.length < n; i++) { const d = addDays(TODAY, i); if (hasLesson(g, d) && !(i === 0 && doneOn(g, d))) out.push(iso(d)); } return out; }
 function sheetNxLess(s) {

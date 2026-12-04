@@ -250,7 +250,7 @@ function sheetNxWho(s) {
 function sheetNxAdd() {
   return `<div class="tp-sh-h"><button class="tp-back" data-sheet="quick">${ic('ChevronLeft')} Back</button><b>Add a student</b><span></span></div>
     <div class="nx-list">${workGroups().map((g) => `<button class="nx-row" data-sheet="group" data-g="${g.id}"><span class="nx-tile" style="--c:${gColor(g)}">${ic('Users')}</span><span class="nx-tx"><b>${esc(g.name)}</b><small>${g.students.length} students</small></span>${chev()}</button>`).join('')}
-    <button class="nx-row" data-sheet="group"><span class="nx-tile" style="--c:${((S.wcol && S.wcol.solo) || '#A2845E')}">${ic('UserRound')}</span><span class="nx-tx"><b>One-to-one student</b><small>Their own lessons and price</small></span>${chev()}</button></div>`;
+    <button class="nx-row" data-sheet="group" data-kind="solo"><span class="nx-tile" style="--c:${((S.wcol && S.wcol.solo) || '#A2845E')}">${ic('UserRound')}</span><span class="nx-tx"><b>One-to-one student</b><small>Their own lessons and price</small></span>${chev()}</button></div>`;
 }
 function nextDays(g, n) { const out = []; for (let i = 0; i < 21 && out.length < n; i++) { const d = addDays(TODAY, i); if (hasLesson(g, d) && !(i === 0 && doneOn(g, d))) out.push(iso(d)); } return out; }
 function sheetNxLess(s) {

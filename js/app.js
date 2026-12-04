@@ -2,7 +2,7 @@
 /* The teacher app: Home (group tiles) · Units (the course) · Attendance ("everyone is here, tap who isn't") · Books.
    Built from the model the user approved in the Teen Course Plan page. C = the course (data/course.js), S = your data (store.js). */
 
-const VERSION_LABEL = 'Teacher 10.31';
+const VERSION_LABEL = 'Teacher 10.32';
 const GRAD = { A1: ['#34C759', '#248A3D'], A2: ['#32ADE6', '#007AFF'], B1: ['#5856D6', '#5856D6'], 'B1+': ['#5856D6', '#5856D6'], B2: ['#AF52DE', '#8944AB'], I1: ['#FF2D55', '#FF2D55'], I2: ['#FF9500', '#FF3B30'], IT: ['#FF3B30', '#D30F45'], K2: ['#FF9500', '#FF2D55'], K3: ['#00C7BE', '#0C817B'], K4: ['#32ADE6', '#0071A4'], K5: ['#AF52DE', '#8944AB'], own: ['#FF9500', '#FF9500'] };
 const TOPIC = ['#34C759', '#248A3D', '#FF9500', '#FF2D55', '#32ADE6', '#007AFF', '#5856D6', '#5856D6', '#FF9500', '#FF3B30', '#5856D6', '#5856D6', '#00C7BE', '#0C817B', '#32ADE6', '#0071A4', '#FF9500', '#FF9500'];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -600,7 +600,7 @@ function sheetGroup(s) {
   const g = s.g ? gById(s.g) : null;
   const pl = g && S.pay.plan[g.id];
   if (!s.form) s.form = g ? { name: g.name, lvl: g.lvl, book: g.book || '', days: [...g.days], time: g.time, times: { ...(g.times || {}) }, len: g.len || 80, len0: g.len || 80, color: g.color || '', week: g.week, les: g.les, students: g.students.map((x) => ({ ...x })), solo: !!g.solo, feeKind: pl ? pl.kind : 'group', fee: pl ? (pl.kind === 'single' ? pl.rate : pl.fee) : '', step: 1 }
-    : { name: '', lvl: 'A1', book: '', days: [0, 2, 4], time: '15:00', times: {}, len: 80, color: '', week: 1, les: 1, students: [], feeKind: 'group', fee: '', step: 1 };
+    : { name: '', lvl: 'A1', book: '', days: [0, 2, 4], time: '15:00', times: {}, len: 80, color: '', week: 1, les: 1, students: [], feeKind: s.kind === 'solo' ? 'single' : 'group', fee: '', step: 1, ...(s.kind === 'solo' ? { solo: true } : {}) }; // 4 Dec: 'One-to-one student' opens as Individual
   const F = s.form, L = F.lvl !== 'own' ? lv(F.lvl) : null, step = F.step || 1, fresh = !g; // 1 Nov: a new group is two short pages (the group, then the people and money)
   const head = `<div class="tp-sh-h">${fresh && step === 2 ? '<button class="tp-back" data-f-step="1">Back</button>' : '<button class="tp-back" data-closesheet>Cancel</button>'}<b>${g ? 'Edit group' : 'New group'}</b>${fresh && step === 1 ? '<button class="tp-back strong" data-f-step="2">Next</button>' : '<button class="tp-back strong" data-savegroup>Save</button>'}</div>
     <div class="tp-chips2 f-steps"><button class="${step === 1 ? 'on' : ''}" data-f-step="1"><b>1</b>The group</button><button class="${step === 2 ? 'on' : ''}" data-f-step="2"><b>2</b>Students and fee</button></div>`;
@@ -1358,6 +1358,7 @@ function saveGroup() {
   // 10 Nov (audit T26): an empty fee box no longer takes the fee away without a word: the first Save asks
   if (old && planOf(old) && !(+F.fee > 0) && !(T.sheet.noFee && Date.now() - T.sheet.noFee < 5000)) { T.sheet.noFee = Date.now(); return toast('The fee is empty. Tap Save again to remove the fee from this group.'); }
   const pending = val('f-stu'); if (pending) F.students.push({ id: uid(), name: pending, added: Date.now() });
+  if (F.solo && !F.students.length && !(old && (old.left || []).length)) F.students.push({ id: uid(), name: F.name, added: Date.now() }); // 4 Dec: an individual saved with no student was a class with nobody in it (missing from Students, Payments, Units): the name is the student
   if (old && S.done && `${old.lvl}|${old.week}|${old.les}` !== `${F.lvl}|${+F.week || 1}|${+F.les || 1}`) delete S.done[old.id]; // 11 Nov: a new place in the course starts the list of taught lessons again
   const g = Object.assign(old || { id: uid(), created: Date.now(), gone: [], ci: newCi() }, { name: F.name, lvl: F.lvl, book: F.lvl === 'own' ? F.book || 'Own book' : '', days: F.days, time: (F.times || {})[[...F.days].sort((a, b) => a - b)[0]] || F.time || '15:00', times: Object.fromEntries(F.days.map((d) => [d, (F.times || {})[d] || F.time || '15:00'])), len: +F.len || 80, color: F.color || '', week: +F.week || 1, les: +F.les || 1, solo: !!F.solo });
   if (old && g.lens && !(+F.len === (T.sheet.form.len0 || +F.len))) delete g.lens; // a new length for all days replaces the per-day lengths from Budget
