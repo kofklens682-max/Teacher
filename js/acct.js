@@ -9,6 +9,7 @@
 // ---------- what Teacher saves online, and putting a copy back ----------
 const acTeacherSum = (d) => { const gs = (d && d.groups) || []; const n = gs.reduce((a, g) => a + ((g.students || []).length), 0); return `${gs.length} group${gs.length === 1 ? '' : 's'}, ${n} student${n === 1 ? '' : 's'}`; };
 let acWhich = null; // the "which copy stays?" question waits here
+const acKind = (k) => ({ day: 'Daily copy', week: 'Weekly copy · 8 weeks kept', month: 'Monthly copy · 12 months kept', safety: 'Kept before a big change', store2: 'Second online store' }[k] || 'Daily copy');
 const acWhen = (ms) => { const d = new Date(ms); return `${DAYS_LONG[wd(d)]} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}, ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 Acct.use({
   key: 'teacher',
@@ -68,17 +69,17 @@ function sheetAcct(s) {
     return `${head(esc(Acct.user()), '<button class="tp-back" data-closesheet>Done</button>')}
       <div class="nx-list"><div class="nx-row still"><span class="nx-tile" style="--c:#34C759">${ic('ShieldCheck')}</span><span class="nx-tx"><b>Online copy</b><small class="ac-status">${acStatus()}</small></span></div>
         <button class="nx-row" data-acnow><span class="nx-tile" style="--c:#34C759">${ic('RotateCcw')}</span><span class="nx-tx"><b>Save now</b></span></button>
-        <button class="nx-row" data-acdays><span class="nx-tile" style="--c:#007AFF">${ic('CalendarDays')}</span><span class="nx-tx"><b>Last 7 days</b><small>One copy a day · bring back any day</small></span>${chev()}</button></div>
+        <button class="nx-row" data-acdays><span class="nx-tile" style="--c:#007AFF">${ic('CalendarDays')}</span><span class="nx-tx"><b>Saved copies</b><small>Daily, weekly, monthly, in 2 online stores · bring any back</small></span>${chev()}</button></div>
       <p class="tp-small" style="text-align:left">Teacher, Budget and Notes use this account. Everything is locked on the phone before it is sent, so nobody can read it online. Your own lesson files stay on this phone.</p>
       <div class="nx-list"><button class="nx-row" data-acout><span class="nx-tx"><b class="red">Sign out on this phone</b><small>Your data stays on the phone and online</small></span></button></div>`;
   }
   if (m === 'days') {
     const list = s.list;
-    return `${head('Last 7 days', '<button class="tp-back" data-acmode="home">' + ic('ChevronLeft') + ' Back</button>')}
-      <p class="tp-small" style="text-align:left">One copy is saved online each day. Tap a day to bring Teacher back to how it was then. What is on the phone now is kept first.</p>
+    return `${head('Saved copies', '<button class="tp-back" data-acmode="home">' + ic('ChevronLeft') + ' Back</button>')}
+      <p class="tp-small" style="text-align:left">Copies are kept online in 2 separate stores: daily, weekly (8 weeks), monthly (12 months), and before any big change. Tap one to bring Teacher back to how it was then. What is on the phone now is kept first.</p>
       ${!list ? '<p class="tp-small">Loading…</p>' : list.err ? '<p class="tp-small" style="color:#FF3B30">Could not load them. Check the internet and try again.</p>'
-        : list.length ? `<div class="nx-list">${list.map((d) => `<button class="nx-row" data-acday="${d.slot}"><span class="nx-tile" style="--c:#007AFF">${ic('CalendarDays')}</span><span class="nx-tx"><b>${acWhen(d.at).split(',')[0]}</b><small>Saved at ${acWhen(d.at).split(', ')[1]}</small></span>${s.pick === d.slot ? '<em class="ac-ask">Tap again to bring it back</em>' : chev()}</button>`).join('')}</div>`
-        : '<p class="tp-small">No daily copies yet. The first one is saved today.</p>'}`;
+        : list.length ? `<div class="nx-list">${list.map((d) => `<button class="nx-row" data-acday="${d.slot}"><span class="nx-tile" style="--c:#007AFF">${ic('CalendarDays')}</span><span class="nx-tx"><b>${acWhen(d.at).split(',')[0]}</b><small>${acKind(d.kind)} · ${acWhen(d.at).split(', ')[1]}</small></span>${String(s.pick) === String(d.slot) ? '<em class="ac-ask">Tap again to bring it back</em>' : chev()}</button>`).join('')}</div>`
+        : '<p class="tp-small">No copies yet. The first one is saved today.</p>'}`;
   }
   if (m === 'recover') return `${head('Forgot password', '<button class="tp-back" data-acmode="signin">' + ic('ChevronLeft') + ' Back</button>')}
     <p class="tp-small" style="text-align:left">Type your name and the recovery code you saved when you made the account, then choose a new password.</p>
@@ -111,8 +112,8 @@ SHEETS.acct = (s) => sheetAcct(s);
     if (d.acout !== undefined) { if (!confirmTwice(b, 'Tap again to sign out')) return true; Acct.signOut().then(() => { closeSheetNow(); draw(); toast('Signed out on this phone'); }); return true; }
     if (d.acwhich) { const r = acWhich; acWhich = null; closeSheetNow(); if (r) r(d.acwhich); return true; }
     if (d.acday !== undefined) {
-      if (s.pick !== +d.acday) { s.pick = +d.acday; draw(); return true; } // the first tap asks, the second brings it back
-      s.pick = null; toast('Bringing that day back…'); Acct.restoreDay(+d.acday).catch((e) => toast(e.message || 'That didn’t work. Try again.')); return true;
+      if (String(s.pick) !== String(d.acday)) { s.pick = String(d.acday); draw(); return true; } // the first tap asks, the second brings it back
+      s.pick = null; toast('Bringing that day back…'); Acct.restoreDay(String(d.acday)).catch((e) => toast(e.message || 'That didn’t work. Try again.')); return true;
     }
     if (d.acdone !== undefined) { closeSheetNow(); toast('Saved online ✓'); return true; }
     if (d.accopy !== undefined) { const t = `My recovery code for Teacher, Budget and Notes: ${s.code}`; if (navigator.share) navigator.share({ text: t }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast('Copied')); return true; }
@@ -140,4 +141,4 @@ SHEETS.acct = (s) => sheetAcct(s);
 { const _s = PUSH.set2; PUSH.set2 = (f) => _s(f).replace(/<button class="nx-row" data-nxsoon="Signing in comes with the online copy">[\s\S]*?<\/button>/, () => acRow()); }
 
 // Settings → Backup: the "Daily online copy … Soon" row opens the account pop-up (signed in: the Last 7 days list; not yet: create/sign in)
-{ const _s2 = PUSH.set2; PUSH.set2 = (f) => _s2(f).replace(/<button class="nx-row" data-nxsoon="The daily online copy comes with the account">[\s\S]*?<\/button>/, () => `<button class="nx-row" data-sheet="acct"${Acct.signedIn() ? '' : ' data-mode="new"'}><span class="nx-tile" style="--c:#30B0C7">${ic('ShieldCheck')}</span><span class="nx-tx"><b>Daily online copy</b><small>${Acct.signedIn() ? 'Last 7 days · tap to open' : 'Back on a new phone with one sign-in'}</small></span>${chev()}</button>`); }
+{ const _s2 = PUSH.set2; PUSH.set2 = (f) => _s2(f).replace(/<button class="nx-row" data-nxsoon="The daily online copy comes with the account">[\s\S]*?<\/button>/, () => `<button class="nx-row" data-sheet="acct"${Acct.signedIn() ? '' : ' data-mode="new"'}><span class="nx-tile" style="--c:#30B0C7">${ic('ShieldCheck')}</span><span class="nx-tx"><b>Daily online copy</b><small>${Acct.signedIn() ? 'Daily, weekly, monthly · tap to open' : 'Back on a new phone with one sign-in'}</small></span>${chev()}</button>`); }
