@@ -38,7 +38,7 @@ function normalize(d) {
   const P = out.pay && typeof out.pay === 'object' && !Array.isArray(out.pay) ? out.pay : {}, bp = blankPay();
   const first = /^\d{4}-\d\d$/.test(P.start) ? P.start : bp.start; // 27 Oct 2026: fees count from September (once; after that the saved start is kept)
   out.pay = { start: P.sep26 ? first : (first > '2026-09' ? '2026-09' : first), sep26: 1, pays: Array.isArray(P.pays) ? P.pays.filter((x) => x && x.sid && x.date && +x.amount > 0).map((x) => ({ ...x, amount: +x.amount })) : [] };
-  for (const k of ['plan', 'stuFee', 'disc', 'sdisc', 'sfee', 'sfree', 'dex', 'xpaid', 'from', 'lost']) out.pay[k] = P[k] && typeof P[k] === 'object' && !Array.isArray(P[k]) ? P[k] : {};
+  for (const k of ['plan', 'stuFee', 'disc', 'sdisc', 'sfee', 'sfree', 'dex', 'xpaid', 'from', 'lost', 'forgive']) out.pay[k] = P[k] && typeof P[k] === 'object' && !Array.isArray(P[k]) ? P[k] : {};
   // 30 Nov 2026: these two were dropped here on every start, so 'pays by the lesson / by the month' went back after the app reopened
   { const H = P.shist && typeof P.shist === 'object' && !Array.isArray(P.shist) ? Object.fromEntries(Object.entries(P.shist).map(([k, v]) => [k, (Array.isArray(v) ? v : []).filter((x) => x && /^\d{4}-\d\d$/.test(x.from) && (x.mode === 'single' || x.mode === 'group')).map((x) => ({ from: x.from, mode: x.mode, price: x.price == null || !(+x.price >= 0) ? null : +x.price }))]).filter(([, v]) => v.length)) : {}; if (Object.keys(H).length) out.pay.shist = H; } // S.pay.shist (fix19.js): each student's way of paying, by month
   if (P.pick && typeof P.pick === 'object' && !Array.isArray(P.pick)) out.pay.pick = P.pick; // S.pay.pick (fix30.js): the lesson days you chose as paid
