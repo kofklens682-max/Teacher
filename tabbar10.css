@@ -1,0 +1,55 @@
+/* 10 Dec 2026 (user picked bar "3" in the Lab): the tab bar like Apple's iOS 26 Phone app.
+   Clear glass (the list behind stays readable and bends at the edges), thin light rim, grey capsule on the chosen tab,
+   solid icons, small labels. The blue colour lives in a second copy of the icons (.tb10-blue, made by js/tabbar10.js)
+   that is cut to the capsule's shape, so while the capsule slides, half a tab can be blue and half grey.
+   The + is a clear glass circle that blurs what is behind it a little. Light look only (Always light = the default).
+   The :not(#tb1):not(#tb2) part only makes these rules stronger than the older glass rules. */
+html[data-theme="light"]:not(#tb1):not(#tb2) .tp-tabs {
+  background: rgba(255, 255, 255, .16) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: url(#tb10-lens-tabs) blur(2px) saturate(1.7) brightness(1.06) !important;
+  backdrop-filter: url(#tb10-lens-tabs) blur(2px) saturate(1.7) brightness(1.06) !important;
+  box-shadow: inset 0 0 0 .6px rgba(255, 255, 255, .85), inset 0 1px 1px rgba(255, 255, 255, .7), 0 0 0 .5px rgba(0, 0, 0, .09), 0 6px 18px rgba(0, 0, 0, .07) !important;
+  border: 0 !important;
+}
+/* while a finger scrolls, the app rests the lens (its own "mv" class); same clear look without the bend */
+html[data-theme="light"]:not(#tb1):not(#tb2) .tp-tabs.mv {
+  -webkit-backdrop-filter: blur(2px) saturate(1.7) brightness(1.06) !important;
+  backdrop-filter: blur(2px) saturate(1.7) brightness(1.06) !important;
+}
+html[data-theme="light"]:not(#tb1):not(#tb2) .tp-tabs::before,
+html[data-theme="light"]:not(#tb1):not(#tb2) .tp-tabs::after { opacity: 0 !important; }
+
+/* the chosen tab: a plain light grey capsule; its width and height may wobble (scale, set by tabbar10.js) */
+html[data-theme="light"]:not(#tb1):not(#tb2) .tp-tabs .tp-ind {
+  background: rgba(118, 118, 128, .16) !important;
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .5) !important;
+  border: 0 !important; filter: none !important;
+}
+html[data-theme="light"]:not(#tb1):not(#tb2) .tp-tabs.press .tp-ind,
+html[data-theme="light"]:not(#tb1):not(#tb2) .tp-tabs.sliding .tp-ind { background: rgba(118, 118, 128, .2) !important; }
+
+/* icons solid, labels small (Apple: about 10 pt, medium), dark grey */
+html[data-theme="light"]:not(#tb1):not(#tb2) .tp-tabs .sf-o { display: none !important; }
+html[data-theme="light"]:not(#tb1):not(#tb2) .tp-tabs .sf-f { display: inline !important; }
+html[data-theme="light"]:not(#tb1):not(#tb2) .tp-tabs svg { width: 23px !important; height: 23px !important; }
+html[data-theme="light"]:not(#tb1):not(#tb2) .tp-tabs button span { font-size: 10px !important; font-weight: 500 !important; letter-spacing: 0 !important; }
+html[data-theme="light"]:not(#tb1):not(#tb2) .tp-tabs button { color: #1c1c1e !important; }
+/* with the blue copy on, the real buttons stay grey; the blue shows only through the capsule's shape */
+html[data-theme="light"]:not(#tb1):not(#tb2) .tp-tabs.tb10 > button.on { color: #1c1c1e !important; }
+html[data-theme="light"]:not(#tb1):not(#tb2) .tp-tabs:not(.tb10) > button.on { color: #007AFF !important; }
+.tb10-blue { display: none; }
+html[data-theme="light"]:not(#tb1):not(#tb2) .tp-tabs .tb10-blue { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; }
+html[data-theme="light"]:not(#tb1):not(#tb2) .tp-tabs .tb10-blue > button { position: absolute !important; margin: 0 !important; color: #007AFF !important; background: none !important; box-shadow: none !important; pointer-events: none !important; transform: none !important; }
+
+/* the + : clear glass circle, blue +, blurs what is behind it a little */
+html[data-theme="light"]:not(#tb1):not(#tb2) .tp-fab {
+  background-color: rgba(255, 255, 255, .24) !important;
+  background-image: none !important; border: 0 !important;
+  -webkit-backdrop-filter: url(#tb10-lens-fab) blur(5px) saturate(1.6) brightness(1.06) !important;
+  backdrop-filter: url(#tb10-lens-fab) blur(5px) saturate(1.6) brightness(1.06) !important;
+  box-shadow: inset 0 0 0 .6px rgba(255, 255, 255, .85), inset 0 1px 1px rgba(255, 255, 255, .7), 0 0 0 .5px rgba(0, 0, 0, .09), 0 6px 18px rgba(0, 0, 0, .07) !important;
+}
+html[data-theme="light"]:not(#tb1):not(#tb2) .tp-fab svg { stroke: #007AFF !important; }
+html[data-theme="light"]:not(#tb1):not(#tb2) .tp-fab::before,
+html[data-theme="light"]:not(#tb1):not(#tb2) .tp-fab::after { opacity: 0 !important; }
