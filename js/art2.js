@@ -68,7 +68,7 @@
   function decoGroups(root) {
     if (!root || !root.querySelectorAll || !window.ART_PLACES || !ART_PLACES.students) return;
     root.querySelectorAll('.nx-row[data-nxpush="sgrp"] > .nx-tile').forEach((t) => {
-      const row = t.parentElement, g = row.dataset.g || row.dataset.gid, c = getComputedStyle(t).getPropertyValue('--c').trim() || '#007AFF';
+      const row = t.parentElement, g = row.dataset.g || row.dataset.gid, c = t.style.getPropertyValue('--c').trim() || getComputedStyle(t).getPropertyValue('--c').trim() || '#007AFF';
       const name = chosen(g); if (t.dataset.gk === name + c) return;
       t.innerHTML = GP[name](c); t.classList.add('art-t', 'a2-pick'); t.dataset.art = 'group'; t.dataset.gk = name + c;
     });

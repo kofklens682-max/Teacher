@@ -28,6 +28,12 @@ function classesOf(st) {
 const soloGroups = () => S.groups.filter((g) => g.solo);
 const workGroups = () => S.groups.filter((g) => !g.solo).sort(byName);
 const gColor = (g) => (typeof hc === 'function' ? hc(g) : '#007AFF');
+// 13 Dec 2026 (audit D5): the course in a row, short ("FF3", "Pre-Int"), and left out when the group already has that name
+function t13Course(g) {
+  const full = LVNAME(g.lvl) || '', short = full.replace(/^Family and Friends (\d)$/, 'FF$1').replace(/^Pre-Intermediate$/, 'Pre-Int').replace(/^Upper-Intermediate$/, 'Upper-Int');
+  const n = String(g.name || '').toLowerCase().replace(/\s+/g, ' ');
+  return !full || n.includes(full.toLowerCase()) || n.includes(short.toLowerCase()) ? '' : short;
+}
 const fmtSum = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); // 1 Dec: same text, ~20x faster than toLocaleString
 const round5 = (n) => Math.floor(n / 5000) * 5000; // user, 15 Nov: always round DOWN (17 000 → 15 000, 153 000 → 150 000)
 

@@ -96,7 +96,7 @@ function ffMonthStrip() {
 }
 
 /* ---------- the first Register screen drawn ahead of time, out of sight (its first draw was the slowest tap) ---------- */
-setTimeout(() => {
+if (false) setTimeout(() => { // 13 Dec (audit T1): warm-up removed
   const run = () => {
     if (T.sheet || T.push.length || !S.groups.length || !PUSH.register) return;
     const el = document.createElement('div'); el.className = 'tp-push still'; el.style.visibility = 'hidden'; el.setAttribute('aria-hidden', 'true');

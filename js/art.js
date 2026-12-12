@@ -88,7 +88,7 @@
     root.querySelectorAll('.nx-row > .nx-tile:not([data-art])').forEach((t) => {
       const row = t.parentElement, lab = label(row), page = row.closest('.tp-push, .tp-page, .panel');
       if (row.dataset.nxpush === 'sgrp' || (row.matches('[data-nxpush]') && /group/.test(row.dataset.nxpush || '') && ART_PLACES.students)) {
-        if (ART_PLACES.students) put(t, 'group', getComputedStyle(t).getPropertyValue('--c').trim() || '#007AFF');
+        if (ART_PLACES.students) put(t, 'group', t.style.getPropertyValue('--c').trim() || getComputedStyle(t).getPropertyValue('--c').trim() || '#007AFF');
         return;
       }
       const n = BY_LABEL[lab]; if (!n) { if (/^Teacher \d/.test(lab) && ART_PLACES.settings) put(t, 'about'); return; }

@@ -268,7 +268,7 @@
 
 /* 17 Nov 2026: the very first screen opened after the app starts was the slowest (its code had never run). 3 s after the start, when
    the phone is idle, the student and group pages are built once in memory (not shown), so the first real tap is as quick as the rest. */
-setTimeout(() => {
+if (false) setTimeout(() => { // 13 Dec (audit T1): warm-up removed
   const run = () => { try { const g = S.groups.find((x) => x.students && x.students.length); if (!g) return; const st = g.students[0];
     if (PUSH.sprof) PUSH.sprof({ s: 'sprof', g: g.id, sid: st.id }); if (PUSH.sgrp) PUSH.sgrp({ s: 'sgrp', g: g.id }); } catch (e) { /* only a warm-up */ } };
   if (typeof requestIdleCallback === 'function') requestIdleCallback(run, { timeout: 2000 }); else run();

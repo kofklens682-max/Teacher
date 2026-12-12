@@ -2,7 +2,7 @@
 /* The teacher app: Home (group tiles) · Units (the course) · Attendance ("everyone is here, tap who isn't") · Books.
    Built from the model the user approved in the Teen Course Plan page. C = the course (data/course.js), S = your data (store.js). */
 
-const VERSION_LABEL = 'Teacher 10.41';
+const VERSION_LABEL = 'Teacher 10.42';
 const GRAD = { A1: ['#34C759', '#248A3D'], A2: ['#32ADE6', '#007AFF'], B1: ['#5856D6', '#5856D6'], 'B1+': ['#5856D6', '#5856D6'], B2: ['#AF52DE', '#8944AB'], I1: ['#FF2D55', '#FF2D55'], I2: ['#FF9500', '#FF3B30'], IT: ['#FF3B30', '#D30F45'], K2: ['#FF9500', '#FF2D55'], K3: ['#00C7BE', '#0C817B'], K4: ['#32ADE6', '#0071A4'], K5: ['#AF52DE', '#8944AB'], own: ['#FF9500', '#FF9500'] };
 const TOPIC = ['#34C759', '#248A3D', '#FF9500', '#FF2D55', '#32ADE6', '#007AFF', '#5856D6', '#5856D6', '#FF9500', '#FF3B30', '#5856D6', '#5856D6', '#00C7BE', '#0C817B', '#32ADE6', '#0071A4', '#FF9500', '#FF9500'];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -769,11 +769,12 @@ function renderPage(i) { if (R.stale) R.stale.delete(i); setHTML(R.pages[i], saf
 function renderPages() {
   R.stale = R.stale || new Set();
   PAGES.forEach((p, i) => { if (i === T.tab) renderPage(i); else R.stale.add(i); });
-  clearTimeout(R.staleT); R.staleT = setTimeout(flushStale, 250);
+  // 13 Dec (audit T2): hidden tabs are built only when the phone is quiet (no finger on it for 1.2 s), or at once when you go to them
+  clearTimeout(R.staleT); R.staleT = setTimeout(flushStale, 1400);
 }
 function flushStale() {
   if (!R.stale || !R.stale.size) return;
-  if (R.sliding || T.sheet || (R.screen && R.screen.classList.contains('prep'))) { R.staleT = setTimeout(flushStale, 400); return; }
+  if (R.sliding || T.sheet || (R.screen && R.screen.classList.contains('prep')) || performance.now() - (window.T13_touch || 0) < 1200) { R.staleT = setTimeout(flushStale, 600); return; }
   renderPage(R.stale.values().next().value); // one page per idle turn
   if (R.stale.size) R.staleT = setTimeout(() => idle(flushStale), 40);
 }
@@ -1510,7 +1511,7 @@ async function start() {
   const took = await startSecond(hadQuick); if (took) draw();
   if (window.quickBad && typeof f17Damaged === 'function') f17Damaged(took);
   makeCopy('day');
-  setTimeout(prewarm, 900);
+  // 13 Dec (audit T1): no hidden "get ready" screens at the start; on a phone they cost more than they saved
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* the browser decides */ }
   setInterval(clockRefresh, 15000);
 }

@@ -473,7 +473,7 @@ r30SwipeMark();
     try {
       const t = document.createElement('template'); t.innerHTML = h;
       const lists = t.content.querySelectorAll('#nx-lists > .nx-list'), foot = t.content.querySelector('.f18-foot');
-      t.content.querySelectorAll('#nx-lists .nx-row[data-nxpush="sgrp"]').forEach((r) => { const g = gById(r.dataset.g), sm = r.querySelector('small'); if (g && sm) sm.classList.add('r30-1l'); if (g && sm) sm.textContent = `${g.days.map((d) => DAYS[d]).join(' ')} · ${g.time} · ${LVNAME(g.lvl)}`; });
+      t.content.querySelectorAll('#nx-lists .nx-row[data-nxpush="sgrp"]').forEach((r) => { const g = gById(r.dataset.g), sm = r.querySelector('small'); if (g && sm) sm.classList.add('r30-1l'); if (g && sm) sm.textContent = `${g.days.map((d) => DAYS[d]).join(' ')} · ${g.time}${t13Course(g) ? ' · ' + t13Course(g) : ''}`; }); // 13 Dec (audit D5): short course name, not repeated
       if (foot && lists[0]) {
         lists[0].insertAdjacentHTML('beforeend', `<button class="nx-row r30-add" data-sheet="group"><span class="nx-tile" style="--c:#007AFF">${ic('Plus')}</span><span class="nx-tx"><b>New group</b></span></button>`);
         const left = S.groups.reduce((a, g) => a + (g.left || []).length, 0);
