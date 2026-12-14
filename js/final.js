@@ -161,7 +161,7 @@ document.documentElement.classList.add('glass');
   const _s = PUSH.set2;
   PUSH.set2 = (f) => _s(f).replace(/<div class="nx-sec">Look<\/div><div class="nx-list">[\s\S]*?<\/div><\/div><\/div>/, () => {
     const on = typeof tabShrinkOn === 'function' ? tabShrinkOn() : true;
-    return `<div class="nx-sec">Look</div><div class="nx-list"><button class="nx-row" data-tabshrink role="switch" aria-checked="${on}"><span class="nx-tile" style="--c:#007AFF">${ic('Smartphone')}</span><span class="nx-tx"><b>Shrink the tab bar</b><small>Smaller while you scroll down</small></span><i class="ts-sw${on ? ' on' : ''}"></i></button>${window.GlassBend ? GlassBend.html() : ''}</div>`;
+    return `<div class="nx-sec">Look</div><div class="nx-list">${window.GlassBend ? GlassBend.html() : ''}</div>`;
   });
 }
 

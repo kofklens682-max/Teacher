@@ -147,9 +147,9 @@ SHEETS.soloadd = (s) => sheetSoloAdd(s);
 }
 
 /* ---------- money: 1.000.000 (a dot every three digits) in every money box, also while typing ---------- */
-const dotMoney = (v) => { const n = String(v).replace(/\D/g, ''); return n ? (+n).toLocaleString('en-US').replace(/,/g, ' ') : ''; };
+const dotMoney = (v) => { const n = String(v).replace(/\D/g, '').replace(/^0+(?=\d)/, ''); return n ? n.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : ''; }; // 14 Dec (engine): plain text work, same result
 const MONEY_IN = 'input[inputmode="numeric"]';
-const fmtMoneyInputs = () => root && root.querySelectorAll(MONEY_IN).forEach((el) => { if (el !== document.activeElement && el.value) el.value = dotMoney(el.value); });
+const fmtMoneyInputs = () => root && [R && R.sheet && R.sheet._panel, R && R.screen, R && R.pages && R.pages[T.tab]].forEach((sc) => sc && sc.querySelectorAll(MONEY_IN).forEach((el) => { if (el !== document.activeElement && el.value) el.value = dotMoney(el.value); }));
 document.addEventListener('input', (e) => {
   const el = e.target; if (!el.matches || !el.matches(MONEY_IN)) return;
   const pos = el.selectionStart == null ? el.value.length : el.selectionStart, digits = el.value.slice(0, pos).replace(/\D/g, '').length;
@@ -158,3 +158,7 @@ document.addEventListener('input', (e) => {
   try { el.setSelectionRange(i, i); } catch (err) { /* some keyboards do not allow it */ }
 }, true);
 { const _draw = draw; draw = function () { const r = _draw.apply(this, arguments); fmtMoneyInputs(); return r; }; }
+
+/* 14 Dec (engine): warm-up. The first opening of a form ran its code for the first time inside the tap; now that happens once,
+   unseen, when the phone is quiet after the start (nothing is shown or saved). */
+setTimeout(() => (window.requestIdleCallback || setTimeout)(() => { try { if (!T.sheet && SHEETS.group) SHEETS.group({ s: 'group' }); dotMoney('1000'); } catch (e) { /* only a warm-up */ } }), 3500);

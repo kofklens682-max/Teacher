@@ -145,7 +145,7 @@
       // save; that replayed every opening animation. Now they play when Home is opened (or the class changes); a rebuild
       // in place shows everything finished.
       const play = !built || switching || was !== shownG; built = true;
-      requestAnimationFrame(() => (play ? countUp() : quiet()));
+      void play; // 14 Dec (engine): Home shows final numbers at once; no count-up, no animation pass after each rebuild
       return t.innerHTML;
     } catch (e) { return h; }
   };
@@ -170,7 +170,7 @@
     try { p.getAnimations({ subtree: true }).forEach((a) => { if (a.animationName && /^h3/.test(a.animationName)) { a.currentTime = 0; a.play(); } }); } catch (e) { /* fine */ }
     countUp(); };
   const _go = goTab;
-  goTab = function (i) { const was = T.tab; switching = i === 0 && was !== 0; let r; try { r = _go.apply(this, arguments); } finally { switching = false; } if (i === 0 && was !== 0) requestAnimationFrame(replay); live(); return r; }; // eslint-disable-line no-global-assign
+  goTab = function (i) { const was = T.tab; switching = i === 0 && was !== 0; let r; try { r = _go.apply(this, arguments); } finally { switching = false; } live(); return r; }; // 14 Dec (engine): no replay when Home opens // eslint-disable-line no-global-assign
   // the fuel only flows while Home is on screen: another tab, or a screen opened on top, pauses it (no work in the background)
   function live() { const on = T.tab === 0 && !(T.push && T.push.length) && !T.sheet && !document.hidden; /* 2 Dec: also paused under a pop-up */ document.documentElement.classList.toggle('h3-live', on); }
   document.addEventListener('visibilitychange', live);

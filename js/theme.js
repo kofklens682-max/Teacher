@@ -6,7 +6,7 @@
    OFF = the old behaviour (follows the phone). The early part runs in index.html <head> so the first frame is right. */
 (() => {
   const K = 'teacher-theme', root = document.documentElement;
-  const light = () => { try { return localStorage.getItem(K) !== 'auto'; } catch (e) { return true; } };
+  const light = () => true; // 14 Dec (he): Teacher is always light; the dark mode is removed
   const apply = () => {
     const l = light();
     if (l) root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
@@ -24,12 +24,5 @@
     apply();
     b.setAttribute('aria-checked', String(v)); b.querySelectorAll('.ts-sw').forEach((s) => s.classList.toggle('on', v));
   }, true);
-  // Settings > Look: first row
-  if (typeof PUSH !== 'undefined' && PUSH.set2) {
-    const _s = PUSH.set2;
-    PUSH.set2 = function () {
-      const on = light();
-      return _s.apply(this, arguments).replace('<div class="nx-sec">Look</div><div class="nx-list">', () => `<div class="nx-sec">Look</div><div class="nx-list"><button class="nx-row" data-themelight role="switch" aria-checked="${on}"><span class="nx-tile" style="--c:#FF9500">${(typeof ic === 'function' && (ic('Sun') || ic('Star'))) || ''}</span><span class="nx-tx"><b>Always light</b><small>Stays light when the phone is in dark mode</small></span><i class="ts-sw${on ? ' on' : ''}"></i></button>`);
-    };
-  }
+  // 14 Dec: the "Always light" row is gone (always light)
 })();

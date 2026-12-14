@@ -1,11 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light" style="color-scheme:only light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#F2F2F7">
   <meta name="color-scheme" content="only light">
-  <script>try { if (localStorage.getItem("teacher-theme") === "auto") document.querySelector("meta[name=color-scheme]").content = "light dark"; else document.documentElement.setAttribute("data-theme", "light"); } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }</script>
   <meta name="robots" content="noindex, nofollow">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1052,10 +1051,7 @@ html .tp-tabs.press .tp-ind{box-shadow:inset 0 0 0 1px #fff, inset 2px 2.5px 4px
 .tp-tabs.press button.on > span,.tabs.press button.on > span,.tabs.press button.over > span{transform:translateY(1px) scale(1.1)}
 .tabs.sliding button.on:not(.over) svg{transform:none !important}
 .tabs.sliding button.on:not(.over) > span{transform:none}
-@media (prefers-color-scheme: dark){
-  html:not([data-theme="light"]) .tp-tabs,html:not([data-theme="light"]) .tabs{box-shadow:inset 0 0 0 .6px rgba(255,255,255,.16), inset 0 1.5px 1px -.5px rgba(255,255,255,.3), 0 12px 30px rgba(0,0,0,.4) !important}
-  html:not([data-theme="light"]) .tp-ind{background:linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,.1) 60%, rgba(255,255,255,.18)) !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25), inset 2px 2.5px 3px -1px rgba(255,255,255,.4), 0 4px 12px rgba(0,0,0,.4) !important}
-}
+
 /* The top bar of a sheet (Cancel / title / Save) stays in view while the form scrolls.
    30 Oct: it is glued to the very top of the sheet (before, the sheet's 8px padding let the list show above it, so the bar looked like it floated),
    it carries the grab handle so the handle never scrolls away, and a thin line marks where the list goes under it. */
@@ -1501,9 +1497,7 @@ html .seg.press .seg-thumb::before,html .seg.sliding .seg-thumb::before,html .tp
    4. a soft shadow lifts it off the page.
    Big pop-ups get the glass only after they finish growing (blurring while the shape changes would stutter on phones). */
 :root{--gl-bg:linear-gradient(135deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.28) 46%, rgba(255,255,255,.44) 100%);--gl-rim:inset 1px 1.2px 0 rgba(255,255,255,.95), inset -1px -1px 0 rgba(255,255,255,.4), inset 0 0 0 .6px rgba(255,255,255,.55), inset 0 0 22px rgba(255,255,255,.22);--gl-lift:0 14px 34px -8px rgba(20,25,60,.2), 0 2px 6px rgba(20,25,60,.08)}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--gl-bg:linear-gradient(135deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.05) 46%, rgba(255,255,255,.1) 100%);--gl-blur:blur(24px) saturate(1.8) brightness(.9);--gl-rim:inset 1px 1.2px 0 rgba(255,255,255,.3), inset -1px -1px 0 rgba(255,255,255,.1), inset 0 0 0 .6px rgba(255,255,255,.14), inset 0 0 22px rgba(255,255,255,.05);--gl-lift:0 14px 34px -8px rgba(0,0,0,.6)}
-}
+
 /* the tab bar and its bubble */
 /* small floating glass: the three dots, the profile button, Back / Done in the bars, the quick buttons on Home */
 .tp-lights,.tp-avatar,.tp-pushbar .tp-back,.h2-quick button{background:var(--gl-bg) !important;-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);box-shadow:var(--gl-rim), 0 6px 16px -6px rgba(20,25,60,.22) !important}
@@ -1525,9 +1519,7 @@ html.moving .tp-lights,html.moving .h2-quick button{-webkit-backdrop-filter:none
 :root{--gl-blur:blur(18px) saturate(1.8)}
 .tp-lights,.tp-avatar,.tp-pushbar .tp-back,.h2-quick button{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 .tp-lights,.tp-pushbar .tp-back,.h2-quick button{background:linear-gradient(135deg, rgba(255,255,255,.97), rgba(255,255,255,.86)) !important}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]) .tp-lights,:root:not([data-theme="light"]) .tp-pushbar .tp-back,:root:not([data-theme="light"]) .h2-quick button{background:rgba(58,58,60,.92) !important}
-}
+
 .tp-hdr > div:first-child{min-width:0}
 .tp-hdr .tp-eyebrow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 6 Nov 2026: the date above the title stays on one line next to the buttons */
@@ -3084,7 +3076,7 @@ html body .f20-bday .f20-none small{display:block;margin-top:4px;opacity:.75}
 .r30-l.tot b,.r30-l.tot span{font-weight:700}
 .r30-l.pd b{color:#34C759}
 .r30-rm{border:0;background:rgba(255,59,48,.12);color:#FF3B30;font:600 13px/1 inherit;font-family:inherit;padding:6px 10px;border-radius:999px;cursor:pointer}
-html[data-theme="dark"] .r30-bill{color:#fff;background:rgba(118,118,128,.24)}
+
 
 /* Payments (month) - clean iOS: inset grouped lists like Settings / Wallet */
 .r30-hero{margin:4px 0 14px;padding:18px 18px 16px;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)}
@@ -3622,9 +3614,9 @@ button.fg-card:active{transform:scale(.98)}
 .nx-row.fg-row .tp-pill.fg-go{background:#AF52DE !important;color:#fff !important}
 .fg-row.on .nx-tx b{color:#8944AB}
 .ls-box{display:grid;gap:10px;margin-bottom:12px}
-[data-theme="dark"] .fg-card{color:#fff}
-[data-theme="dark"] .fg-card small{color:rgba(235,235,245,.6)}
-[data-theme="dark"] .ic-d.fg-pd small{background:#1C1C1E;color:#D9A6F2}
+
+
+
 
 </style>
 <style data-src="trial13.css">
@@ -3640,7 +3632,7 @@ button.fg-card:active{transform:scale(.98)}
 .t13-fade { position: absolute; left: 0; right: 0; bottom: 0; height: calc(env(safe-area-inset-bottom, 0px) + 70px); z-index: 29; pointer-events: none;
   background: linear-gradient(to top, rgba(242,242,247,.72) 0%, rgba(242,242,247,.38) 45%, rgba(242,242,247,0) 100%); transition: opacity .25s; }
 html.f21-sh .t13-fade { opacity: 0; }
-@media (prefers-color-scheme: dark) { html[data-theme="dark"] .t13-fade, html.dark .t13-fade { background: linear-gradient(to top, rgba(0,0,0,.9), rgba(0,0,0,.7) 38%, rgba(0,0,0,0)); } }
+
 
 /* the big +: smooth (no hard 1-pixel inner edges, which looked pixelated on the phone) */
 html body #tp > .tp-fab {
@@ -3674,6 +3666,74 @@ html.t13-glass body #tp > .tp-tabs .tp-ind {
 .t13-seg { display: inline-flex; flex: none; background: rgba(118,118,128,.14); border-radius: 9px; padding: 2px; margin-left: 8px; }
 .t13-seg button { border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; color: #1C1C1E; padding: 6px 11px; border-radius: 7px; }
 .t13-seg button.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+
+</style>
+  <style data-src="motion.css">
+/* 14 Dec 2026, the engine's motion: THE SAME FILE in Teacher and Budget, loaded last, so it decides.
+   3 speeds: quick .2s (presses, switches), normal .32s (pop-ups, dialogs, messages), page .42s (sheets, screens).
+   1 curve for everything that opens or closes: the iPhone glide. Only movement and fading are animated (never a size, a shadow
+   or a blur), and nothing behind a pop-up is blurred live: the frosted look is a still color, painted once. */
+:root {
+  --mo-quick: .2s; --mo-norm: .32s; --mo-page: .42s; --mo-close: .34s;
+  --mo-glide: cubic-bezier(.32, .72, 0, 1);
+  --mo-frost: rgba(248, 248, 251, .97);
+}
+
+/* ---------- Teacher: screens slide in from the right; the one below moves back 30% (same speed both ways) ---------- */
+html body .tp-push { transition: transform var(--mo-page) var(--mo-glide) !important; }
+html body .tp-push.prep { transition: none !important; }
+html body .tp-push.gone { transition: transform var(--mo-page) var(--mo-glide) !important; }
+html body .tp-push.f20-zin, html body .tp-push.f20-out { transition: none !important; }
+html body .tp-viewport .tp-page.f20-cur { transition: transform var(--mo-page) var(--mo-glide) !important; }
+
+/* ---------- Teacher: sheets rise, the dim layer fades; closing a little quicker ---------- */
+html body .tp-sheet.show .panel { transition: transform var(--mo-page) var(--mo-glide) !important; }
+html body .tp-sheet.show.dragging .panel, html body .tp-sheet.dragging .panel { transition: none !important; }
+html body .tp-sheet.closing .panel, html body .tp-sheet.show.closing .panel { transition: transform var(--mo-close) var(--mo-glide) !important; }
+html body .tp-sheet .scrim { transition: opacity var(--mo-page) var(--mo-glide) !important; }
+html body .tp-sheet.closing .scrim { transition: opacity var(--mo-close) var(--mo-glide) !important; }
+html body .tp-sheet .panel { overscroll-behavior: contain; }
+
+/* ---------- Budget: sheets, the dim layer, steps inside a sheet ---------- */
+html body .sheet { transition: transform var(--mo-page) var(--mo-glide) !important; }
+html body .sheet.dragging { transition: none !important; }
+html body .overlay { transition: opacity var(--mo-page) var(--mo-glide) !important; touch-action: none; }
+html body .sheet-body { overscroll-behavior: contain; }
+html body .sheet .sheet-body, html body .tp-sheet .panel { -webkit-overflow-scrolling: touch; }
+
+/* ---------- no live blur behind pop-ups, messages and edges: a still frosted color (same look standing still, no work while moving).
+   "html:root:root body" so these win over the older glass rules (html.glass:root ...) ---------- */
+html:root:root body .sheet { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: #F4F4F8 !important; }
+html:root:root body :is(.overlay, .scrim, .dlg, .dlg-back, .g2-edge) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html:root:root body .tp-toast { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(44, 46, 54, .95) !important; }
+html:root:root body :is(.toast, .dlg-box, .fm-menu, .dp-card) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--mo-frost) !important; }
+
+/* ---------- the tab bar: the glass bends (his pick) but nothing on the bar is re-styled while the page scrolls ---------- */
+html body .t13-fade { height: calc(env(safe-area-inset-bottom, 0px) + 64px) !important; background: linear-gradient(to top, rgba(242, 242, 247, .55) 0%, rgba(242, 242, 247, 0) 100%) !important; }
+
+/* ---------- entrances: no row-by-row rising, no charts growing on every visit (work during the slide); one short fade at most ---------- */
+html body .view.enter > *, html body .view.slide > * { animation: none !important; }
+html body .tp-push .nx-list, html body .tp-push .nx-sum, html body .tp-push .nx-wg,
+html body :is(.nx-play, .tp-push) .nx-pbar, html body :is(.nx-play, .tp-push) .nx-col i, html body .tp-push .nx-hcard .bar i,
+html body :is(.nx-play, .tp-push) .nx-sum2 .gl .bar i, html body :is(.nx-play, .tp-push) .nx-orow .bar i, html body .tp-push .ffrg circle.ffr-p, html body :is(.nx-play, .tp-push) .nx-sum2 svg circle,
+html body .h-in, html body .un-hero, html body .un-list, html body .at-hero, html body .at-list .tl-sec, html body .at-mini, html body .bk-hero, html body .bk-body .tp-shelf, html body .bk-body .tp-media, html body .sc-cal,
+html body .h3s .h3s-row, html body .h3s .h3s-tail, html body .h3s .h3s-go, html body .ffsvg .bar, html body .ffseg i, html body .ho-bar i { animation: none !important; }
+
+/* ---------- "Discard changes?" (Motion.ask), the iPhone choice at the bottom ---------- */
+.mo-ask { position: fixed; inset: 0; z-index: 4000; }
+.mo-ask-s { position: absolute; inset: 0; background: rgba(0, 0, 0, .32); opacity: 0; transition: opacity var(--mo-norm) var(--mo-glide); touch-action: none; }
+.mo-ask-b { position: absolute; left: 8px; right: 8px; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); max-width: 520px; margin: 0 auto; transform: translateY(110%); transition: transform var(--mo-norm) var(--mo-glide); }
+.mo-ask.show .mo-ask-s { opacity: 1; }
+.mo-ask.show .mo-ask-b { transform: none; }
+.mo-ask-box { background: rgba(250, 250, 252, .98); border-radius: 14px; overflow: hidden; margin-top: 8px; text-align: center; }
+.mo-ask-box b { display: block; padding: 14px 16px 2px; font: 600 13px/1.35 -apple-system, system-ui, "Inter", sans-serif; color: #8E8E93; }
+.mo-ask-box span { display: block; padding: 0 16px 13px; font: 13px/1.35 -apple-system, system-ui, "Inter", sans-serif; color: #8E8E93; border-bottom: .5px solid rgba(60, 60, 67, .2); }
+.mo-ask-box button { display: block; width: 100%; border: 0; background: none; padding: 17px; font: 600 18px/1.2 -apple-system, system-ui, "Inter", sans-serif; color: #007AFF; }
+.mo-ask-box button.red { color: #FF3B30; font-weight: 400; }
+.mo-ask-box button:active { background: rgba(0, 0, 0, .06); }
+
+/* ---------- long lists: days far off screen are not laid out or painted until you scroll near them (big History opens and returns faster) ---------- */
+html body #hist-list > .group { content-visibility: auto; contain-intrinsic-size: auto 260px; }
 
 </style>
   <script>try { screen.orientation.lock('portrait-primary').catch(function () {}); } catch (e) {}</script>
@@ -5674,7 +5734,7 @@ document.addEventListener('DOMContentLoaded', () => { if (typeof SHEETS !== 'und
 /* The teacher app: Home (group tiles) · Units (the course) · Attendance ("everyone is here, tap who isn't") · Books.
    Built from the model the user approved in the Teen Course Plan page. C = the course (data/course.js), S = your data (store.js). */
 
-const VERSION_LABEL = 'Teacher 10.42';
+const VERSION_LABEL = 'Teacher 10.43';
 const GRAD = { A1: ['#34C759', '#248A3D'], A2: ['#32ADE6', '#007AFF'], B1: ['#5856D6', '#5856D6'], 'B1+': ['#5856D6', '#5856D6'], B2: ['#AF52DE', '#8944AB'], I1: ['#FF2D55', '#FF2D55'], I2: ['#FF9500', '#FF3B30'], IT: ['#FF3B30', '#D30F45'], K2: ['#FF9500', '#FF2D55'], K3: ['#00C7BE', '#0C817B'], K4: ['#32ADE6', '#0071A4'], K5: ['#AF52DE', '#8944AB'], own: ['#FF9500', '#FF9500'] };
 const TOPIC = ['#34C759', '#248A3D', '#FF9500', '#FF2D55', '#32ADE6', '#007AFF', '#5856D6', '#5856D6', '#FF9500', '#FF3B30', '#5856D6', '#5856D6', '#00C7BE', '#0C817B', '#32ADE6', '#0071A4', '#FF9500', '#FF9500'];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -6548,6 +6608,7 @@ function bindSheetDrag(el) {
   const move = (y) => {
     const now = performance.now(); st.v = (y - st.last) / Math.max(1, now - st.lt); st.last = y; st.lt = now;
     st.dy = Math.max(0, y - st.y0);
+    if (st.band) { p.style.transform = `translateY(${Motion.band(st.dy)}px)`; return; } // 14 Dec: typed data: it only gives a little
     p.style.transform = `translateY(${st.dy}px)`;
     s.style.opacity = String(Math.max(0.1, 1 - st.dy / (p.offsetHeight || 600)));
   };
@@ -6555,7 +6616,7 @@ function bindSheetDrag(el) {
   // you are typing. Scrolling back up to reach Save can then never turn into "close the sheet" halfway through the same swipe.
   const start = (x, y, t) => {
     const ae = document.activeElement, typing = !!(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && p.contains(ae));
-    st = { x0: x, y0: y, mode: null, dy: 0, last: y, lt: performance.now(), v: 0, top0: p.scrollTop, head: !!(t && t.closest && t.closest('.tp-sh-h')), typing };
+    st = { x0: x, y0: y, mode: null, dy: 0, last: y, lt: performance.now(), v: 0, top0: p.scrollTop, head: !!(t && t.closest && t.closest('.tp-sh-h')), typing, band: sheetDirty(el) };
   };
   const follow = (x, y, e) => {
     if (!st) return;
@@ -6576,7 +6637,8 @@ function bindSheetDrag(el) {
     if (!st) return; const k = st; st = null;
     if (k.mode !== 'drag') return;
     el._dragged = Date.now(); el.classList.remove('dragging');
-    if ((k.dy > Math.min(110, p.offsetHeight * 0.2) || (k.v > 0.35 && k.dy > 16)) && !askDiscard(el, 'Pull down again')) closeSheetNow();
+    if (k.band) { p.style.transform = ''; s.style.opacity = ''; if (k.dy > 40) Motion.ask().then((ok) => { if (ok && R.sheet === el) closeSheetNow(); }); return; }
+    if (k.dy > Math.min(110, p.offsetHeight * 0.2) || (k.v > 0.35 && k.dy > 16)) closeSheetNow();
     else { p.style.transform = ''; s.style.opacity = ''; }
   };
   p.addEventListener('touchstart', (e) => start(e.touches[0].clientX, e.touches[0].clientY, e.target), { passive: true });
@@ -6588,7 +6650,7 @@ function bindSheetDrag(el) {
     const mv = (ev) => follow(ev.clientX, ev.clientY, ev), up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); release(); };
     window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
   });
-  s.addEventListener('click', () => { if (!askDiscard(el, 'Tap outside again')) closeSheetNow(); }); // a tap outside the sheet closes it (a changed form asks first)
+  s.addEventListener('click', () => { if (sheetDirty(el)) Motion.ask().then((ok) => { if (ok && R.sheet === el) closeSheetNow(); }); else closeSheetNow(); }); // 14 Dec: a changed form asks first // a tap outside the sheet closes it (a changed form asks first)
 }
 // A switch with a gliding highlight (Books | Audio | Videos): tap an option, or press and slide along it — the
 // highlight follows the finger and the option under it is chosen when the finger lifts (like iOS).
@@ -6632,7 +6694,11 @@ function stepIn() { try { history.pushState({ tp: ((history.state && history.sta
 function goBack() { if (!closeTop()) return; if (history.state && history.state.tp) { R.skipPop = (R.skipPop || 0) + 1; history.back(); } }
 // Close everything at once (after removing a group or restoring data): step back exactly as far as we stepped in.
 function unwind() { const d = (history.state && history.state.tp) || 0; if (d > 0) { R.skipPop = (R.skipPop || 0) + 1; try { history.go(-d); } catch (e) { R.skipPop--; } } }
-window.addEventListener('popstate', () => { if (R && R.skipPop > 0) { R.skipPop--; return; } closeTop(); }); // the phone's Back button
+window.addEventListener('popstate', () => {
+  if (R && R.skipPop > 0) { R.skipPop--; return; }
+  if (T.sheet && R && R.sheet && sheetDirty(R.sheet)) { const el = R.sheet; stepIn(); Motion.ask().then((ok) => { if (ok && R.sheet === el) closeSheetNow(); }); return; } // 14 Dec: Back on a changed form asks
+  closeTop();
+}); // the phone's Back button
 function closeTop() {
   if (T.sheet) { T.sheet = null; draw(); return true; }
   if (typeof PV !== 'undefined' && PV.el) { pvClose(); return true; }
@@ -7370,9 +7436,9 @@ SHEETS.soloadd = (s) => sheetSoloAdd(s);
 }
 
 /* ---------- money: 1.000.000 (a dot every three digits) in every money box, also while typing ---------- */
-const dotMoney = (v) => { const n = String(v).replace(/\D/g, ''); return n ? (+n).toLocaleString('en-US').replace(/,/g, ' ') : ''; };
+const dotMoney = (v) => { const n = String(v).replace(/\D/g, '').replace(/^0+(?=\d)/, ''); return n ? n.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : ''; }; // 14 Dec (engine): plain text work, same result
 const MONEY_IN = 'input[inputmode="numeric"]';
-const fmtMoneyInputs = () => root && root.querySelectorAll(MONEY_IN).forEach((el) => { if (el !== document.activeElement && el.value) el.value = dotMoney(el.value); });
+const fmtMoneyInputs = () => root && [R && R.sheet && R.sheet._panel, R && R.screen, R && R.pages && R.pages[T.tab]].forEach((sc) => sc && sc.querySelectorAll(MONEY_IN).forEach((el) => { if (el !== document.activeElement && el.value) el.value = dotMoney(el.value); }));
 document.addEventListener('input', (e) => {
   const el = e.target; if (!el.matches || !el.matches(MONEY_IN)) return;
   const pos = el.selectionStart == null ? el.value.length : el.selectionStart, digits = el.value.slice(0, pos).replace(/\D/g, '').length;
@@ -7381,6 +7447,10 @@ document.addEventListener('input', (e) => {
   try { el.setSelectionRange(i, i); } catch (err) { /* some keyboards do not allow it */ }
 }, true);
 { const _draw = draw; draw = function () { const r = _draw.apply(this, arguments); fmtMoneyInputs(); return r; }; }
+
+/* 14 Dec (engine): warm-up. The first opening of a form ran its code for the first time inside the tap; now that happens once,
+   unseen, when the phone is quiet after the start (nothing is shown or saved). */
+setTimeout(() => (window.requestIdleCallback || setTimeout)(() => { try { if (!T.sheet && SHEETS.group) SHEETS.group({ s: 'group' }); dotMoney('1000'); } catch (e) { /* only a warm-up */ } }), 3500);
 
 </script>
   <script data-src="js/discount.js">
@@ -8401,13 +8471,13 @@ if (false) setTimeout(() => { // 13 Dec (audit T1): warm-up removed
   var root = document.documentElement, tp = document.querySelector('.tp');
   if (!tp || document.querySelector('.g2-edge')) return;
   // soft edges (top and bottom) instead of bars
-  ['t', 'b'].forEach(function (k) { var e = document.createElement('div'); e.className = 'g2-edge ' + k; document.body.appendChild(e); });
+  // 14 Dec: no blurred edge strips (they were blurred again on every scroll step)
   // scroll: show the top edge once the page moved; shrink the tab bar while going down
   // fix19: before, every 4px change of direction put a class on <html> (the whole app was restyled and the bar re-animated): the page
   // answered late at the start of a scroll and on small moves. Now: one class on the bar itself, and only after 28px in one direction.
   var last = new WeakMap(), bar0 = null, down = false;
   function setDown(v) { if (v === down) return; down = v; bar0 = bar0 || document.querySelector('.tp-tabs'); if (bar0) bar0.classList.toggle('g2d', v && (!window.tabShrinkOn || window.tabShrinkOn())); }
-  document.addEventListener('scroll', function (ev) {
+  if (0) document.addEventListener('scroll', function (ev) { // 14 Dec: the bar never shrinks, nothing to watch
     var el = ev.target; if (!el || el.nodeType !== 1 || !el.classList.contains('tp-page')) return;
     var y = el.scrollTop, a = last.get(el); if (a === undefined) a = y;
     if (down) { if (y > a) a = y; else if (a - y > 28 || y <= 60) { setDown(false); a = y; } }
@@ -8443,8 +8513,7 @@ if (false) setTimeout(() => { // 13 Dec (audit T1): warm-up removed
     var ok = window.CSS && CSS.supports && CSS.supports('backdrop-filter', 'url(#a) blur(2px)') && /Chrome\//.test(navigator.userAgent);
     root.classList.toggle('g2-lens', !!ok);
   }
-  setTimeout(lens, 600);
-  window.addEventListener('resize', function () { setTimeout(lens, 200); });
+  // 14 Dec: the old lens is not built any more (the new glass replaced it): no pixel loop at start, no rebuild on resize
 })();
 
 /* 11 Nov 2026 (evening; user: "bring back the glass I liked, the one that bends the picture at the edge"): the lens is ON again,
@@ -8810,7 +8879,7 @@ function scSet2() {
     <div class="nx-sec">Three dots</div><div class="nx-list">${row('data-nxpush="setdots"', 'Sliders', '#FF3B30', 'What each dot opens', 'Red · Yellow · Green, for every place')}</div>
     <div class="nx-sec">Look</div><div class="nx-list"><div class="nx-row still"><span class="nx-tx"><b>Style</b></span><div class="tp-seg2 slide" id="look-seg" style="--n:2;width:180px"><span class="seg-thumb" style="--i:${lookGet() === 'glass' ? 1 : 0}"></span><button class="${lookGet() === 'normal' ? 'on' : ''}" data-look="normal">Normal</button><button class="${lookGet() === 'glass' ? 'on' : ''}" data-look="glass">Glass</button></div></div></div>
     <div class="nx-sec">Backup</div><div class="nx-list">${row('data-backup', 'Download', '#30B0C7', 'Save a backup file', 'Send it to yourself in Telegram')}<label class="nx-row"><span class="nx-tile" style="--c:#30B0C7">${ic('Upload')}</span><span class="nx-tx"><b>Restore from a backup file</b><small>A copy is kept first</small></span>${chev()}<input type="file" accept=".json,application/json,text/plain" data-restore hidden></label>${row('data-sheet="copies"', 'History', '#30B0C7', 'Automatic copies', 'One a day, kept two weeks')}${row('data-nxsoon="The daily online copy comes with the account"', 'ShieldCheck', '#30B0C7', 'Daily online copy', 'Back on a new phone with one sign-in', 'Soon')}</div>
-    <div class="nx-sec">Update</div><div class="nx-list">${row('data-appupdate', 'Download', '#007AFF', 'Update the app', 'Get the newest version now, without closing the app')}</div><div class="nx-sec">About</div><div class="nx-list"><div class="nx-row still"><span class="nx-tile" style="--c:#8E8E93">${ic('Info')}</span><span class="nx-tx"><b>${VERSION_LABEL}</b><small>Updated 11 Dec 2026</small></span></div></div></div>`;
+    <div class="nx-sec">Update</div><div class="nx-list">${row('data-appupdate', 'Download', '#007AFF', 'Update the app', 'Get the newest version now, without closing the app')}</div><div class="nx-sec">About</div><div class="nx-list"><div class="nx-row still"><span class="nx-tile" style="--c:#8E8E93">${ic('Info')}</span><span class="nx-tx"><b>${VERSION_LABEL}</b><small>Updated 14 Dec 2026</small></span></div></div></div>`;
 }
 const scSetDots = () => `${backBar('Settings')}<div class="tp-inner"><div class="nx-title">Three dots</div>${dotsSettingsHtml()}</div>`;
 
@@ -8926,9 +8995,7 @@ setTimeout(() => { try { const k = 'nx-pop'; if (localStorage.getItem(k) === iso
     if (!p.classList.contains('nx-play')) { p.classList.add('nx-play'); return; }
     try { p.getAnimations({ subtree: true }).forEach((a) => { if (a.animationName && /^nx(Ring|GrowX|GrowY|Rise)$/.test(a.animationName)) { a.currentTime = 0; a.play(); } }); }
     catch (e) { p.classList.remove('nx-play'); void p.offsetWidth; p.classList.add('nx-play'); } };
-  const _go = goTab;
-  goTab = function (i) { const r = _go.apply(this, arguments); requestAnimationFrame(() => play(i)); return r; };
-  setTimeout(() => play(T.tab), 60);
+  // 14 Dec (engine): no replay. The entrance effects restarted on every tab tap and every redraw (a full style pass during the switch)
 }
 
 /* group colours: the iPhone colours, a little brighter (user, 15 Nov) */
@@ -9241,7 +9308,8 @@ document.addEventListener('input', (e) => { if (e.target.id !== 'lb-q') return; 
       b._inp = inp; inp._dpb = b; inp.after(b);
     });
   }
-  new MutationObserver((ms) => { for (const m of ms) if (m.addedNodes.length) { enhance(); return; } }).observe(document.documentElement, { childList: true, subtree: true });
+  const DQ = 'input[type="date"]:not([data-dp]),input[type="time"]:not([data-dp])'; // 14 Dec (engine): look only inside what was just added, not the whole app
+  new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) { if (n.nodeType !== 1) continue; if (n.matches(DQ)) enhance(n.parentNode); else if (n.querySelector(DQ)) enhance(n); } }).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener('DOMContentLoaded', () => enhance());
 
   let W = null; // the open picker
@@ -9323,7 +9391,7 @@ document.addEventListener('input', (e) => { if (e.target.id !== 'lb-q') return; 
    Both apps shrink the bar with the class g2-down on <html> (liquid.js); when the choice is off, that class is taken away at once. */
 (() => {
   const K = 'tab-shrink', root = document.documentElement;
-  const on = () => { try { return localStorage.getItem(K) !== 'off'; } catch (e) { return true; } };
+  const on = () => false; // 14 Dec (he): the bar never shrinks; the switch is removed
   new MutationObserver(() => { if (!on() && root.classList.contains('g2-down')) root.classList.remove('g2-down'); }).observe(root, { attributes: true, attributeFilter: ['class'] });
   window.tabShrinkOn = on;
   document.addEventListener('click', (e) => {
@@ -9505,7 +9573,7 @@ document.documentElement.classList.add('glass');
   const _s = PUSH.set2;
   PUSH.set2 = (f) => _s(f).replace(/<div class="nx-sec">Look<\/div><div class="nx-list">[\s\S]*?<\/div><\/div><\/div>/, () => {
     const on = typeof tabShrinkOn === 'function' ? tabShrinkOn() : true;
-    return `<div class="nx-sec">Look</div><div class="nx-list"><button class="nx-row" data-tabshrink role="switch" aria-checked="${on}"><span class="nx-tile" style="--c:#007AFF">${ic('Smartphone')}</span><span class="nx-tx"><b>Shrink the tab bar</b><small>Smaller while you scroll down</small></span><i class="ts-sw${on ? ' on' : ''}"></i></button>${window.GlassBend ? GlassBend.html() : ''}</div>`;
+    return `<div class="nx-sec">Look</div><div class="nx-list">${window.GlassBend ? GlassBend.html() : ''}</div>`;
   });
 }
 
@@ -9519,42 +9587,20 @@ document.addEventListener('click', (e) => {
 </script>
   <script data-src="js/glassbend.js">
 'use strict';
-/* 17 Nov (user): "let ME set how much the glass bends". Settings > Look > Glass bending: a slider, 0 = flat glass, 100 = as designed,
-   150 = stronger. Saved on the phone (key "glass-bend"). The SAME file in Teacher and Budget. It only changes the "scale" numbers of the
-   lens that liquid.js builds (#g2lens-tabs); glass.js reads the same numbers (_base) for the press wobble. */
+/* 14 Dec 2026: "Glass bending" and "Bend while scrolling" are removed (the glass is fixed: his "Soft + between" pick in t13glass.js).
+   What stays: the box in Settings > Look that the switches "Open like iPhone" and "Sink behind pop-ups" (Teacher) are put in. */
 (function () {
-  const KEY = 'glass-bend', BASE = [42, 38, 34];
-  const get = () => { const v = +localStorage.getItem(KEY); return localStorage.getItem(KEY) === null || isNaN(v) ? 100 : Math.min(150, Math.max(0, v)); };
-  function apply() {
-    const k = Math.max(get(), 2) / 100;
-    document.querySelectorAll('#g2lens-tabs feDisplacementMap').forEach((m, i) => { m._base = (BASE[i] || 34) * k; m.setAttribute('scale', m._base.toFixed(1)); });
-  }
-  // the lens is rebuilt when the window size changes: set the numbers again
-  new MutationObserver((ms) => { if (ms.some((x) => [...x.addedNodes].some((n) => n.id === 'g2-svg'))) apply(); }).observe(document.body || document.documentElement, { childList: true });
-  setTimeout(apply, 700); setTimeout(apply, 1500);
-  document.addEventListener('input', (e) => { const t = e.target; if (!t || !t.matches || !t.matches('[data-glassbend]')) return;
-    try { localStorage.setItem(KEY, t.value); } catch (x) { /* stays for this visit */ } apply();
-    const o = t.closest('.gb-row') && t.closest('.gb-row').querySelector('em'); if (o) o.textContent = label(+t.value); });
-  const label = (v) => (v <= 2 ? 'Flat' : v + '%');
-  // "Bend while scrolling": off = the bar shows the picture live but bends it only when the page stands still (safe on every phone);
-  // on = it bends all the time (on some phones this drew as coloured blocks). Key "glass-live".
-  const LIVE = 'glass-live', live = () => { try { return localStorage.getItem(LIVE) === '1'; } catch (x) { return false; } };
-  const setLive = () => document.documentElement.classList.toggle('g2-live', live()); setLive();
-  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-glasslive]'); if (!b) return; e.preventDefault(); e.stopPropagation();
-    try { localStorage.setItem(LIVE, live() ? '0' : '1'); } catch (x) { /* stays for this visit */ } setLive(); b.setAttribute('aria-checked', live()); const i = b.querySelector('i'); if (i) i.classList.toggle('on', live()); }, true);
   const css = document.createElement('style');
-  css.textContent = `.gb-row{display:block;padding:12px 16px 14px}.gb-row .t{display:flex;align-items:baseline;gap:8px;font-size:16px;font-weight:600}.gb-row .t em{margin-left:auto;font-style:normal;font-weight:600;color:#8E8E93;font-size:14px}
-.gb-row small{display:block;color:#8E8E93;font-size:13px;margin:2px 0 10px}.gb-row .s{display:flex;align-items:center;gap:10px;color:#8E8E93;font-size:12px;font-weight:600}
-.gb-row input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:28px;background:none;margin:0;touch-action:pan-y}
-.gb-row input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:rgba(120,120,128,.28)}
+  css.textContent = `.gb-row{display:block;padding:12px 16px 14px}.gb-row:empty{display:none}.gb-row small{display:block;color:#8E8E93;font-size:13px;margin:2px 0 10px}
 .gb-live{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding-top:12px;border-top:.5px solid rgba(60,60,67,.14);text-align:left;font:inherit;background:none}
+.gb-row > .gb-live:first-child{margin-top:0;padding-top:0;border-top:0}
 .gb-live span{flex:1}.gb-live b{display:block;font-size:16px;font-weight:600}.gb-live small{margin:2px 0 0 !important}
-.gb-sw{flex:none;width:51px;height:31px;border-radius:31px;background:rgba(120,120,128,.28);position:relative;transition:background .25s}
-.gb-sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.22);transition:transform .25s cubic-bezier(.3,1.3,.5,1)}
-.gb-sw.on{background:#34C759}.gb-sw.on::after{transform:translateX(20px)}
-.gb-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 .5px 4px rgba(0,0,0,.12),0 3px 8px rgba(0,0,0,.18)}`;
+.gb-sw{flex:none;width:51px;height:31px;border-radius:31px;background:rgba(120,120,128,.28);position:relative;transition:background .2s}
+.gb-sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.22);transition:transform .2s cubic-bezier(.32,.72,0,1)}
+.gb-sw.on{background:#34C759}.gb-sw.on::after{transform:translateX(20px)}`;
   document.head.appendChild(css);
-  window.GlassBend = { html: () => { const v = get(); return `<div class="gb-row" data-noswipe><div class="t">Glass bending<em>${label(v)}</em></div><small>How much the tab bar bends the picture behind it</small><div class="s">Flat<input type="range" min="0" max="150" step="5" value="${v}" data-glassbend aria-label="Glass bending">Strong</div><button class="gb-live" data-glasslive role="switch" aria-checked="${live()}"><span><b>Bend while scrolling</b><small>Off: bends when the page stands still. On: all the time (may draw wrongly on some phones)</small></span><i class="gb-sw${live() ? ' on' : ''}"></i></button></div>`; }, apply };
+  try { localStorage.removeItem('glass-bend'); localStorage.removeItem('glass-live'); } catch (e) { /* fine */ }
+  window.GlassBend = { html: () => '<div class="gb-row" data-noswipe></div>' };
 })();
 
 </script>
@@ -10406,13 +10452,13 @@ try { if (typeof publishRoster === 'function') publishRoster(); } catch (e) { /*
   goTab = function () {
     const r = _go.apply(this, arguments);
     // 1 Dec (speed): read the page in the next frame, not inside the tap (reading scrollTop here forced a full style pass)
-    requestAnimationFrame(() => { try {
+    setTimeout(() => { try { // 14 Dec (engine): after the switch has been drawn, not inside its first frame
       const bar = document.querySelector('.ffnav'), pg = R.pages[T.tab]; if (!bar || !pg) return;
       const t = pg.querySelector('.tp-lt'), want = !!t && pg.scrollTop > 52 && !T.sheet && !T.push.length;
       if (t && bar.firstChild && bar.firstChild.textContent !== t.textContent) bar.firstChild.textContent = t.textContent;
       bar.classList.toggle('on', want);
       pg.dispatchEvent(new Event('scroll')); // ffhome.js re-reads the new page too, so its own "is it on" note stays right
-    } catch (e) { /* the bar stays as it was */ } });
+    } catch (e) { /* the bar stays as it was */ } }, 140);
     return r;
   };
 })();
@@ -10725,7 +10771,7 @@ if (false) setTimeout(() => { // 13 Dec (audit T1): warm-up removed
    OFF = the old behaviour (follows the phone). The early part runs in index.html <head> so the first frame is right. */
 (() => {
   const K = 'teacher-theme', root = document.documentElement;
-  const light = () => { try { return localStorage.getItem(K) !== 'auto'; } catch (e) { return true; } };
+  const light = () => true; // 14 Dec (he): Teacher is always light; the dark mode is removed
   const apply = () => {
     const l = light();
     if (l) root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
@@ -10743,14 +10789,7 @@ if (false) setTimeout(() => { // 13 Dec (audit T1): warm-up removed
     apply();
     b.setAttribute('aria-checked', String(v)); b.querySelectorAll('.ts-sw').forEach((s) => s.classList.toggle('on', v));
   }, true);
-  // Settings > Look: first row
-  if (typeof PUSH !== 'undefined' && PUSH.set2) {
-    const _s = PUSH.set2;
-    PUSH.set2 = function () {
-      const on = light();
-      return _s.apply(this, arguments).replace('<div class="nx-sec">Look</div><div class="nx-list">', () => `<div class="nx-sec">Look</div><div class="nx-list"><button class="nx-row" data-themelight role="switch" aria-checked="${on}"><span class="nx-tile" style="--c:#FF9500">${(typeof ic === 'function' && (ic('Sun') || ic('Star'))) || ''}</span><span class="nx-tx"><b>Always light</b><small>Stays light when the phone is in dark mode</small></span><i class="ts-sw${on ? ' on' : ''}"></i></button>`);
-    };
-  }
+  // 14 Dec: the "Always light" row is gone (always light)
 })();
 
 </script>
@@ -12656,7 +12695,7 @@ document.addEventListener('click', (e) => {
     const r = prev.apply(this, arguments);
     // new screens, and the top screen when it is redrawn in place (e.g. half a second after opening from Payments
     // its cards were replaced and the rings drew in a second time)
-    if (R && R.stack && R.stack.length) quiet(R.stack[R.stack.length - 1]);
+    // 14 Dec (engine): appear animations are off (motion.css); no getAnimations pass on every redraw
     return r;
   };
 })();
@@ -12810,7 +12849,7 @@ document.addEventListener('click', (e) => {
       // save; that replayed every opening animation. Now they play when Home is opened (or the class changes); a rebuild
       // in place shows everything finished.
       const play = !built || switching || was !== shownG; built = true;
-      requestAnimationFrame(() => (play ? countUp() : quiet()));
+      void play; // 14 Dec (engine): Home shows final numbers at once; no count-up, no animation pass after each rebuild
       return t.innerHTML;
     } catch (e) { return h; }
   };
@@ -12835,7 +12874,7 @@ document.addEventListener('click', (e) => {
     try { p.getAnimations({ subtree: true }).forEach((a) => { if (a.animationName && /^h3/.test(a.animationName)) { a.currentTime = 0; a.play(); } }); } catch (e) { /* fine */ }
     countUp(); };
   const _go = goTab;
-  goTab = function (i) { const was = T.tab; switching = i === 0 && was !== 0; let r; try { r = _go.apply(this, arguments); } finally { switching = false; } if (i === 0 && was !== 0) requestAnimationFrame(replay); live(); return r; }; // eslint-disable-line no-global-assign
+  goTab = function (i) { const was = T.tab; switching = i === 0 && was !== 0; let r; try { r = _go.apply(this, arguments); } finally { switching = false; } live(); return r; }; // 14 Dec (engine): no replay when Home opens // eslint-disable-line no-global-assign
   // the fuel only flows while Home is on screen: another tab, or a screen opened on top, pauses it (no work in the background)
   function live() { const on = T.tab === 0 && !(T.push && T.push.length) && !T.sheet && !document.hidden; /* 2 Dec: also paused under a pop-up */ document.documentElement.classList.toggle('h3-live', on); }
   document.addEventListener('visibilitychange', live);
@@ -13487,7 +13526,8 @@ document.addEventListener('click', (e) => {
    (top-left and bottom-right edges) and (3) the soft shade where the curve turns away from the light.
    The bending stays on while a page scrolls, like on iPhone. */
 (function () {
-  const PB = { tint: 'linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.08))', blur: 2.4, sat: 1.6, bevel: 20, disp: 50, chroma: 0.16, spec: 1.6, shade: 0.12, rim: 1, // 13 Dec (he: "the edges are a bit dark, make them brighter")
+  // 14 Dec (his pick "Soft + between glass"): a clear bend at the edge, no rainbow (one bending pass instead of three: a third of the work)
+  const PB = { tint: 'linear-gradient(180deg, rgba(255,255,255,.246), rgba(255,255,255,.106))', blur: 2.52, sat: 1.6, bevel: 19.4, disp: 41, chroma: 0, spec: 1.6, shade: 0.12, rim: 1, // 13 Dec (he: "the edges are a bit dark, make them brighter")
     shadow: '0 0 0 .5px rgba(0,0,0,.10), 0 2px 5px rgba(0,0,0,.06), 0 12px 30px rgba(0,0,0,.16)' };
   const NS = 'http://www.w3.org/2000/svg';
   let defs = null; const CACHE = {};
@@ -13527,6 +13567,7 @@ document.addEventListener('click', (e) => {
   function filterFor(id, M, w, h) {
     const S = PB.disp, C = PB.chroma, f = document.createElementNS(NS, 'filter');
     f.setAttribute('id', id); ['x', 'y'].forEach((a) => f.setAttribute(a, '0')); f.setAttribute('width', '100%'); f.setAttribute('height', '100%'); f.setAttribute('color-interpolation-filters', 'sRGB');
+    if (!C) { f.innerHTML = `<feImage href="${M.disp}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="${S}" xChannelSelector="R" yChannelSelector="G"/>`; return f; } // no rainbow: one pass
     f.innerHTML = `<feImage href="${M.disp}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>
       <feDisplacementMap in="SourceGraphic" in2="m" scale="${S}" xChannelSelector="R" yChannelSelector="G" result="d1"/><feColorMatrix in="d1" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/>
       <feDisplacementMap in="SourceGraphic" in2="m" scale="${S * (1 + C)}" xChannelSelector="R" yChannelSelector="G" result="d2"/><feColorMatrix in="d2" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/>
@@ -13583,28 +13624,30 @@ document.addEventListener('click', (e) => {
   function drop(ind) {
     const bar = ind.parentElement; if (!bar || ind._t13drop) return; ind._t13drop = 1;
     let sx = 1, sy = 1, vx = 0, vy = 0, tx = 1, ty = 1, raf = 0, down = null, lastX = 0, lastT = 0, stretch = 0;
+    // 14 Dec (he): wider to the sides, and a small wobble you can see and feel, never a bouncing bubble
+    const D = { press: 1.3, drag: 1.42, max: 0.1, k: 0.14, damp: 0.68, fade: 0.88, kick: 0.012 }; // settles in ~0.4 s with one small dip (~5%)
     const loop = () => {
-      stretch *= 0.86; // the stretch fades when the finger slows down
+      stretch *= D.fade; // the stretch fades when the finger slows down
       const gx = tx + (down && down.moved ? stretch : 0), gy = ty - (down && down.moved ? stretch * 0.4 : 0);
       // it grows toward the middle of the bar: at the first or last tab it never pokes out past the bar's edge
       // ('scale' works outside the app's own sliding transform, so the point it grows from is put where the pill really is now)
       const m = new DOMMatrixReadOnly(getComputedStyle(ind).transform), w = ind.offsetWidth, at = m.m41 + ind.offsetLeft;
       const f = Math.max(0, Math.min(1, (at + w / 2 - 6) / Math.max(1, bar.clientWidth - 12)));
       ind.style.transformOrigin = `${(m.m41 + f * w).toFixed(1)}px 50%`;
-      vx = (vx + (gx - sx) * 0.2) * 0.74; vy = (vy + (gy - sy) * 0.2) * 0.74; sx += vx; sy += vy;
+      vx = (vx + (gx - sx) * D.k) * D.damp; vy = (vy + (gy - sy) * D.k) * D.damp; sx += vx; sy += vy;
       ind.style.scale = `${sx.toFixed(4)} ${sy.toFixed(4)}`;
       if (!down && Math.abs(sx - 1) < 0.002 && Math.abs(sy - 1) < 0.002 && Math.abs(vx) < 0.001 && Math.abs(vy) < 0.001) { ind.style.scale = ''; ind.style.transformOrigin = ''; sx = sy = 1; raf = 0; return; }
       raf = requestAnimationFrame(loop);
     };
     const go = () => { if (!raf) raf = requestAnimationFrame(loop); };
-    bar.addEventListener('pointerdown', (e) => { if (e.button > 0) return; down = { id: e.pointerId, x0: e.clientX, moved: false }; lastX = e.clientX; lastT = e.timeStamp; tx = 1.2; ty = 1.02; go(); }, { passive: true }); // 13 Dec (he): a press stretches it to the sides
+    bar.addEventListener('pointerdown', (e) => { if (e.button > 0) return; down = { id: e.pointerId, x0: e.clientX, moved: false }; lastX = e.clientX; lastT = e.timeStamp; tx = D.press; ty = 1.02; go(); }, { passive: true }); // 13 Dec (he): a press stretches it to the sides
     bar.addEventListener('pointermove', (e) => {
       if (!down || e.pointerId !== down.id) return;
-      if (!down.moved && Math.abs(e.clientX - down.x0) > 6) { down.moved = true; tx = 1.28; ty = 1.05; } // dragging: a bit more
+      if (!down.moved && Math.abs(e.clientX - down.x0) > 6) { down.moved = true; tx = D.drag; ty = 1.05; } // dragging: a bit more
       const dt = Math.max(8, e.timeStamp - lastT), v = Math.abs(e.clientX - lastX) / dt; lastX = e.clientX; lastT = e.timeStamp;
-      stretch = Math.max(stretch, Math.min(0.07, v * 0.05)); go();
+      stretch = Math.max(stretch, Math.min(D.max, v * D.max * 0.7)); go();
     }, { passive: true });
-    const up = (e) => { if (!down || (e.pointerId !== undefined && e.pointerId !== down.id)) return; down = null; tx = 1; ty = 1; vx -= 0.02; vy += 0.015; go(); };
+    const up = (e) => { if (!down || (e.pointerId !== undefined && e.pointerId !== down.id)) return; down = null; tx = 1; ty = 1; vx -= D.kick; vy += D.kick * 0.75; go(); };
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((t) => bar.addEventListener(t, up, { passive: true }));
     window.addEventListener('pointerup', up, { passive: true });
   }
@@ -13662,12 +13705,13 @@ document.addEventListener('click', (e) => {
 
 /* 13 Dec (he: "the new glass must be optional"): Settings > Look > Tab bar: "New glass" (clear 3D glass + the water-drop pill)
    or "Classic" (exactly the glass of before). Kept on this phone. Changing it reopens the app once, so everything is drawn fresh. */
-function T13_NEW() { try { return localStorage.getItem('teacher-glass-style') !== 'classic'; } catch (e) { return true; } }
+function T13_NEW() { return true; } // 14 Dec: the new glass is the only one (Classic removed)
 (function () {
   if (typeof PUSH === 'undefined' || !PUSH.set2) return;
   const _s = PUSH.set2;
   PUSH.set2 = function () {
     const nw = T13_NEW();
+    if (1) return _s.apply(this, arguments); // 14 Dec: the New / Classic row is removed
     return _s.apply(this, arguments).replace(/<div class="nx-(?:sec|title)">Look<\/div><div class="nx-list">/, (m0) => `${m0}<div class="nx-row still t13-lookrow"><span class="nx-tile" style="--c:#5AC8FA">${(typeof ic === 'function' && (ic('Layers') || ic('Star'))) || ''}</span><span class="nx-tx"><b>Tab bar</b><small>${nw ? 'New: clear glass, the circle moves like a drop' : 'Classic: the glass from before'}</small></span><span class="t13-seg"><button data-t13look="new" class="${nw ? 'on' : ''}">New</button><button data-t13look="classic" class="${nw ? '' : 'on'}">Classic</button></span></div>`);
   };
   document.addEventListener('click', (e) => {
@@ -13678,6 +13722,59 @@ function T13_NEW() { try { return localStorage.getItem('teacher-glass-style') !=
     b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
     setTimeout(() => location.reload(), 250);
   }, true);
+})();
+
+</script>
+  <script data-src="js/motion.js">
+'use strict';
+/* 14 Dec 2026, the engine (the same file in Teacher and Budget). With motion.css it is the one place that decides how things move.
+   - Motion.ask(): the iPhone "Discard changes?" choice at the bottom. Used when a form with typed data would close by a swipe,
+     a tap outside or the phone's Back. Only Save or Cancel close such a form without asking.
+   - Motion.guard(el): while a pop-up is open, a swipe on it never moves the page behind it (the cause of "History swipes down
+     instead" in Budget). Lists inside the pop-up still scroll; at their end the swipe stops there.
+   - Motion.band(dy): how far a form with typed data gives when you pull it: a little, with growing resistance, then it springs back. */
+(function () {
+  const M = window.Motion = window.Motion || {};
+  M.band = (dy) => 64 * (1 - Math.exp(-Math.max(0, dy) / 110));
+  let asking = null;
+  M.ask = function (title, text, yes) {
+    if (asking) return asking;
+    asking = new Promise((res) => {
+      const w = document.createElement('div'); w.className = 'mo-ask';
+      w.innerHTML = `<div class="mo-ask-s"></div><div class="mo-ask-b" role="dialog" aria-modal="true"><div class="mo-ask-box"><b>${title || 'Discard changes?'}</b><span>${text || 'What you typed in this form will be lost.'}</span><button type="button" data-v="1" class="red">${yes || 'Discard'}</button></div><div class="mo-ask-box"><button type="button" data-v="0">Keep editing</button></div></div>`;
+      document.body.appendChild(w);
+      void w.offsetHeight; requestAnimationFrame(() => w.classList.add('show'));
+      const done = (v) => { w.classList.remove('show'); setTimeout(() => w.remove(), 340); asking = null; res(v); };
+      w.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); const b = e.target.closest('button'); if (b) done(b.dataset.v === '1'); else if (e.target.classList.contains('mo-ask-s')) done(false); }, true);
+      w.addEventListener('touchmove', (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+    });
+    return asking;
+  };
+  // can this element scroll further in the direction of the finger? (dy > 0 = finger moves down = content scrolls up)
+  const canScroll = (n, dx, dy) => {
+    const c = getComputedStyle(n);
+    if (Math.abs(dy) >= Math.abs(dx)) {
+      if (!/(auto|scroll)/.test(c.overflowY) || n.scrollHeight <= n.clientHeight + 1) return false;
+      return dy > 0 ? n.scrollTop > 0 : n.scrollTop + n.clientHeight < n.scrollHeight - 1;
+    }
+    if (!/(auto|scroll)/.test(c.overflowX) || n.scrollWidth <= n.clientWidth + 1) return false;
+    return dx > 0 ? n.scrollLeft > 0 : n.scrollLeft + n.clientWidth < n.scrollWidth - 1;
+  };
+  M.guard = function (el) {
+    if (!el || el._moGuard) return; el._moGuard = 1;
+    let x0 = 0, y0 = 0, ok = null;
+    el.addEventListener('touchstart', (e) => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; ok = null; }, { passive: true });
+    el.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 1 || !e.cancelable) return;
+      const t = e.touches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+      if (ok === null) { // decided once per swipe, from where it started
+        if (Math.abs(dx) < 3 && Math.abs(dy) < 3) return;
+        ok = Math.abs(dx) > Math.abs(dy) && !!(e.target.closest && e.target.closest('input, textarea, [contenteditable]')); // sideways in a field moves the cursor
+        if (!ok) for (let n = e.target; n && n !== el.parentNode; n = n.parentNode) { if (n.nodeType === 1 && (n.matches('input[type="range"]') || canScroll(n, dx, dy))) { ok = true; break; } }
+      }
+      if (!ok) e.preventDefault(); // nothing inside can take this swipe: it ends here instead of moving the page behind
+    }, { passive: false });
+  };
 })();
 
 </script>

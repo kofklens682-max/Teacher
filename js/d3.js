@@ -18,7 +18,7 @@
     const r = prev.apply(this, arguments);
     // new screens, and the top screen when it is redrawn in place (e.g. half a second after opening from Payments
     // its cards were replaced and the rings drew in a second time)
-    if (R && R.stack && R.stack.length) quiet(R.stack[R.stack.length - 1]);
+    // 14 Dec (engine): appear animations are off (motion.css); no getAnimations pass on every redraw
     return r;
   };
 })();

@@ -15,6 +15,6 @@ button.fg-card:active{transform:scale(.98)}
 .nx-row.fg-row .tp-pill.fg-go{background:#AF52DE !important;color:#fff !important}
 .fg-row.on .nx-tx b{color:#8944AB}
 .ls-box{display:grid;gap:10px;margin-bottom:12px}
-[data-theme="dark"] .fg-card{color:#fff}
-[data-theme="dark"] .fg-card small{color:rgba(235,235,245,.6)}
-[data-theme="dark"] .ic-d.fg-pd small{background:#1C1C1E;color:#D9A6F2}
+
+
+

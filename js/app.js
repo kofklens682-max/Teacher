@@ -2,7 +2,7 @@
 /* The teacher app: Home (group tiles) · Units (the course) · Attendance ("everyone is here, tap who isn't") · Books.
    Built from the model the user approved in the Teen Course Plan page. C = the course (data/course.js), S = your data (store.js). */
 
-const VERSION_LABEL = 'Teacher 10.42';
+const VERSION_LABEL = 'Teacher 10.43';
 const GRAD = { A1: ['#34C759', '#248A3D'], A2: ['#32ADE6', '#007AFF'], B1: ['#5856D6', '#5856D6'], 'B1+': ['#5856D6', '#5856D6'], B2: ['#AF52DE', '#8944AB'], I1: ['#FF2D55', '#FF2D55'], I2: ['#FF9500', '#FF3B30'], IT: ['#FF3B30', '#D30F45'], K2: ['#FF9500', '#FF2D55'], K3: ['#00C7BE', '#0C817B'], K4: ['#32ADE6', '#0071A4'], K5: ['#AF52DE', '#8944AB'], own: ['#FF9500', '#FF9500'] };
 const TOPIC = ['#34C759', '#248A3D', '#FF9500', '#FF2D55', '#32ADE6', '#007AFF', '#5856D6', '#5856D6', '#FF9500', '#FF3B30', '#5856D6', '#5856D6', '#00C7BE', '#0C817B', '#32ADE6', '#0071A4', '#FF9500', '#FF9500'];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -876,6 +876,7 @@ function bindSheetDrag(el) {
   const move = (y) => {
     const now = performance.now(); st.v = (y - st.last) / Math.max(1, now - st.lt); st.last = y; st.lt = now;
     st.dy = Math.max(0, y - st.y0);
+    if (st.band) { p.style.transform = `translateY(${Motion.band(st.dy)}px)`; return; } // 14 Dec: typed data: it only gives a little
     p.style.transform = `translateY(${st.dy}px)`;
     s.style.opacity = String(Math.max(0.1, 1 - st.dy / (p.offsetHeight || 600)));
   };
@@ -883,7 +884,7 @@ function bindSheetDrag(el) {
   // you are typing. Scrolling back up to reach Save can then never turn into "close the sheet" halfway through the same swipe.
   const start = (x, y, t) => {
     const ae = document.activeElement, typing = !!(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && p.contains(ae));
-    st = { x0: x, y0: y, mode: null, dy: 0, last: y, lt: performance.now(), v: 0, top0: p.scrollTop, head: !!(t && t.closest && t.closest('.tp-sh-h')), typing };
+    st = { x0: x, y0: y, mode: null, dy: 0, last: y, lt: performance.now(), v: 0, top0: p.scrollTop, head: !!(t && t.closest && t.closest('.tp-sh-h')), typing, band: sheetDirty(el) };
   };
   const follow = (x, y, e) => {
     if (!st) return;
@@ -904,7 +905,8 @@ function bindSheetDrag(el) {
     if (!st) return; const k = st; st = null;
     if (k.mode !== 'drag') return;
     el._dragged = Date.now(); el.classList.remove('dragging');
-    if ((k.dy > Math.min(110, p.offsetHeight * 0.2) || (k.v > 0.35 && k.dy > 16)) && !askDiscard(el, 'Pull down again')) closeSheetNow();
+    if (k.band) { p.style.transform = ''; s.style.opacity = ''; if (k.dy > 40) Motion.ask().then((ok) => { if (ok && R.sheet === el) closeSheetNow(); }); return; }
+    if (k.dy > Math.min(110, p.offsetHeight * 0.2) || (k.v > 0.35 && k.dy > 16)) closeSheetNow();
     else { p.style.transform = ''; s.style.opacity = ''; }
   };
   p.addEventListener('touchstart', (e) => start(e.touches[0].clientX, e.touches[0].clientY, e.target), { passive: true });
@@ -916,7 +918,7 @@ function bindSheetDrag(el) {
     const mv = (ev) => follow(ev.clientX, ev.clientY, ev), up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); release(); };
     window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
   });
-  s.addEventListener('click', () => { if (!askDiscard(el, 'Tap outside again')) closeSheetNow(); }); // a tap outside the sheet closes it (a changed form asks first)
+  s.addEventListener('click', () => { if (sheetDirty(el)) Motion.ask().then((ok) => { if (ok && R.sheet === el) closeSheetNow(); }); else closeSheetNow(); }); // 14 Dec: a changed form asks first // a tap outside the sheet closes it (a changed form asks first)
 }
 // A switch with a gliding highlight (Books | Audio | Videos): tap an option, or press and slide along it — the
 // highlight follows the finger and the option under it is chosen when the finger lifts (like iOS).
@@ -960,7 +962,11 @@ function stepIn() { try { history.pushState({ tp: ((history.state && history.sta
 function goBack() { if (!closeTop()) return; if (history.state && history.state.tp) { R.skipPop = (R.skipPop || 0) + 1; history.back(); } }
 // Close everything at once (after removing a group or restoring data): step back exactly as far as we stepped in.
 function unwind() { const d = (history.state && history.state.tp) || 0; if (d > 0) { R.skipPop = (R.skipPop || 0) + 1; try { history.go(-d); } catch (e) { R.skipPop--; } } }
-window.addEventListener('popstate', () => { if (R && R.skipPop > 0) { R.skipPop--; return; } closeTop(); }); // the phone's Back button
+window.addEventListener('popstate', () => {
+  if (R && R.skipPop > 0) { R.skipPop--; return; }
+  if (T.sheet && R && R.sheet && sheetDirty(R.sheet)) { const el = R.sheet; stepIn(); Motion.ask().then((ok) => { if (ok && R.sheet === el) closeSheetNow(); }); return; } // 14 Dec: Back on a changed form asks
+  closeTop();
+}); // the phone's Back button
 function closeTop() {
   if (T.sheet) { T.sheet = null; draw(); return true; }
   if (typeof PV !== 'undefined' && PV.el) { pvClose(); return true; }

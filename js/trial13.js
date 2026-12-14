@@ -48,12 +48,13 @@
 
 /* 13 Dec (he: "the new glass must be optional"): Settings > Look > Tab bar: "New glass" (clear 3D glass + the water-drop pill)
    or "Classic" (exactly the glass of before). Kept on this phone. Changing it reopens the app once, so everything is drawn fresh. */
-function T13_NEW() { try { return localStorage.getItem('teacher-glass-style') !== 'classic'; } catch (e) { return true; } }
+function T13_NEW() { return true; } // 14 Dec: the new glass is the only one (Classic removed)
 (function () {
   if (typeof PUSH === 'undefined' || !PUSH.set2) return;
   const _s = PUSH.set2;
   PUSH.set2 = function () {
     const nw = T13_NEW();
+    if (1) return _s.apply(this, arguments); // 14 Dec: the New / Classic row is removed
     return _s.apply(this, arguments).replace(/<div class="nx-(?:sec|title)">Look<\/div><div class="nx-list">/, (m0) => `${m0}<div class="nx-row still t13-lookrow"><span class="nx-tile" style="--c:#5AC8FA">${(typeof ic === 'function' && (ic('Layers') || ic('Star'))) || ''}</span><span class="nx-tx"><b>Tab bar</b><small>${nw ? 'New: clear glass, the circle moves like a drop' : 'Classic: the glass from before'}</small></span><span class="t13-seg"><button data-t13look="new" class="${nw ? 'on' : ''}">New</button><button data-t13look="classic" class="${nw ? '' : 'on'}">Classic</button></span></div>`);
   };
   document.addEventListener('click', (e) => {

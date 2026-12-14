@@ -32,13 +32,13 @@
   var root = document.documentElement, tp = document.querySelector('.tp');
   if (!tp || document.querySelector('.g2-edge')) return;
   // soft edges (top and bottom) instead of bars
-  ['t', 'b'].forEach(function (k) { var e = document.createElement('div'); e.className = 'g2-edge ' + k; document.body.appendChild(e); });
+  // 14 Dec: no blurred edge strips (they were blurred again on every scroll step)
   // scroll: show the top edge once the page moved; shrink the tab bar while going down
   // fix19: before, every 4px change of direction put a class on <html> (the whole app was restyled and the bar re-animated): the page
   // answered late at the start of a scroll and on small moves. Now: one class on the bar itself, and only after 28px in one direction.
   var last = new WeakMap(), bar0 = null, down = false;
   function setDown(v) { if (v === down) return; down = v; bar0 = bar0 || document.querySelector('.tp-tabs'); if (bar0) bar0.classList.toggle('g2d', v && (!window.tabShrinkOn || window.tabShrinkOn())); }
-  document.addEventListener('scroll', function (ev) {
+  if (0) document.addEventListener('scroll', function (ev) { // 14 Dec: the bar never shrinks, nothing to watch
     var el = ev.target; if (!el || el.nodeType !== 1 || !el.classList.contains('tp-page')) return;
     var y = el.scrollTop, a = last.get(el); if (a === undefined) a = y;
     if (down) { if (y > a) a = y; else if (a - y > 28 || y <= 60) { setDown(false); a = y; } }
@@ -74,8 +74,7 @@
     var ok = window.CSS && CSS.supports && CSS.supports('backdrop-filter', 'url(#a) blur(2px)') && /Chrome\//.test(navigator.userAgent);
     root.classList.toggle('g2-lens', !!ok);
   }
-  setTimeout(lens, 600);
-  window.addEventListener('resize', function () { setTimeout(lens, 200); });
+  // 14 Dec: the old lens is not built any more (the new glass replaced it): no pixel loop at start, no rebuild on resize
 })();
 
 /* 11 Nov 2026 (evening; user: "bring back the glass I liked, the one that bends the picture at the edge"): the lens is ON again,

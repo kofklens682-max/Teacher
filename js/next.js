@@ -346,7 +346,7 @@ function scSet2() {
     <div class="nx-sec">Three dots</div><div class="nx-list">${row('data-nxpush="setdots"', 'Sliders', '#FF3B30', 'What each dot opens', 'Red · Yellow · Green, for every place')}</div>
     <div class="nx-sec">Look</div><div class="nx-list"><div class="nx-row still"><span class="nx-tx"><b>Style</b></span><div class="tp-seg2 slide" id="look-seg" style="--n:2;width:180px"><span class="seg-thumb" style="--i:${lookGet() === 'glass' ? 1 : 0}"></span><button class="${lookGet() === 'normal' ? 'on' : ''}" data-look="normal">Normal</button><button class="${lookGet() === 'glass' ? 'on' : ''}" data-look="glass">Glass</button></div></div></div>
     <div class="nx-sec">Backup</div><div class="nx-list">${row('data-backup', 'Download', '#30B0C7', 'Save a backup file', 'Send it to yourself in Telegram')}<label class="nx-row"><span class="nx-tile" style="--c:#30B0C7">${ic('Upload')}</span><span class="nx-tx"><b>Restore from a backup file</b><small>A copy is kept first</small></span>${chev()}<input type="file" accept=".json,application/json,text/plain" data-restore hidden></label>${row('data-sheet="copies"', 'History', '#30B0C7', 'Automatic copies', 'One a day, kept two weeks')}${row('data-nxsoon="The daily online copy comes with the account"', 'ShieldCheck', '#30B0C7', 'Daily online copy', 'Back on a new phone with one sign-in', 'Soon')}</div>
-    <div class="nx-sec">Update</div><div class="nx-list">${row('data-appupdate', 'Download', '#007AFF', 'Update the app', 'Get the newest version now, without closing the app')}</div><div class="nx-sec">About</div><div class="nx-list"><div class="nx-row still"><span class="nx-tile" style="--c:#8E8E93">${ic('Info')}</span><span class="nx-tx"><b>${VERSION_LABEL}</b><small>Updated 11 Dec 2026</small></span></div></div></div>`;
+    <div class="nx-sec">Update</div><div class="nx-list">${row('data-appupdate', 'Download', '#007AFF', 'Update the app', 'Get the newest version now, without closing the app')}</div><div class="nx-sec">About</div><div class="nx-list"><div class="nx-row still"><span class="nx-tile" style="--c:#8E8E93">${ic('Info')}</span><span class="nx-tx"><b>${VERSION_LABEL}</b><small>Updated 14 Dec 2026</small></span></div></div></div>`;
 }
 const scSetDots = () => `${backBar('Settings')}<div class="tp-inner"><div class="nx-title">Three dots</div>${dotsSettingsHtml()}</div>`;
 
@@ -462,9 +462,7 @@ setTimeout(() => { try { const k = 'nx-pop'; if (localStorage.getItem(k) === iso
     if (!p.classList.contains('nx-play')) { p.classList.add('nx-play'); return; }
     try { p.getAnimations({ subtree: true }).forEach((a) => { if (a.animationName && /^nx(Ring|GrowX|GrowY|Rise)$/.test(a.animationName)) { a.currentTime = 0; a.play(); } }); }
     catch (e) { p.classList.remove('nx-play'); void p.offsetWidth; p.classList.add('nx-play'); } };
-  const _go = goTab;
-  goTab = function (i) { const r = _go.apply(this, arguments); requestAnimationFrame(() => play(i)); return r; };
-  setTimeout(() => play(T.tab), 60);
+  // 14 Dec (engine): no replay. The entrance effects restarted on every tab tap and every redraw (a full style pass during the switch)
 }
 
 /* group colours: the iPhone colours, a little brighter (user, 15 Nov) */

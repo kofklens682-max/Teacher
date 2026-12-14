@@ -10,7 +10,7 @@
 .t13-fade { position: absolute; left: 0; right: 0; bottom: 0; height: calc(env(safe-area-inset-bottom, 0px) + 70px); z-index: 29; pointer-events: none;
   background: linear-gradient(to top, rgba(242,242,247,.72) 0%, rgba(242,242,247,.38) 45%, rgba(242,242,247,0) 100%); transition: opacity .25s; }
 html.f21-sh .t13-fade { opacity: 0; }
-@media (prefers-color-scheme: dark) { html[data-theme="dark"] .t13-fade, html.dark .t13-fade { background: linear-gradient(to top, rgba(0,0,0,.9), rgba(0,0,0,.7) 38%, rgba(0,0,0,0)); } }
+
 
 /* the big +: smooth (no hard 1-pixel inner edges, which looked pixelated on the phone) */
 html body #tp > .tp-fab {
