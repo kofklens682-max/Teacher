@@ -248,11 +248,24 @@ function sheetQuick() {
     <div class="nx-list">${row('data-sheet="nxwho"', 'Wallet', '#34C759', 'Pay', 'Mark a payment')}${row('data-sheet="nxadd"', 'UserPlus', '#007AFF', 'Add a student', 'To a group, or one to one')}${row('data-sheet="group"', 'Users', '#5856D6', 'New group', '')}</div>
     <div class="nx-list">${row('data-sheet="nxless" data-kind="cancel"', 'CalendarX2', '#FF3B30', 'Cancel a lesson', 'The plan waits')}${row('data-sheet="nxless" data-kind="move"', 'Clock', '#FF9500', 'Move a lesson', 'Another day')}${row('data-sheet="nxless" data-kind="extra"', 'Plus', '#AF52DE', 'Extra lesson', 'An added day')}${row('data-sheet="breaks"', 'Sun', '#FFCC00', 'Break or holiday', '')}</div>`;
 }
+// 14 Dec (user): + > Pay showed all students (~10 screens), paid ones mixed in. Now: a search at the top, and in each group
+// the ones who still owe come first (owe 2+ months, not paid, part paid), then paid. The search hides rows as you type (no redraw).
+const NXW_RANK = { no: 0, part: 1, paid: 2, free: 3 };
 function sheetNxWho(s) {
-  const gs = payGroups();
+  const ym = ymOf(TODAY), gs = payGroups();
   return `<div class="tp-sh-h"><button class="tp-back" data-sheet="quick">${ic('ChevronLeft')} Back</button><b>Who paid?</b><span></span></div>
-    ${gs.map((G) => `<div class="nx-sec">${esc(G.name)}</div><div class="nx-list">${G.items.map(({ g, st }) => { const s2 = nxSt(g, st, ymOf(TODAY)); return `<button class="nx-row" data-nxpay="${g.id}|${st.id}">${nxAv(st)}<span class="nx-tx"><b>${esc(st.name)}</b><small class="${s2.k}">${esc(s2.t)}</small></span>${chev()}</button>`; }).join('')}</div>`).join('')}`;
+    <label class="nx-search nxw-search">${ic('Search')}<input id="nxw-q" placeholder="Search students" autocomplete="off" enterkeyhint="search" data-noswipe></label>
+    ${gs.map((G) => { const rows = G.items.map(({ g, st }) => ({ g, st, s2: nxSt(g, st, ym) })).map((r, i) => ({ ...r, i, k: (NXW_RANK[r.s2.k] ?? 3) - (r.s2.many ? 0.5 : 0) })).sort((x, y) => x.k - y.k || x.i - y.i);
+      return `<div class="nxw-grp"><div class="nx-sec">${esc(G.name)}</div><div class="nx-list">${rows.map(({ g, st, s2 }) => `<button class="nx-row" data-nxpay="${g.id}|${st.id}" data-q="${esc(st.name.toLowerCase())}">${nxAv(st)}<span class="nx-tx"><b>${esc(st.name)}</b><small class="${s2.k}">${esc(s2.t)}</small></span>${chev()}</button>`).join('')}</div></div>`; }).join('')}
+    <p class="nx-empty nxw-none" hidden>Nobody with that name</p>`;
 }
+document.addEventListener('input', (e) => {
+  if (e.target.id !== 'nxw-q') return;
+  const q = e.target.value.trim().toLowerCase(), box = e.target.closest('.tp-sheet, .sheet, [class*=sheet]') || document;
+  let any = false;
+  box.querySelectorAll('.nxw-grp').forEach((gEl) => { let n = 0; gEl.querySelectorAll('.nx-row').forEach((r) => { const hit = !q || r.dataset.q.includes(q); r.hidden = !hit; if (hit) n++; }); gEl.hidden = !n; if (n) any = true; });
+  const none = box.querySelector('.nxw-none'); if (none) none.hidden = any;
+}, true);
 function sheetNxAdd() {
   return `<div class="tp-sh-h"><button class="tp-back" data-sheet="quick">${ic('ChevronLeft')} Back</button><b>Add a student</b><span></span></div>
     <div class="nx-list">${workGroups().map((g) => `<button class="nx-row" data-sheet="group" data-g="${g.id}"><span class="nx-tile" style="--c:${gColor(g)}">${ic('Users')}</span><span class="nx-tx"><b>${esc(g.name)}</b><small>${g.students.length} students</small></span>${chev()}</button>`).join('')}

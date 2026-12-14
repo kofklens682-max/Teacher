@@ -301,3 +301,7 @@ html .tp-push .nx-list:nth-child(n+5){animation-delay:.2s}
 .nx-hero.bump-down .nx-hcard.cur{animation:nxBumpDown .45s cubic-bezier(.32,.72,0,1)}
 @keyframes nxBumpUp{40%{transform:translateY(-14px)}}
 @keyframes nxBumpDown{40%{transform:translateY(14px)}}
+/* 14 Dec (entry trial): + > Pay search */
+.nxw-search{margin:4px 0 8px}
+.nxw-search input{flex:1;min-width:0;border:0;background:none;font-size:16px;outline:none;color:inherit}
+.nxw-grp[hidden],.nx-row[hidden]{display:none !important}
