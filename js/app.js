@@ -2,7 +2,7 @@
 /* The teacher app: Home (group tiles) · Units (the course) · Attendance ("everyone is here, tap who isn't") · Books.
    Built from the model the user approved in the Teen Course Plan page. C = the course (data/course.js), S = your data (store.js). */
 
-const VERSION_LABEL = 'Teacher 10.48';
+const VERSION_LABEL = 'Teacher 10.49';
 const GRAD = { A1: ['#34C759', '#248A3D'], A2: ['#32ADE6', '#007AFF'], B1: ['#5856D6', '#5856D6'], 'B1+': ['#5856D6', '#5856D6'], B2: ['#AF52DE', '#8944AB'], I1: ['#FF2D55', '#FF2D55'], I2: ['#FF9500', '#FF3B30'], IT: ['#FF3B30', '#D30F45'], K2: ['#FF9500', '#FF2D55'], K3: ['#00C7BE', '#0C817B'], K4: ['#32ADE6', '#0071A4'], K5: ['#AF52DE', '#8944AB'], own: ['#FF9500', '#FF9500'] };
 const TOPIC = ['#34C759', '#248A3D', '#FF9500', '#FF2D55', '#32ADE6', '#007AFF', '#5856D6', '#5856D6', '#FF9500', '#FF3B30', '#5856D6', '#5856D6', '#00C7BE', '#0C817B', '#32ADE6', '#0071A4', '#FF9500', '#FF9500'];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -341,6 +341,7 @@ function scLesson(f) {
   return `<div class="tp-pushbar"><button class="tp-back" data-pop>${ic('ChevronLeft')} Back</button><button class="tp-pill" data-sheet="lesson" data-key="${key}">${ic('Pencil')} Edit</button></div>
     <div class="tp-inner" style="${gv(L.id)}">
       <div class="tp-whead">${u.final ? `<span class="tp-tile big" style="--t1:#FF9500;--t2:#FF9500">${ic('Trophy')}</span>` : unitTile(u, f.w - 1, true)}<div><div class="tp-eyebrow">${g ? esc(g.name) + ' · ' : ''}${u.final ? '' : 'Week ' + u.n + ' · '}${dayWord(L.id)} ${l.n} · ${esc(u.title)}${whenOf(g, f.w, f.l) ? ' · ' + whenOf(g, f.w, f.l) : ''}</div><div class="tp-lt" style="font-size:26px">${esc(l.subtopic)}</div></div></div>
+      ${typeof ladBox === 'function' ? ladBox(L, u, l, g) : ''}
       ${ed.notes ? `<div class="tp-card2 note">${ic('StickyNote')}<p>${esc(ed.notes)}</p></div>` : ''}
       ${l.skill ? `<div class="tp-card2"><div class="h" style="color:#FF3B30">${ic(/^Reading/.test(l.skill) ? 'BookOpenCheck' : /^Listening/.test(l.skill) ? 'Headphones' : 'PenLine')}Skill</div><p class="big">${esc(l.skill)}</p><p class="ex">${esc(l.how)}</p><p class="sub">Source: ${esc(l.source)}</p></div>` : ''}
       ${packBlock(L, u, l)}
@@ -658,7 +659,7 @@ function sheetSettings(s) {
     <button class="tp-lrow" data-backup>${ic('Download')}<span class="tx"><b>Save a backup file</b><span>Send it to yourself in Telegram or Drive</span></span></button>
     <label class="tp-lrow">${ic('Upload')}<span class="tx"><b>Restore from a backup file</b><span>Replaces what is in the app now (a copy is kept first)</span></span><input type="file" accept=".json,application/json,text/plain" data-restore hidden></label>
     <button class="tp-lrow" data-sheet="copies">${ic('History')}<span class="tx"><b>Automatic copies</b><span>One a day for two weeks, then one a month</span></span><span class="tp-chev">${ic('ChevronRight')}</span></button>
-    <p class="tp-small">${VERSION_LABEL} · the course: Beginner to IELTS 7+</p>`;
+    <p class="tp-small">${VERSION_LABEL} · the course: Elementary + Pre-Intermediate</p>`;
 }
 function sheetCopies(s) {
   if (!s.list) { copyList().then((l) => { if (T.sheet === s) { s.list = l; draw(); } }).catch(() => { s.list = []; draw(); }); }

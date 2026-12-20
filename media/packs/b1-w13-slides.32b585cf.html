@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pre-Intermediate W13 slides · questions + so am I / neither do I</title><style>@import url("https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap");
+:root{--o:#e8833a;--pu:#a855c7;--g:#dff3e2;--pk:#fbe1e6;--bl:#e1ecfb;--t:#1c1c1e;--red:#d33;--ok:#1f8a3b}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#e9e9ee;font-family:Andika,"Comic Sans MS",system-ui,sans-serif;color:var(--t)}
+.bar{display:flex;gap:6px;padding:8px;justify-content:center;flex-wrap:wrap;font-family:system-ui;font-size:14px}
+.bar button{border:0;background:#fff;padding:7px 12px;border-radius:16px;font:inherit;cursor:pointer}.bar button.on{background:#0a84ff;color:#fff}
+.stage{display:flex;align-items:center;justify-content:center;height:calc(100% - 100px)}
+.slide{background:#fff;width:min(96vw,calc((100vh - 116px)*16/9));aspect-ratio:16/9;border-radius:10px;box-shadow:0 4px 20px #0002;padding:3% 5%;position:relative;overflow:hidden;font-size:clamp(13px,2.15vw,28px);display:flex;flex-direction:column;cursor:pointer}
+.slide h2{margin:0 0 .45em;font-size:1.45em;color:var(--o);font-weight:700}
+.o{color:var(--o)}.p{color:var(--pu)}.b{font-weight:700}.u{text-decoration:underline;text-decoration-color:var(--o);text-underline-offset:4px}
+.big{font-size:2.3em;text-align:center;margin:auto;line-height:1.2}.small{font-size:.72em;color:#666}.center{text-align:center}
+table.f{border-collapse:collapse;margin:0 auto}table.f td{padding:.12em .7em}table.f td.s{color:var(--o);font-weight:700}
+.box{outline:3px solid var(--o);border-radius:4px;padding:0 .15em}
+.band{border-radius:6px;padding:.25em .7em;margin:.2em 0}.band.g{background:var(--g)}.band.k{background:var(--pk)}.band.q{background:var(--bl)}
+.band .lab{font-size:.8em;font-weight:700;color:#555;display:block;margin-bottom:.1em}
+.w{display:inline-flex;flex-direction:column;align-items:center;margin-right:.35em;vertical-align:bottom}.w i{font-style:normal;font-size:.5em;color:var(--o);font-weight:700;line-height:1}
+.x{color:var(--red);text-decoration:line-through}.okw{color:var(--ok);font-weight:700}
+.mist{display:grid;grid-template-columns:1fr 1fr;gap:.4em 1.2em;margin-top:.3em}.mist div:nth-child(odd){color:var(--red);text-decoration:line-through}.mist div:nth-child(even){color:var(--ok);font-weight:700}
+.tl{position:relative;height:2.6em;margin:.5em 0 1.4em;border-bottom:3px solid #333}.tl span{position:absolute;bottom:-1.5em;font-size:.65em;color:var(--o);font-weight:700}
+.chk{list-style:none;padding:0;margin:.2em 0;columns:2}.chk li:before{content:"✓ ";color:var(--ok);font-weight:700}
+.note{position:absolute;right:3%;top:3%;background:#fff3cd;border:2px dashed #e0a800;border-radius:10px;padding:.1em .5em;font-size:.7em;font-weight:700}
+.try{background:#f4f4f6;border-radius:8px;padding:.15em .6em;margin:.15em 0;min-height:1.5em}
+.f{visibility:hidden}.f.on{visibility:visible;animation:fi .35s}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+table.f{visibility:visible}
+.num{position:absolute;right:2%;bottom:2%;font-size:.5em;color:#aaa;font-family:system-ui}
+.nav{display:flex;justify-content:center;gap:10px;padding:6px;font-family:system-ui;font-size:14px}.nav button{border:0;background:#fff;border-radius:16px;padding:7px 16px;font:inherit;cursor:pointer}
+.row{display:flex;gap:1.1em;align-items:flex-start;justify-content:center;flex-wrap:wrap}.row>div{text-align:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+</style>
+<style>
+.h{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}.h.on{opacity:1;transform:none}
+.parts{display:flex;gap:.4em;font-size:.6em;font-family:system-ui;margin-bottom:.6em}.parts span{padding:.15em .6em;border-radius:1em;background:#f0f0f3;color:#999}.parts span.cur{background:#e8833a;color:#fff}
+.mt{position:relative;margin:.2em auto 0;font-size:1.05em}.mt .col{position:absolute;top:0;transition:transform .7s ease,opacity .6s}
+.mt .col div{height:1.45em;line-height:1.45em;white-space:nowrap}.mt .hd{font-weight:700;font-size:.85em;color:#333}
+.mt .be div:not(.hd){color:var(--o);font-weight:700}.mt .nt div:not(.hd){color:var(--red);font-weight:700}.mt .qw div:not(.hd){color:var(--pu);font-weight:700}
+.hb{display:inline-block;padding:0 .3em;border:2.5px solid transparent;border-radius:6px;transition:border-color .5s}.hb.ring{border-radius:50%}.hb.on2{border-color:var(--o)}
+.ct{color:var(--o);font-weight:700;opacity:0;transition:opacity .6s .3s}.on3 .ct{opacity:1}
+.qm{opacity:0;transition:opacity .5s}.showq .qm{opacity:1}.showq .dot{display:none}
+.mt .sb{display:none}.mt.sw .sa{display:none}.mt.sw .sb{display:inline}
+.pd{opacity:0;transition:opacity .5s .4s}.sw .pd{opacity:1}
+.mt .col.gone{opacity:0}
+.formula{text-align:center;font-size:.95em;margin-top:.3em}.formula b{color:var(--o)}
+.done{position:absolute;left:5%;bottom:5%;color:var(--ok);font-weight:700;font-size:.8em}
+.ex{display:grid;grid-template-columns:repeat(2,1fr);gap:.35em 1.4em;margin-top:.3em}.ex div{display:flex;gap:.45em;align-items:center}.ex .ic{font-size:1.25em}
+.use{font-size:1.25em;color:var(--o);text-decoration:underline;text-underline-offset:4px;margin:0 0 .3em}
+.gap{display:inline-block;min-width:2.6em;border-bottom:2px solid #333;text-align:center}.gap .h{color:var(--o);font-weight:700}
+.rv{line-height:1.5}.rv .h{display:inline}
+.tr{font-size:.66em;color:#888}
+table.tb{border-collapse:collapse;margin:.2em auto}table.tb th{text-align:left;padding:.15em .6em;border-bottom:2px solid var(--o);font-size:.85em}table.tb td{padding:.2em .6em;border-bottom:1px solid #eee;vertical-align:top}
+.red{color:var(--red);font-weight:700}
+/* moves (question word order, So am I) */
+.mt .col.q1{transform:translateX(-4.5em)}.mt .col.q2{transform:translateX(3.3em)}.mt .col.q3{transform:translateX(-1.6em)}
+.mt .col.mI{transform:translateX(5em)}.mt .col.mI2{transform:translateX(7.1em)}
+</style></head><body>
+<div class="bar" id="bar"></div>
+<div class="stage"><div class="slide" id="s" onclick="go(1)"></div></div>
+<div class="nav"><button onclick="go(-1)">◀</button><span id="pos" style="padding-top:7px"></span><button onclick="go(1)">▶</button></div>
+<script>
+const P=n=>`<div class="parts">${['1 FORM','2 HOW TO USE','3 SO AM I · NEITHER DO I','4 CHECK'].map((p,i)=>`<span class="${i==n?'cur':''}">${p}</span>`).join('')}</div>`;
+const N=n=>`<div class="note">✍ Notes box ${n}</div>`;
+const col=(cls,left,head,cells,extra='')=>`<div class="col ${cls}" style="left:${left}em" ${extra}><div class="hd">${head}</div>${cells.map(c=>`<div>${c}</div>`).join('')}</div>`;
+const SW=(a,b)=>`<span class="sa">${a}</span><span class="sb">${b}</span>`;
+const Q=t=>`${t}<span class="dot">.</span><span class="qm">?</span>`;
+const steps=n=>Array.from({length:n},(_,k)=>k+1);
+const ans=(items,pre='g')=>items.map((x,k)=>`<div>${k+1}. ${x[0]} → <b class="o h" id="${pre}${k+1}">${x[1]}</b></div>`).join('');
+// each slide: [html, steps]; a step = list of [selector, class] to add
+const DECKS={
+"Day 1 · questions + so am I / neither do I (Murphy 41, 42, 43, 39)":[
+[`<div class="big">Questions<br><span class="o">Who saw you? · So am I.</span><div class="small">Murphy units 41, 42, 43 + 39 · Pre-Intermediate · Week 13 · Day 1</div><div class="small" style="margin-top:1em">1 Form → 2 How to use → 3 So am I · Neither do I → 4 Check</div></div>`,[]],
+
+[P(0)+N(1)+`<h2>Grammar basics: the helper verb goes first</h2><div class="mt" id="mt" style="height:${6*1.45}em;width:19em">
+${col('sb',0,'subject',[SW('You','you'),'Tom',SW('They','they'),SW('She','she'),SW('It','it')],'id="c1"')}
+${col('be',4.5,'<span class="hb ring" id="h2">helper</span>',[SW('are','Are'),SW('is','Is'),SW('have','Have'),SW('can','Can'),SW('will','Will')],'id="c2"')}
+${col('rs',8.5,'',[Q('tired'),Q('working'),Q('finished'),Q('swim'),Q('rain')],'id="c3"')}</div>
+<p class="center tr h" id="t">Русский: Ты устал? (only your voice goes up ↗) · O‘zbekcha: Charchadingmi? (+ -mi) · <b style="color:#333">English: the helper verb MOVES in front.</b></p>
+<div class="formula h" id="f"><b>helper</b> + subject + … <b>?</b> &nbsp;<span class="small">helpers: am / is / are · have / has · can · will · was / were</span></div>`,
+[[['#h2','on2']],[['#c2','q1'],['#c1','q2'],['#c3','q3']],[['#mt','showq'],['#mt','sw']],[['#t','on']],[['#f','on']]]],
+
+[P(0)+N(2)+`<h2>No helper? Use do / does / did</h2><div class="mt" id="mt" style="height:${4*1.45}em;width:18em">
+${col('be h',0,'<span class="hb ring on2">do</span>',['Do','Doe<span style="text-decoration:underline">s</span>','Di<span style="text-decoration:underline">d</span>'],'id="c0"')}
+${col('sb',3.6,'subject',[SW('You','you'),'Tom',SW('They','they')],'id="c1"')}
+${col('',7.2,'verb',['live','play<b class="o">s</b>','<b class="o">went</b>'],'id="c2"')}
+${col('h',7.2,'',['live','play','go'],'id="c2b"')}
+${col('rs',10.9,'',[Q('in Tashkent'),Q('football'),Q('home')],'id="c3"')}</div>
+<div class="formula h" id="f"><b>Do / Does / Did</b> + subject + verb (no -s, no past form) … <b>?</b></div>
+<p class="center small h" id="n">-s moves to <b class="o">does</b> (he / she / it) · the past moves to <b class="o">did</b>: went → <b class="o">did</b> … go</p>`,
+[[['#c0','on'],['#mt','sw']],[['#c2','gone'],['#c2b','on']],[['#mt','showq']],[['#f','on']],[['#n','on']]]],
+
+[P(0)+N(3)+`<h2>Question words go first</h2><div class="mt" id="mt" style="height:${6*1.45}em;width:22em">
+${col('qw h',0,'<span class="hb on2">question word</span>',['Where','What','When','How often','Why'],'id="c0"')}
+${col('be',6.3,'helper',[SW('Are','are'),SW('Is','is'),SW('Did','did'),SW('Do','do'),SW("Can't","can't")])}
+${col('sb',9.6,'subject',['you','Tom','they','you','she'])}
+${col('rs',12.5,'',['going?','cooking?','arrive?','play football?','come?'])}</div>
+<div class="formula h" id="f"><b>question word</b> + helper + subject + verb … <b>?</b></div>
+<p class="center small h" id="n">The rest is the same yes/no question: Are you going? → <b class="o">Where</b> are you going?</p>`,
+[[['#c0','on'],['#mt','sw']],[['#f','on']],[['#n','on']]]],
+
+[P(0)+N(4)+`<h2>Why isn't…? Why don't…?</h2><div class="mt" style="height:${6*1.45}em;width:23em">
+${col('qw',0,'',['Why','Why','Why','Why','Why'])}
+${col('nt h',2.8,'<span class="hb on2">n\'t</span>',["isn't","aren't","don't","didn't","can't"],'id="c1"')}
+${col('sb h',6.4,'subject',['Ali','you','you','she','we'],'id="c2"')}
+${col('rs h',8.9,'',['at school?','hungry?','eat meat?','call me?','go out?'],'id="c3"')}
+${col('h',14.6,'<span class="small">answer</span>',["Because he's ill.","I had a big lunch.","I'm a vegetarian.","She was busy.","It's raining."].map(a=>`<span class="small">${a}</span>`),'id="c4"')}</div>
+<div class="formula h" id="f"><b>Why</b> + <b style="color:var(--red)">isn't / aren't / don't / didn't / can't</b> + subject … <b>?</b></div>
+<p class="center tr h" id="t">Почему ты не ешь мясо? · Nega go‘sht yemaysan? → Why don't you eat meat?</p>`,
+[[['#c1','on']],[['#c2','on']],[['#c3','on']],[['#c4','on']],[['#f','on']],[['#t','on']]]],
+
+[P(0)+`<h2>Grammar basics: 3 kinds of questions</h2>
+<div class="band g"><span class="lab">yes / no question</span><b class="o">helper</b> + subject + … ? &nbsp; <span class="small">Is Tom working? · Do you live here?</span></div>
+<div class="band q h" id="a"><span class="lab">question word</span><b class="p">question word</b> + <b class="o">helper</b> + subject + … ? &nbsp; <span class="small">Where do you live?</span></div>
+<div class="band k h" id="b"><span class="lab">why not?</span><b class="p">Why</b> + <b style="color:var(--red)">isn't / don't …</b> + subject + … ? &nbsp; <span class="small">Why don't you eat meat?</span></div>
+<div class="done h" id="d">✓ Form: done. Let's practise.</div>`,[[['#a','on']],[['#b','on']],[['#d','on']]]],
+
+[P(0)+`<h2>Mini practice 1 · the first one together</h2>
+<div class="band g">1. Tom lives in Samarkand.</div><div class="band q h" id="a">Does Tom live in Samarkand?</div><div class="band q h" id="b">Where does Tom live?</div>
+<div class="try h" id="c">2. They are watching TV. <span class="small">(what)</span> &nbsp; 3. She can speak Korean. <span class="small">(what language)</span> &nbsp; 4. You went to Bukhara. <span class="small">(when)</span></div>
+<p class="small center h" id="d">⏸ Your turn: make a yes/no question and a question with the word in brackets.</p>`,[[['#a','on']],[['#b','on']],[['#c','on']],[['#d','on']]]],
+
+[P(0)+`<h2>Answers · let's read them together</h2>
+<div class="band g">2. They are watching TV.</div><div class="band q h" id="a1">Are they watching TV?</div><div class="band q h" id="a2">What are they watching?</div>
+<div class="band g h" id="a3">3. She can speak Korean.</div><div class="band q h" id="a4">Can she speak Korean?</div><div class="band q h" id="a5">What language can she speak?</div>
+<div class="band g h" id="a6">4. You went to Bukhara.</div><div class="band q h" id="a7">Did you go to Bukhara?</div><div class="band q h" id="a8">When did you go to Bukhara?</div>`,
+steps(8).map(n=>[['#a'+n,'on']])],
+
+[P(1)+N(5)+`<h2>How to use: Who saw you? or Who did you see?</h2>
+<div class="band g" style="font-size:1.15em"><span class="w"><small>subject</small>Ali</span> <span class="w"><small>verb</small>saw</span> <span class="w"><small>object</small>Nodira</span>.</div>
+<div class="band q h" id="a"><span class="lab">? about the SUBJECT (who did it?)</span><b class="o">Who</b> saw Nodira? → Ali. &nbsp;<span class="small">Who takes Ali's place: no did!</span></div>
+<div class="band q h" id="b"><span class="lab">? about the OBJECT (who got it?)</span><b class="o">Who</b> <b class="o">did</b> Ali <b class="o">see</b>? → Nodira. &nbsp;<span class="small">normal question: did + subject + verb</span></div>
+<p class="center tr h" id="c">Кто видел Нодиру? · Кого видел Али? &nbsp;|&nbsp; Nodirani kim ko‘rdi? · Ali kimni ko‘rdi?</p>
+<p class="center small h" id="d">Russian and Uzbek change the word (кто → кого, kim → kimni). English keeps <b>who</b>, so the <b class="o">word order</b> and <b class="o">did</b> show the difference.</p>`,
+[[['#a','on']],[['#b','on']],[['#c','on']],[['#d','on']]]],
+
+[P(1)+`<h2>How to use</h2><div class="use">#1 Who / What = the subject → no do / did</div><div class="ex">
+<div class="h" id="e1"><span class="ic">🏠</span>Who <b class="o">lives</b> in this house?</div><div class="h" id="e2"><span class="ic">💥</span>What <b class="o">happened</b>?</div>
+<div class="h" id="e3"><span class="ic">🪟</span>Who <b class="o">broke</b> the window?</div><div class="h" id="e4"><span class="ic">🍚</span>Who <b class="o">wants</b> more plov?</div>
+<div class="h" id="e5"><span class="ic">😊</span>What <b class="o">makes</b> you happy?</div><div class="h" id="e6"><span class="ic">⚽</span>Who <b class="o">scored</b> the goal?</div></div>
+<p class="center small h" id="e7">Same order as a sentence: Somebody broke the window. → <span class="okw">Who broke the window?</span> <span class="x">Who did break the window?</span></p>`,steps(7).map(n=>[['#e'+n,'on']])],
+
+[P(1)+`<h2>How to use</h2><div class="use">#2 Who / What = the object → do / does / did</div><div class="ex">
+<div class="h" id="e1"><span class="ic">🛒</span>What <b class="o">did</b> you <b class="o">buy</b> at the bazaar?</div><div class="h" id="e2"><span class="ic">👋</span>Who <b class="o">did</b> you <b class="o">see</b> at school?</div>
+<div class="h" id="e3"><span class="ic">📞</span>Who <b class="o">do</b> you <b class="o">call</b> every day?</div><div class="h" id="e4"><span class="ic">👨‍🔧</span>What <b class="o">does</b> your dad <b class="o">do</b>?</div>
+<div class="h" id="e5"><span class="ic">🎉</span>Who <b class="o">did</b> Timur <b class="o">invite</b>?</div><div class="h" id="e6"><span class="ic">🎁</span>What <b class="o">do</b> you <b class="o">want</b> for your birthday?</div></div>
+<p class="center small h" id="e7">You saw somebody. → <span class="okw">Who did you see?</span> <span class="x">Who you saw?</span></p>`,steps(7).map(n=>[['#e'+n,'on']])],
+
+[P(1)+`<h2>How to use</h2><div class="use">#3 The preposition goes to the END</div><div class="ex">
+<div class="h" id="e1"><span class="ic">🗣️</span>Who are you talking <b class="o">to</b>?</div><div class="h" id="e2"><span class="ic">👀</span>What are you looking <b class="o">at</b>?</div>
+<div class="h" id="e3"><span class="ic">🌍</span>Where are you <b class="o">from</b>?</div><div class="h" id="e4"><span class="ic">🏠</span>Who do you live <b class="o">with</b>?</div>
+<div class="h" id="e5"><span class="ic">📖</span>What is the book <b class="o">about</b>?</div><div class="h" id="e6"><span class="ic">⏳</span>What are you waiting <b class="o">for</b>?</div></div>
+<p class="center h" id="e7"><span class="tr">С кем ты живёшь? · Kim bilan yashaysan?</span> → <span class="okw">Who do you live with?</span> <span class="x">With who do you live?</span></p>`,steps(7).map(n=>[['#e'+n,'on']])],
+
+[P(1)+`<h2>How to use</h2><div class="use">#4 What … like? = describe it, please</div><div class="ex">
+<div class="h" id="e1"><span class="ic">🕌</span><span>What's Samarkand <b class="o">like</b>?<br><span class="small">— Old and beautiful.</span></span></div><div class="h" id="e2"><span class="ic">👩‍🏫</span><span>What's your new teacher <b class="o">like</b>?<br><span class="small">— Kind and funny.</span></span></div>
+<div class="h" id="e3"><span class="ic">☀️</span><span>What's the weather <b class="o">like</b> today?<br><span class="small">— Hot and sunny.</span></span></div><div class="h" id="e4"><span class="ic">🎬</span><span>What was the film <b class="o">like</b>?<br><span class="small">— Boring!</span></span></div>
+<div class="h" id="e5"><span class="ic">🏘️</span><span>What are your neighbours <b class="o">like</b>?<br><span class="small">— Very friendly.</span></span></div><div class="h" id="e6"><span class="ic">🍲</span><span>What's the food <b class="o">like</b> in Bukhara?<br><span class="small">— Delicious.</span></span></div></div>
+<p class="center small h" id="e7">like here = describe (<span class="tr">Какой? · Qanaqa?</span>) ≠ Do you like it? (<span class="tr">Нравится? · Yoqadimi?</span>)</p>`,steps(7).map(n=>[['#e'+n,'on']])],
+
+[P(1)+`<h2>Mini review · how to use</h2><div class="formula">Who saw you? (subject) · Who did you see? (object)</div>
+<div style="margin-top:.4em;line-height:1.6"><div class="h" id="a"><span class="o u">#1 who / what = subject</span> · no do / did · Who broke the window?</div>
+<div class="h" id="b"><span class="o u">#2 who / what = object</span> · do / does / did · What did you buy?</div>
+<div class="h" id="c"><span class="o u">#3 preposition at the end</span> · Who are you talking to?</div>
+<div class="h" id="d"><span class="o u">#4 What … like?</span> · describe · What's Samarkand like?</div></div>
+<div class="done h" id="e">✓ How to use: done. Let's practise.</div>`,['#a','#b','#c','#d','#e'].map(x=>[[x,'on']])],
+
+[P(1)+`<h2>Mini practice 2 · ask the question</h2><div class="rv" style="font-size:1.05em">
+${ans([['Somebody phoned me. <span class="small">(together)</span>','Who phoned you?'],['I phoned somebody.','Who did you phone?'],['Something happened.','What happened?'],['Aziz is looking at something.','What is Aziz looking at?'],['I live with somebody.','Who do you live with?'],['Tell me about your town.','What is your town like?']])}</div>
+<p class="small center">⏸ Number 1 together, then you. Tap to check.</p>`,steps(6).map(n=>[['#g'+n,'on']])],
+
+[P(2)+N(6)+`<h2>Agree with someone: too / either</h2><table class="tb" style="font-size:1.05em">
+<tr><th>A says</th><th>You agree</th></tr>
+<tr><td><span class="okw">+</span> I'm hungry.</td><td class="h" id="a1">I'm hungry <b class="o">too</b>.</td></tr>
+<tr><td><span class="okw">+</span> I like plov.</td><td class="h" id="a2">I like plov <b class="o">too</b>.</td></tr>
+<tr><td><span class="red">−</span> I'm not tired.</td><td class="h" id="a3">I'm not tired <b class="red">either</b>.</td></tr>
+<tr><td><span class="red">−</span> I don't like fish.</td><td class="h" id="a4">I don't like fish <b class="red">either</b>.</td></tr></table>
+<div class="formula h" id="f">+ … <b>too</b> &nbsp;·&nbsp; − … <b style="color:var(--red)">either</b> &nbsp;<span class="x">I'm not tired too.</span></div>
+<p class="center tr h" id="t">too / either = тоже · ham &nbsp;|&nbsp; short and friendly: Me too. · Me neither.</p>`,
+[[['#a1','on']],[['#a2','on']],[['#a3','on']],[['#a4','on']],[['#f','on']],[['#t','on']]]],
+
+[P(2)+N(7)+`<h2>So am I · So do I</h2><div class="mt" id="mt" style="height:${6*1.45}em;width:19em">
+${col('',0,'A says',["I'<b class=\"o\">m</b> tired.",'I <b class="o">like</b> tea.','I <b class="o">went</b> to Chorsu.','I <b class="o">can</b> swim.',"I'<b class=\"o\">ve</b> got a cat."])}
+${col('',12,'You agree',[])}
+${col('',12,'',['I','I','I','I','I'].map(x=>x+'<span class="pd">.</span>'),'id="cI"')}
+${col('be',14,'',['am','do','did','can','have'])}
+${col('',17,'',['too.','too.','too.','too.','too.'],'id="ctoo"')}
+${col('h',12,'',['So','So','So','So','So'],'id="cso"')}</div>
+<div class="formula h" id="f"><b>So</b> + helper + <b>I</b> &nbsp;<span class="small">the same helper as A: 'm → am · like → do · went → did</span></div>
+<p class="center tr h" id="t">So am I. = Я тоже. · Men ham.</p>`,
+[[['#ctoo','gone'],['#cI','mI'],['#mt','sw']],[['#cso','on']],[['#f','on']],[['#t','on']]]],
+
+[P(2)+N(8)+`<h2>Neither am I · Neither do I</h2><div class="mt" id="mt" style="height:${6*1.45}em;width:21em">
+${col('',0,'A says',["I'm <b class=\"red\">not</b> hungry.",'I <b class="red">don\'t</b> like fish.','I <b class="red">didn\'t</b> go out.','I <b class="red">can\'t</b> swim.','I <b class="red">haven\'t</b> got a car.'])}
+${col('',12,'You agree',[])}
+${col('',12,'',['I','I','I','I','I'].map(x=>x+'<span class="pd">.</span>'),'id="cI"')}
+${col('nt',12.6,'',['<span style="margin-left:-.3em">\'m not</span>',"don't","didn't","can't","haven't"],'id="cneg"')}
+${col('',16.9,'',['either.','either.','either.','either.','either.'],'id="ceither"')}
+${col('h',12,'',['Neither','Neither','Neither','Neither','Neither'],'id="cnei"')}
+${col('be h',16.2,'',['am','do','did','can','have'],'id="cpos"')}</div>
+<div class="formula h" id="f"><b>Neither</b> + helper + <b>I</b> &nbsp;<span class="small">the helper is positive: Neither <b>am</b> I. <span class="x">Neither am not I.</span></span></div>
+<p class="center tr h" id="t">Neither am I. = Я тоже нет. · Men ham.</p>`,
+[[['#ceither','gone'],['#cneg','gone'],['#cI','mI2'],['#mt','sw']],[['#cnei','on'],['#cpos','on']],[['#f','on']],[['#t','on']]]],
+
+[P(2)+`<h2>How to use: agree in a conversation</h2><div class="ex">
+<div class="h" id="e1"><span class="ic">⚽</span><span>I love football. — <b class="o">So do I.</b></span></div><div class="h" id="e2"><span class="ic">😴</span><span>I'm not sleepy. — <b class="o">Neither am I.</b></span></div>
+<div class="h" id="e3"><span class="ic">🏠</span><span>I was at home yesterday. — <b class="o">So was I.</b></span></div><div class="h" id="e4"><span class="ic">🚗</span><span>I haven't got a car. — <b class="o">Neither have I.</b></span></div>
+<div class="h" id="e5"><span class="ic">🗣️</span><span>I can speak Russian. — <b class="o">So can I.</b></span></div><div class="h" id="e6"><span class="ic">🌙</span><span>I didn't sleep well. — <b class="o">Neither did I.</b></span></div></div>
+<p class="center small h" id="e7">Friendly and short: <b>Me too.</b> / <b>Me neither.</b> · Not true for you? <b>Oh, I'm not!</b> / <b>Really? I do!</b></p>`,steps(7).map(n=>[['#e'+n,'on']])],
+
+[P(2)+`<h2>Mini practice 3 · I say it, you agree</h2><div class="rv" style="font-size:1.05em">
+${ans([['I like tea. <span class="small">(together)</span>','So do I.'],["I'm not tired.",'Neither am I.'],['I went to bed late.','So did I.'],["I can't cook plov.",'Neither can I.'],["I've got a brother.",'So have I.'],["I don't like rainy days.",'Neither do I.']])}</div>
+<p class="small center">Not true for you? Say it: <b>I don't!</b> / <b>I am!</b> Then you say 3 sentences about you, and I agree.</p>`,steps(6).map(n=>[['#g'+n,'on']])],
+
+[P(3)+N(9)+`<h2>🚨 Common mistakes</h2><div style="font-size:1.05em;line-height:1.45">
+${[['Where you live?','Where do you live?'],['Who did break the window?','Who broke the window?'],['Who you saw?','Who did you see?'],['To who are you talking?','Who are you talking to?'],['How is Samarkand like?','What is Samarkand like?'],["I'm not hungry too.","I'm not hungry either."],['Neither I am.','Neither am I.']].map((m,i)=>`<div class="h" id="m${i+1}"><span class="x">${m[0]}</span> → <span class="okw h" id="k${i+1}">${m[1]}</span></div>`).join('')}</div>`,
+steps(7).flatMap(n=>[[['#m'+n,'on']],[['#k'+n,'on']]])],
+
+[P(3)+N(10)+`<h2>MINI REVIEW · copy this into your notes</h2><div class="cols" style="font-size:.9em;line-height:1.45">
+<div><b>FORM</b><br>yes/no: <b class="o">helper</b> + subject … ? <span class="small">Is she…? Can you…?</span><br>no helper: <b class="o">do / does / did</b> + subject + verb?<br>question word + helper + subject … ?<br>Why <b style="color:var(--red)">isn't</b> …? Why <b style="color:var(--red)">don't</b> you …?<br><b>HOW TO USE</b><br>Who <b class="o">saw</b> you? (subject, no did)<br>Who <b class="o">did</b> you see? (object)</div>
+<div>Who are you talking <b class="o">to</b>?<br>What's Samarkand <b class="o">like</b>?<br><b>AGREE</b><br>+ I'm hungry <b class="o">too</b>. / <b class="o">So am I.</b><br>− I'm not tired <b style="color:var(--red)">either</b>. / <b class="o">Neither am I.</b><br>So / Neither + helper + I<br>Me too. · Me neither.</div></div>`,[]]],
+
+"Day 1 · quick quiz: to buy / get / go (Week 12)":[
+[`<h2>Quick quiz · Week 12: to buy… · get · go</h2><div class="rv" style="font-size:1.1em;line-height:1.65">
+${ans([['I went to the bazaar ____ some melons. <span class="small">(buy)</span>','to buy'],['We went to the café ____ a coffee. <span class="small">(for / to)</span>','for'],["It's six o'clock in winter. It's getting ____.",'dark'],['What time did you ____ home last night?','get'],["Let's go ____ on Sunday! <span class=\"small\">(swim)</span>",'swimming'],['We went ____ holiday to Khiva in May.','on']],'q')}</div>
+<p class="small center">Say the answer first, then tap. Score: ___ / 6</p>`,steps(6).map(n=>[['#q'+n,'on']])]],
+
+"Day 1 · mini grammar: negatives (Murphy 40)":[
+[N(11)+`<h2>Mini grammar · make it negative</h2>
+<p class="center" style="margin:.1em 0 .2em">Put <b class="red">n't</b> (not) after the <b class="o">helper</b>. No helper? → <b class="o">don't / doesn't / didn't</b> + verb.</p>
+<div class="mt" style="height:${8*1.45}em;width:20em">
+${col('be',0,'helper',['is','are','have','can','will','do','does','did'])}
+${col('nt h',3.5,'<span class="hb on2">+ n\'t</span>',["isn't","aren't","haven't","can't","won't !","don't","doesn't","didn't"],'id="c2"')}
+${col('h',8.2,'example',["It isn't cold.","We aren't ready.","I haven't got a car.","She can't drive.","It won't rain.","I don't eat meat.","He doesn't play chess.","We didn't go out."],'id="c3"')}</div>
+<p class="center tr h" id="t">не · -ma &nbsp;|&nbsp; will not → <b style="color:var(--red)">won't</b> · am not → I'm not <span class="x">I amn't</span></p>`,[[['#c2','on']],[['#c3','on']],[['#t','on']]]],
+[`<h2>Mini practice · make it negative</h2><div class="rv" style="font-size:1.1em;line-height:1.7">
+${ans([["I've got a bike.","I haven't got a bike."],['She plays tennis.',"She doesn't play tennis."],['We went out.',"We didn't go out."],['It will rain.',"It won't rain."],["They're at home.","They aren't at home."],['He can drive.',"He can't drive."]])}</div>`,steps(6).map(n=>[['#g'+n,'on']])]],
+
+"Day 2 · mini grammar: What / Which / How (Murphy 44)":[
+[N(12)+`<h2>Mini grammar · What or Which?</h2><table class="tb" style="font-size:.95em">
+<tr><th></th><th class="h k2">when?</th><th class="h k3">examples</th><th class="h k4"><span class="tr">русский · o‘zbekcha</span></th></tr>
+<tr><td><b class="o">What</b></td><td class="h k2">many possible answers</td><td class="h k3">What colour is your phone?<br>What music do you like?</td><td class="h k4 tr">что / какой · nima / qanday</td></tr>
+<tr><td><b class="o">Which</b></td><td class="h k2">a small choice:<br>you can see them / you know them</td><td class="h k3">Which bag is yours, the red one or the black one?<br>Which bus goes to Chorsu, 51 or 67?</td><td class="h k4 tr">какой (из них) · qaysi</td></tr></table>
+<p class="center small h k5">Which one? · Which ones? &nbsp; <span class="x">Which is your favourite colour?</span> → <span class="okw">What is your favourite colour?</span> (many colours)</p>`,[[['.k2','on']],[['.k3','on']],[['.k4','on']],[['.k5','on']]]],
+[`<h2>Mini grammar · How + adjective</h2><div class="mt" style="height:${8*1.45}em;width:28em;font-size:.95em">
+${col('qw',0,'',['How','How','How','How','How','How','How'])}
+${col('be h',2.6,'<span class="hb on2">+ adjective</span>',['old','tall','far','long','often','much','many'],'id="c2"')}
+${col('h',6.2,'',['is your grandmother?','are you?','is Samarkand from Tashkent?','is the film?','do you play football?','is this melon?','brothers have you got?'],'id="c3"')}
+${col('h',20.4,'<span class="small">answer</span>',["She's 75.","I'm one metre seventy.",'About 300 kilometres.','Two hours.','Twice a week.','20,000 sum.','Two.'].map(a=>`<span class="small">${a}</span>`),'id="c4"')}</div>`,[[['#c2','on']],[['#c3','on']],[['#c4','on']]]],
+[`<h2>Mini practice · What, Which or How?</h2><div style="columns:2;font-size:1.05em;line-height:1.75">
+${[['old is your grandmother?','How'],['is your favourite subject?','What'],['is bigger, Tashkent or Bukhara?','Which'],['far is your school?','How'],['time is it?','What'],['way is the metro, left or right?','Which']].map((w,i)=>`<div>${i+1}. <span class="gap"><span class="h" id="g${i+1}">${w[1]}</span></span> ${w[0]}</div>`).join('')}</div>`,steps(6).map(n=>[['#g'+n,'on']])]]};
+let dk=Object.keys(DECKS)[0],i=0,step=0;
+const bar=document.getElementById('bar');bar.innerHTML=Object.keys(DECKS).map(k=>`<button>${k}</button>`).join('');
+[...bar.children].forEach((b,n)=>b.onclick=e=>{e.stopPropagation();dk=Object.keys(DECKS)[n];i=0;show()});
+const q=new URLSearchParams(location.search).get('d');if(q!==null&&Object.keys(DECKS)[q])dk=Object.keys(DECKS)[q];
+function apply(n){const st=DECKS[dk][i][1][n];st.forEach(([sel,c])=>document.querySelectorAll('#s '+sel).forEach(e=>e.classList.add(c)))}
+function show(){step=0;const L=DECKS[dk];document.getElementById('s').innerHTML=L[i][0]+`<div class="num">${i+1}/${L.length}</div>`;document.getElementById('pos').textContent=`${i+1} / ${L.length}`;[...bar.children].forEach((b,n)=>b.classList.toggle('on',Object.keys(DECKS)[n]==dk))}
+function go(d){const S=DECKS[dk][i][1];if(d>0&&step<S.length){apply(step++);return}const ni=Math.max(0,Math.min(DECKS[dk].length-1,i+d));if(ni==i)return;i=ni;show();if(d<0){while(step<DECKS[dk][i][1].length)apply(step++)}}
+document.onkeydown=e=>{if(e.key=='ArrowRight'||e.key==' ')go(1);if(e.key=='ArrowLeft')go(-1)};show();
+</script><script id="autofit">(function(){const o=show;
+function space(s){s.querySelectorAll('.mt').forEach(mt=>{const fs=parseFloat(getComputedStyle(mt).fontSize);const cols=[...mt.querySelectorAll(':scope>.col')].sort((a,b)=>a.offsetLeft-b.offsetLeft);let shift=0;
+for(let k=1;k<cols.length;k++){const p=cols[k-1],c=cols[k];if(c.offsetLeft===p.offsetLeft)continue;const need=p.offsetLeft+p.scrollWidth+fs*0.7;const cur=c.offsetLeft+shift;if(cur<need)shift+=need-cur;if(shift>0)c.style.left=(c.offsetLeft+shift)/fs+'em'}
+const last=cols[cols.length-1];if(last){const w=(last.offsetLeft+last.scrollWidth)/fs+0.5;if(w*fs>mt.offsetWidth)mt.style.width=w+'em'}})}
+show=function(){o();const s=document.getElementById("s");s.style.fontSize="";let mv=false;try{mv=DECKS[dk][i][1].some(st=>st.some(x=>!/^(on|on2|on3|showq)$/.test(x[1])))}catch(e){}if(!mv)space(s);let f=parseFloat(getComputedStyle(s).fontSize),n=0;while((s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)&&n++<16){f*=0.94;s.style.fontSize=f+"px"}};show()})()</script></body></html>

@@ -42,12 +42,13 @@
       else { const m = (today ? 0 : Math.round((d - day0()) / 6e4)) + s - nowMin(); if (m > 0) pill = `<span class="h3-pill">in ${m < 60 ? m + ' min' : m < 48 * 60 ? Math.round(m / 60) + ' h' : Math.round(m / 1440) + ' days'}</span>`; }
       const topic = les ? clean(les.subtopic) : '', book = LVNAME(g.lvl) || '';
       const line2 = t ? `Week ${t.w} · ${dayWord(g.lvl)} ${t.l}${book ? ' · ' + esc(book) : ''}` : esc(book);
+      const ladL = t && lv(g.lvl) && lv(g.lvl).lad ? ((weekOf(g.lvl, t.w) || {}).lessons || [])[t.l - 1] : null; const line2b = ladL && ladL.pages ? line2 + ' · ' + esc(ladL.pages) : line2;
       const open = past && t && planned(g.lvl) ? `data-push="lesson" data-lvl="${g.lvl}" data-w="${t.w}" data-l="${t.l}" data-g="${g.id}"` : openLessonAttr(g);
       const name = g.solo ? g.students[0].name + ' · Individual' : g.name;
       return `<button class="nx-hcard h3${done ? ' done' : ''}${past ? ' past' : ''}${k === cur ? ' cur' : ''}" data-hk="${k}" style="--c:${gColor(g)};--off:${k - cur}" ${open}>
         <span class="h3-top"><span class="h3-when">${ic('Clock')}${when} · ${hhmm(s)}–${hhmm(e)}</span>${pill}</span>
         <b class="h3-name">${esc(name)}</b>
-        <span class="h3-les"><span class="h3-ico">${ic(done ? 'Check' : kindIcon(topic || book))}</span><span class="h3-tx"><b>${esc(topic || (t ? 'Week ' + t.w + ' · ' + dayWord(g.lvl) + ' ' + t.l : 'Open the register'))}</b><small>${topic ? line2 : esc(book)}</small></span><span class="h3-go">${ic('ChevronRight')}</span></span>
+        <span class="h3-les"><span class="h3-ico">${ic(done ? 'Check' : kindIcon(topic || book))}</span><span class="h3-tx"><b>${esc(topic || (t ? 'Week ' + t.w + ' · ' + dayWord(g.lvl) + ' ' + t.l : 'Open the register'))}</b><small>${topic ? line2b : esc(book)}</small></span><span class="h3-go">${ic('ChevronRight')}</span></span>
       </button>`;
     } catch (err) { return _card.apply(this, arguments); }
   };

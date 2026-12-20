@@ -2,7 +2,7 @@
 /* 8 Nov PREVIEW: ONE place decides a week's picture, used everywhere (Units list, the week screen, the lesson screen).
    Gemini icons live in media/wk/<level>-<week>.png; FFWK lists which exist. Weeks without one fall back to an emoji.
    Also: the bright Home colors for every level (consistent with Home). Loaded last. */
-const FFWK = { k3: 15, ru: 22, k2: 8, k4: 14, k5: 18, a1: 9, a2: 12, b1: 16, b1p: 13, b2: 13, i1: 13, i2: 13, it: 13 }; // level -> number of Gemini icons made (weeks 1..n)
+const FFWK = { k3: 15, ru: 22, k2: 8, k4: 14, k5: 18 }; // level -> number of Gemini icons made (weeks 1..n)
 const ffLvKey = (id) => String(id).toLowerCase().replace('+', 'p');
 function ffWeekIcon(lvlId, n, big) {
   const k = ffLvKey(lvlId);
