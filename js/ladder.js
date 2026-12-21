@@ -1,82 +1,221 @@
 'use strict';
-/* 21 Dec 2026: the Ladder course (Elementary A2 + Pre-Intermediate B1, made by drafts\Ladder\to_app.js).
-   - Lesson files: Lesson plan (week page opened on today's tab) · Slides · Notes sheet · Homework, + the Fable Cottage cartoon link.
-   - The yellow box at the top of a lesson: what we cover today + the pages, and anything left from the last lesson.
-   - After-lesson report: when a lesson is marked taught, a sheet asks done / part / not done for each item;
-     anything not done (or only part done) is carried to that group's / student's next lesson (the fixed course itself does not change). */
-// 21 Dec (user): only Slides (this day's own decks) + Notes sheet (PDF) per day; no lesson plan, no homework file
+/* The Ladder course (Elementary A2 + Pre-Intermediate B1, made by drafts\Ladder\to_app.js).
+   21 Dec 2026 (user, after the phone test):
+   - Each group / student has its OWN course next to the official one. Grammar (Murphy) follows the week; the READING texts and the
+     EEW units are a list each group moves through at its own pace (S.prog[group] = { rd: next text, ew: next EEW unit }).
+     A strong new student put on week 7 still starts the reading day with the FIRST texts.
+   - The lesson report: one short line per thing (tap or swipe: done / not done), "Texts read" with − / + (read 2 extra, 1 or none).
+     It is a real sheet, so the phone's Back closes it. Marking a lesson taught saves the plan as done at once (so the next lesson
+     already moves on), then the report opens to correct it.
+   - A lesson that is no longer taught (undo, stay on this lesson) gives its texts back by itself (ladSync).
+   - Your classes show only this week + the next 2. */
+// Only Slides (this day's own decks) + Notes sheet (PDF) per day
 PK_KINDS.unshift(['sl', 'Slides', 'Only today · tap or → for the next step'], ['nn', 'Notes sheet', 'PDF · A4 · the student fills it in']);
 const ladOn = (L) => !!(L && L.lad);
-const LAD_ST = [['done', 'Done', '#34C759'], ['part', 'Part', '#FF9500'], ['not', 'Not done', '#FF3B30']];
-const ladCarry = (g) => (g && S.carry && S.carry[g.id]) || [];
+const ladCarry = (g) => ((g && S.carry && S.carry[g.id]) || []).filter((c) => !c.st); // c.st = an old 10.49/10.50 line ("Slides: …"), not shown
+const LAD_RC = { 'L&L': '#30A46C', 'F&F': '#F76B15', 'T&N': '#8E4EC6' }, LAD_EW = '#0A84FF';
+const ladIsText = (r) => !!LAD_RC[r[0]], ladIsEew = (r) => /^EEW/.test(r[0]);
+// a group that changes level starts that level's texts from the beginning
+function ladProg(g) { if (!S.prog || typeof S.prog !== 'object') S.prog = {}; const p = S.prog[g.id]; if (!p || typeof p !== 'object' || (p.lvl && p.lvl !== g.lvl)) S.prog[g.id] = { rd: 0, ew: 0, lvl: g.lvl }; else p.lvl = g.lvl; return S.prog[g.id]; }
+const ladSeq = (L) => L._seq || (L._seq = L.units.flatMap((u) => u.lessons.map((l) => ({ w: u.n, l: l.n, les: l }))));
+const ladIdx = (L, w, l) => ladSeq(L).findIndex((x) => x.w === w && x.l === l);
+const ladRecs = (g) => { S.lrep = S.lrep || {}; return (S.lrep[g.id] = S.lrep[g.id] || {}); };
+// a lesson whose "taught" was taken back (undo) gives its texts / units back. Moving a student back a few weeks does NOT:
+// the texts they really read stay read.
+function ladSync(g) {
+  const L = lv(g.lvl); if (!ladOn(L)) return; const R = ladRecs(g), p = ladProg(g), tg = S.taught[g.id] || {}; let ch = false;
+  for (const k of Object.keys(R)) { const r = R[k]; if (!r.k || tg[r.k] || r.lvl && r.lvl !== g.lvl) continue;
+    p.rd = Math.max(0, p.rd - (r.rd || 0)); p.ew = Math.max(0, p.ew - (r.ew || 0)); delete R[k]; ch = true;
+    const [w, n] = k.split('-'); if (S.carry && S.carry[g.id]) S.carry[g.id] = S.carry[g.id].filter((c) => c.from !== `W${w} D${n}`); }
+  if (ch) save();
+}
+const ladTextRow = (t) => [t[0], LAD_RC[t[0]] || '#30A46C', `${t[1]} · ${t[2]}`, `p.${t[3]}–${t[4]}`];
+const ladEewRow = (e) => ['EEW 1', LAD_EW, `Unit ${e[0]}`, `p.${e[1]}–${e[2]}`];
+// the rows of "Today's pages" for this group: grammar from the week, texts + EEW from where THIS group really is
+function ladRows(L, u, l, g) {
+  if (!ladOn(L) || !l.bk) return [];
+  if (!g || !L.rd) return l.bk;
+  ladSync(g);
+  const rec = ladRecs(g)[`${u.n}-${l.n}`], i = ladIdx(L, u.n, l.n), now = ladIdx(L, g.week, g.les);
+  if (rec && rec.rows) return rec.rows;
+  if (i < now || now < 0) return l.bk; // an old lesson with no report: the course as planned
+  let rd = ladProg(g).rd, ew = ladProg(g).ew; const seq = ladSeq(L);
+  for (let k = now; k < i; k++) { rd += seq[k].les.rdN || 0; ew += seq[k].les.ewN || 0; }
+  const keep = l.bk.filter((r) => !ladIsText(r) && !ladIsEew(r)), texts = L.rd.slice(rd, rd + (l.rdN || 0)).map(ladTextRow);
+  const eew = l.ewN ? (L.ew[ew] ? [ladEewRow(L.ew[ew])] : [['EEW 1', LAD_EW, 'Book finished', '']]) : [];
+  const done = l.rdN && !texts.length ? [['Texts', '#30A46C', 'All texts are read 🎉', '']] : [];
+  return [...texts, ...done, ...eew, ...keep];
+}
+// the rows of lesson index i as if the group were still on lesson index i0 (used right after a double lesson moved it on)
+function ladRowsAt(L, u, l, g, i0, i) {
+  let rd = ladProg(g).rd, ew = ladProg(g).ew; const seq = ladSeq(L);
+  const keep = l.bk.filter((r) => !ladIsText(r) && !ladIsEew(r)), texts = L.rd.slice(rd, rd + (l.rdN || 0)).map(ladTextRow);
+  return [...texts, ...(l.ewN && L.ew[ew] ? [ladEewRow(L.ew[ew])] : []), ...keep];
+}
+// one short line from the rows: "L&L 1–3 · p.6–11", "Murphy 13, 35 · mini 61", "EEW 7 · p.43–48 · L&L 4 · p.12–13"
+function ladPagesOf(rows) {
+  const t = rows.filter(ladIsText), m = rows.filter((r) => r[0] === 'Murphy'), mi = rows.filter((r) => r[0] === 'Mini'), e = rows.filter(ladIsEew).filter((r) => r[3]);
+  const num = (r) => r[2].split(' · ')[0], unit = (r) => r[3].replace('Unit ', '');
+  const txt = t.length ? `${t[0][0]} ${num(t[0])}${t.length > 1 ? '–' + num(t[t.length - 1]) : ''} · p.${t[0][3].split('–')[0].slice(2)}–${t[t.length - 1][3].split('–')[1]}` : '';
+  return [m.length ? `Murphy ${m.map(unit).join(', ')}` : '', e.length ? `EEW ${e[0][2].replace('Unit ', '')} · ${e[0][3]}` : '', txt, mi.length ? `mini ${mi.map(unit).join(', ')}` : ''].filter(Boolean).join(' · ') || rows.map((r) => r[2]).join(' · ');
+}
+const ladPages = (L, u, l, g) => (ladOn(L) ? ladPagesOf(ladRows(L, u, l, g)) : l.pages || '');
+// Day 2 "Reading · L&L 1–3", Day 3 "Words · EEW unit 1" for THIS group
+function ladSub(L, u, l, g) {
+  if (!ladOn(L) || !g || l.n === 1) return l.subtopic; const rows = ladRows(L, u, l, g), t = rows.filter(ladIsText), e = rows.filter(ladIsEew);
+  if (l.n === 2) return t.length ? `Reading · ${t[0][0]} ${t[0][2].split(' · ')[0]}${t.length > 1 ? '–' + t[t.length - 1][2].split(' · ')[0] : ''}` : 'Reading';
+  return e.length && e[0][3] ? `Words · EEW ${e[0][2].toLowerCase()}` : 'Words';
+}
 
-// the yellow box: today's pages, one row per book (21 Dec: short, the pages big on the right)
+// the yellow box
 function ladBox(L, u, l, g) {
   if (!ladOn(L) || !l.bk) return '';
-  const left = ladCarry(g);
+  const rows = ladRows(L, u, l, g), left = ladCarry(g);
   return `<div class="lad-box"><div class="lad-k">${ic('BookOpen')}Today's pages</div>`
-    + l.bk.map(([b, c, t, p]) => `<div class="lad-r"><span class="lad-b" style="--c:${c}">${esc(b)}</span><span class="lad-t">${esc(t)}</span>${p ? `<b class="lad-pg">${esc(p)}</b>` : ''}</div>`).join('')
-    + (left.length ? `<div class="lad-left"><b>${ic('RotateCcw')}Left from last lesson</b>${left.map((c) => `<span>${esc(c.t)}${c.st === 'part' ? ' (part)' : ''} · ${esc(c.from)}</span>`).join('')}</div>` : '')
-    + (g ? `<button class="lad-rep" data-ladrep="${g.id}|${u.n}|${l.n}">${ic('ClipboardCheck')}Lesson report</button>` : '') + '</div>';
+    + rows.map(([b, c, t, p]) => `<div class="lad-r"><span class="lad-b" style="--c:${c}">${esc(b)}</span><span class="lad-t">${esc(t)}</span>${p ? `<b class="lad-pg">${esc(p)}</b>` : ''}</div>`).join('')
+    + (left.length ? `<div class="lad-left"><b>${ic('RotateCcw')}Not done last time</b>${left.map((c) => `<span>${esc(c.t)}</span>`).join('')}</div>` : '')
+    + (g ? `<div class="lad-acts"><button class="lad-rep" data-ladrep="${g.id}|${u.n}|${l.n}">${ic('ClipboardCheck')}Lesson report</button><button class="lad-rep" data-ladprog="${g.id}">${ic('BookOpen')}Reading progress</button></div>` : '') + '</div>';
 }
 
-// the report sheet
-function ladReport(gid, w, n, k) {
-  const g = gById(gid); if (!g) return;
-  const L = lv(g.lvl), u = weekOf(g.lvl, w), l = u && u.lessons[n - 1]; if (!ladOn(L) || !l) return;
-  k = k || TODAY;
-  const old = ((S.lrep || {})[g.id] || {})[`${w}-${n}`] || {};
-  const items = [...ladCarry(g).filter((c) => c.from !== `W${w} L${n}`).map((c) => ({ t: c.t, from: c.from })), ...(l.items || []).map((t) => ({ t, from: `W${w} L${n}` }))];
-  const el = document.createElement('div'); el.className = 'lad-sheet';
-  el.innerHTML = `<div class="lad-card"><div class="lad-h">Lesson report<small>${esc(g.name)} · Week ${w} · Lesson ${n}</small></div><p class="lad-s">What did you really cover? Anything not done moves to the next lesson for ${esc(g.name)} only.</p>`
-    + items.map((it, i) => `<div class="lad-row"><span>${esc(it.t)}${it.from !== `W${w} L${n}` ? `<small>from ${esc(it.from)}</small>` : ''}</span><div class="lad-seg" data-i="${i}">${LAD_ST.map(([v, t]) => `<button data-v="${v}" class="${(old.items || {})[it.t] === v || (!(old.items || {})[it.t] && v === 'done') ? 'on' : ''}">${t}</button>`).join('')}</div></div>`).join('')
-    + `<div class="lad-btns"><button class="lad-cancel">Later</button><button class="lad-save">Save report</button></div></div>`;
-  document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('in'));
-  const close = () => { el.classList.remove('in'); setTimeout(() => el.remove(), 250); };
-  el.addEventListener('click', (e) => {
-    const b = e.target.closest('.lad-seg button'); if (b) { b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); return; }
-    if (e.target === el || e.target.closest('.lad-cancel')) return close();
-    if (e.target.closest('.lad-save')) {
-      const res = {}; const carry = [];
-      el.querySelectorAll('.lad-seg').forEach((s) => { const it = items[+s.dataset.i], v = (s.querySelector('.on') || {}).dataset.v || 'done'; res[it.t] = v; if (v !== 'done') carry.push({ t: it.t, from: it.from, st: v }); });
-      S.lrep = S.lrep || {}; (S.lrep[g.id] = S.lrep[g.id] || {})[`${w}-${n}`] = { date: k, items: res };
-      S.carry = S.carry || {}; S.carry[g.id] = carry;
-      save(); close(); toast(carry.length ? `${carry.length} item${carry.length > 1 ? 's' : ''} moved to the next lesson` : 'All done ✓'); if (typeof draw === 'function') draw();
-    }
-  });
+/* ---------- the report: a sheet ---------- */
+function ladForm(g, w, n, rows) {
+  const o0 = ladRecs(g)[`${w}-${n}`], old = o0 && o0.rows ? o0 : null; // a 10.49/10.50 report (done / part / not) is not read back
+  const items = [...ladCarry(g).filter((c) => c.from !== `W${w} D${n}`).map((c) => ({ t: c.t, old: 1 })),
+    ...rows.filter((r) => r[0] === 'Murphy' || r[0] === 'Mini').map((r) => ({ t: `${r[0] === 'Mini' ? 'Mini · ' : 'Murphy '}${r[3].replace('Unit ', 'unit ')}`, sub: r[2] }))];
+  items.forEach((it) => { it.ok = old && old.items && it.t in old.items ? !!old.items[it.t] : true; });
+  const texts = rows.filter(ladIsText), eew = rows.find((r) => ladIsEew(r) && r[3]);
+  const L = lv(g.lvl), t0 = texts[0], at = t0 ? (L.rd || []).findIndex((x) => x[0] === t0[0] && x[1] === +t0[2].split(' · ')[0]) : -1;
+  return { g: g.id, w, n, rows, items, rd: old ? old.rd || 0 : texts.length, ew: old ? !!old.ew : !!eew, hasEew: !!eew, start: old && old.start !== undefined ? old.start : at >= 0 ? at : ladProg(g).rd };
 }
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-ladrep]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const [gid, w, n] = b.dataset.ladrep.split('|'); ladReport(gid, +w, +n); }, true);
+function sheetLadRep(s) {
+  const g = gById(s.g); if (!g) return '<p class="tp-small">Not found.</p>';
+  const L = lv(g.lvl), F = s.f, name = g.solo && g.students[0] ? g.students[0].name : g.name;
+  const ck = (on) => `<i class="lr-ck${on ? ' on' : ''}">${ic('Check')}</i>`;
+  const rd = L.rd || [], from = F.start, a = rd[from], b = rd[from + F.rd - 1];
+  const range = F.rd ? `${a ? a[0] + ' ' + a[1] : ''}${F.rd > 1 && b ? '–' + b[1] : ''}` : 'none';
+  const hasTexts = F.rows.some(ladIsText) || F.rd;
+  return `<div class="tp-sh-h"><button class="tp-back" data-closesheet>Later</button><b>Day ${F.n} report</b><button class="tp-back strong" data-ladsave>Save</button></div>
+    <p class="lr-sub">${esc(name)} · Week ${F.w} · tap or swipe a line</p>
+    <div class="lr-list">
+      ${F.items.map((it, i) => `<div class="lr-t${it.ok ? ' on' : ''}" data-lrt="${i}">${ck(it.ok)}<span><b>${esc(it.t)}</b>${it.sub ? `<small>${esc(it.sub)}</small>` : it.old ? '<small>from last time</small>' : ''}</span><em>${it.ok ? 'Done' : 'Not done'}</em></div>`).join('')}
+      ${F.hasEew ? `<div class="lr-t${F.ew ? ' on' : ''}" data-lrt="ew">${ck(F.ew)}<span><b>EEW unit</b><small>${esc((F.rows.find((r) => ladIsEew(r)) || [])[2] || '')}</small></span><em>${F.ew ? 'Done' : 'Not done'}</em></div>` : ''}
+      ${hasTexts ? `<div class="lr-n"><span><b>Texts read</b><small id="lr-range">${esc(range)}</small></span><div class="lr-step"><button data-lrd="-1" aria-label="One less">−</button><b id="lr-num">${F.rd}</b><button data-lrd="1" aria-label="One more">+</button></div></div>` : ''}
+    </div>
+    <p class="lr-note">Not done moves to the next lesson. The next reading starts after the last text read.</p>`;
+}
+function ladOpenRep(gid, w, n, rows) {
+  const g = gById(gid); if (!g) return; const L = lv(g.lvl), u = weekOf(g.lvl, w), l = u && u.lessons[n - 1]; if (!ladOn(L) || !l) return;
+  openSheet({ s: 'ladrep', g: gid, f: ladForm(g, w, n, rows || ladRows(L, u, l, g)) });
+}
+function ladSave(F, quiet) {
+  const g = gById(F.g); if (!g) return; const L = lv(g.lvl), R = ladRecs(g), k = `${F.w}-${F.n}`, old = R[k], p = ladProg(g);
+  const rdMax = Math.max(0, (L.rd || []).length - F.start); F.rd = Math.max(0, Math.min(F.rd, rdMax));
+  p.rd = Math.max(0, p.rd - (old ? old.rd || 0 : 0) + F.rd); p.ew = Math.max(0, p.ew - (old && old.ew ? 1 : 0) + (F.hasEew && F.ew ? 1 : 0));
+  const rows = [...(L.rd || []).slice(F.start, F.start + F.rd).map(ladTextRow), ...F.rows.filter((r) => !ladIsText(r))];
+  R[k] = { date: iso(TODAY), k: F.k || R[k] && R[k].k, lvl: g.lvl, rows, rd: F.rd, ew: F.hasEew && F.ew ? 1 : 0, start: F.start, items: Object.fromEntries(F.items.map((it) => [it.t, it.ok])) };
+  S.carry = S.carry || {}; S.carry[g.id] = F.items.filter((it) => !it.ok).map((it) => ({ t: it.t, from: it.old ? (ladCarry(g).find((c) => c.t === it.t) || {}).from || `W${F.w} D${F.n}` : `W${F.w} D${F.n}` }));
+  save(); if (!quiet) toast(S.carry[g.id].length ? `Saved · ${S.carry[g.id].length} moved to next time` : 'Saved ✓');
+}
+SHEETS.ladrep = (s) => sheetLadRep(s);
 
-// open the report by itself when a Ladder lesson is marked taught (solo Done, register, end of lesson)
+/* ---------- reading progress: where this group starts the next text / EEW unit (a new student who read nothing, or one who read ahead) ---------- */
+SHEETS.ladprog = function (s) {
+  const g = gById(s.g); if (!g) return ''; const L = lv(g.lvl), p = ladProg(g); if (s.rd === undefined) { s.rd = p.rd; s.ew = p.ew; }
+  const t = (L.rd || [])[s.rd], e = (L.ew || [])[s.ew], name = g.solo && g.students[0] ? g.students[0].name : g.name;
+  return `<div class="tp-sh-h"><button class="tp-back" data-closesheet>Cancel</button><b>Reading progress</b><button class="tp-back strong" data-ladpsave>Save</button></div>
+    <p class="lr-sub">${esc(name)} · the next lessons start here</p>
+    <div class="lr-list">
+      <div class="lr-n"><span><b>Next text</b><small>${t ? esc(`${t[0]} ${t[1]} · ${t[2]} · p.${t[3]}`) : 'All texts are read'}</small></span><div class="lr-step"><button data-lps="rd|-1">−</button><b>${t ? t[1] : '✓'}</b><button data-lps="rd|1">+</button></div></div>
+      <div class="lr-n"><span><b>Next EEW unit</b><small>${e ? `EEW 1 · p.${e[1]}–${e[2]}` : 'Book finished'}</small></span><div class="lr-step"><button data-lps="ew|-1">−</button><b>${e ? e[0] : '✓'}</b><button data-lps="ew|1">+</button></div></div>
+    </div>
+    <div class="tp-chips2 dr-fill" style="margin-top:10px"><button data-lps="zero">From the start</button><button data-lps="plan">As the course plans it</button></div>
+    <p class="lr-note">Grammar follows the week. Texts and EEW follow what this student really did.</p>`;
+};
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-ladrep],[data-ladprog],[data-ladsave],[data-lrd],[data-lps],[data-ladpsave]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const d = b.dataset, s = T.sheet;
+  if (d.ladrep) { const [gid, w, n] = d.ladrep.split('|'); return ladOpenRep(gid, +w, +n); }
+  if (d.ladprog) return openSheet({ s: 'ladprog', g: d.ladprog });
+  if (d.ladsave !== undefined && s && s.s === 'ladrep') { ladSave(s.f); closeSheetNow(); return draw(); }
+  if (d.lrd && s && s.s === 'ladrep') { const g = gById(s.f.g), L = g && lv(g.lvl); s.f.rd = Math.max(0, Math.min((L.rd || []).length - s.f.start, s.f.rd + +d.lrd)); return draw(); }
+  if (d.lps && s && s.s === 'ladprog') { const g = gById(s.g), L = lv(g.lvl);
+    if (d.lps === 'zero') { s.rd = 0; s.ew = 0; }
+    else if (d.lps === 'plan') { const seq = ladSeq(L), i = Math.max(0, ladIdx(L, g.week, g.les)); s.rd = 0; s.ew = 0; for (let k = 0; k < i; k++) { s.rd += seq[k].les.rdN || 0; s.ew += seq[k].les.ewN || 0; } }
+    else { const [k, v] = d.lps.split('|'); const max = k === 'rd' ? (L.rd || []).length : (L.ew || []).length; s[k] = Math.max(0, Math.min(max, s[k] + +v)); }
+    return draw(); }
+  if (d.ladpsave !== undefined && s && s.s === 'ladprog') { const g = gById(s.g), p = ladProg(g); p.rd = s.rd; p.ew = s.ew; save(); closeSheetNow(); toast('Saved · the next lessons start there'); return draw(); }
+}, true);
+// a line: tap = switch, swipe right = done, swipe left = not done (no redraw, so it feels instant)
+{
+  let x0 = null, el0 = null;
+  const set = (el, on) => { const s = T.sheet; if (!s || s.s !== 'ladrep') return; const k = el.dataset.lrt;
+    if (k === 'ew') s.f.ew = on; else s.f.items[+k].ok = on;
+    el.classList.toggle('on', on); el.querySelector('.lr-ck').classList.toggle('on', on); el.querySelector('em').textContent = on ? 'Done' : 'Not done'; };
+  document.addEventListener('pointerdown', (e) => { const el = e.target.closest && e.target.closest('[data-lrt]'); x0 = el ? e.clientX : null; el0 = el; }, true);
+  document.addEventListener('pointerup', (e) => { const el = el0; el0 = null; if (!el || x0 === null) return; const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 28) set(el, dx > 0); else set(el, !el.classList.contains('on')); }, true);
+  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-lrt]')) { e.preventDefault(); e.stopPropagation(); } }, true);
+}
+
+// marking a Ladder lesson taught: save the plan as done at once (the next lesson moves on), then open the report to correct it
 (function () {
   const mt = markTaught;
   markTaught = function (g, k) {
-    const w = g.week, n = g.les, had = !!(S.taught[g.id] || {})[k];
+    const w = g.week, n = g.les, had = !!(S.taught[g.id] || {})[k], L = lv(g.lvl), u = ladOn(L) && weekOf(g.lvl, w), l = u && u.lessons[n - 1];
+    const rows = l ? ladRows(L, u, l, g) : null, i0 = l ? ladIdx(L, w, n) : -1;
     mt.apply(this, arguments);
-    if (!had && (S.taught[g.id] || {})[k] && ladOn(lv(g.lvl))) setTimeout(() => ladReport(g.id, w, n, k), 450);
+    if (had || !rows || !(S.taught[g.id] || {})[k]) return;
+    // every lesson passed now (2 on a double day) is saved as planned, so the next lesson starts after them; the report opens for the first
+    const i1 = ladIdx(L, g.week, g.les), seq = ladSeq(L);
+    for (let i = i0; i < (i1 > i0 ? i1 : i0 + 1); i++) { const x = seq[i]; if (!x || ladRecs(g)[`${x.w}-${x.l}`]) continue;
+      const ux = weekOf(g.lvl, x.w), rx = i === i0 ? rows : ladRowsAt(L, ux, x.les, g, i0, i);
+      const F = ladForm(g, x.w, x.l, rx); F.k = k; ladSave(F, true); }
+    setTimeout(() => ladOpenRep(g.id, w, n), 450);
   };
 })();
 
-(function () {
-  const st = document.createElement('style');
-  st.textContent = `.lad-box{background:linear-gradient(160deg,#FFF8DC,#FFEFB3);border-radius:20px;padding:12px 12px 10px;margin:8px 0 14px;color:#3a2f00;box-shadow:0 1px 2px #0000000f}
-.lad-k{display:flex;align-items:center;gap:6px;font:700 13px -apple-system,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#9a6b00;margin:0 4px 8px}.lad-k svg{width:15px;height:15px}
-.lad-r{display:flex;align-items:center;gap:10px;background:#ffffffd9;border-radius:14px;padding:10px 12px;margin-top:6px}
-.lad-b{flex-shrink:0;min-width:58px;text-align:center;background:var(--c);color:#fff;border-radius:8px;padding:4px 6px;font:700 12px -apple-system,system-ui,sans-serif}
-.lad-t{flex:1;min-width:0;font-size:15px;font-weight:500;color:#1c1c1e;line-height:1.25}
-.lad-pg{flex-shrink:0;font-size:17px;font-weight:700;color:#1c1c1e;white-space:nowrap}
-.lad-left{margin:10px 4px 0;padding-top:8px;border-top:1px solid #0000001a;font-size:14px;display:flex;flex-direction:column;gap:3px}.lad-left b{display:flex;align-items:center;gap:5px}.lad-left svg{width:14px;height:14px}
-.lad-rep{margin:10px 2px 0;border:0;background:#ffffffb3;border-radius:12px;padding:8px 12px;font:600 14px -apple-system,system-ui,sans-serif;color:#7a5a00;display:inline-flex;align-items:center;gap:6px}.lad-rep svg{width:16px;height:16px}
-.lad-wk .tp-lesrow2 .tx>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lad-sheet{position:fixed;inset:0;z-index:9999;background:#0006;display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}.lad-sheet.in{opacity:1}
-.lad-card{background:#fff;color:#1c1c1e;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .25s}.lad-sheet.in .lad-card{transform:none}
-.lad-h{font-size:20px;font-weight:700;display:flex;flex-direction:column}.lad-h small{font-size:14px;color:#6e6e73;font-weight:500}.lad-s{color:#6e6e73;font-size:14px;margin:6px 0 10px}
-.lad-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eee}.lad-row>span{font-size:15px;display:flex;flex-direction:column}.lad-row small{color:#FF9500;font-size:12px}
-.lad-seg{display:flex;background:#f2f2f7;border-radius:10px;padding:2px;flex-shrink:0}.lad-seg button{border:0;background:none;padding:6px 8px;border-radius:8px;font:600 13px -apple-system,system-ui,sans-serif;color:#6e6e73}
-.lad-seg button.on[data-v=done]{background:#34C759;color:#fff}.lad-seg button.on[data-v=part]{background:#FF9500;color:#fff}.lad-seg button.on[data-v=not]{background:#FF3B30;color:#fff}
-.lad-btns{display:flex;gap:10px;margin-top:14px}.lad-btns button{flex:1;border:0;border-radius:14px;padding:13px;font:600 16px -apple-system,system-ui,sans-serif}.lad-cancel{background:#f2f2f7;color:#1c1c1e}.lad-save{background:#007AFF;color:#fff}`;
-  document.head.appendChild(st);
-})();
+// the group's own pages on Home, the week screen and the class page
+{
+  // the week screen of a group: each day's pages from where the group really is
+  const _w = PUSH.week;
+  PUSH.week = function (f) {
+    const L = lv(f.lvl), g = f.g && gById(f.g); if (!ladOn(L) || !g || g.lvl !== L.id) return _w.apply(this, arguments);
+    const u = weekOf(f.lvl, f.w); if (!u) return _w.apply(this, arguments);
+    const keep = u.lessons.map((l) => l.pages); u.lessons.forEach((l) => { l.pages = ladPages(L, u, l, g); });
+    try { return _w.apply(this, arguments); } finally { u.lessons.forEach((l, i) => { l.pages = keep[i]; }); }
+  };
+  // Your classes > a class: only this week + the next 2; the day tiles say what THIS group reads
+  // (wrapped after every script has run: r30.js replaces PUSH.r30cls later in the page)
+  const wrapCls = () => { if (!PUSH.r30cls || PUSH.r30cls._lad) return;
+    const _c = PUSH.r30cls;
+    PUSH.r30cls = function (f) {
+      const g = gById(f.g), L = g && lv(g.lvl); if (!ladOn(L)) return _c.apply(this, arguments);
+      const c = curLes(g), max = Math.min(L.units.length, c.w + 2); if (f.w > max) f.w = max;
+      const u = weekOf(g.lvl, f.w || c.w), keep = u ? u.lessons.map((l) => l.subtopic) : [];
+      if (u) u.lessons.forEach((l) => { l.subtopic = ladSub(L, u, l, g); });
+      let h; try { h = _c.apply(this, arguments); } finally { if (u) u.lessons.forEach((l, i) => { l.subtopic = keep[i]; }); }
+      h = h.replace('Full lesson: plan and steps', 'Open this day');
+      // the course list of this class: weeks up to 2 ahead, each with what THIS group will read
+      if (h.includes('un-list')) {
+        const t = document.createElement('template'); t.innerHTML = h;
+        t.content.querySelectorAll('.un-row2[data-w]').forEach((r) => { const w = +r.dataset.w;
+          if (w > max) return r.remove();
+          if (w < c.w) { const sp = r.querySelector('.tx>span:not(.k):not(.un-dots)'); if (sp) sp.textContent = sp.textContent.split(' · ').filter((x) => /^Murphy|^Our/.test(x)).join(' · ') || 'Done'; return; } const uw = weekOf(g.lvl, w), sub = r.querySelector('.tx>span:not(.k):not(.un-dots)'); if (!uw || !sub) return;
+          const all = uw.lessons.flatMap((l) => ladRows(L, uw, l, g)), tx = all.filter(ladIsText), ew = all.find((x) => ladIsEew(x) && x[3]), mu = all.filter((x) => x[0] === 'Murphy');
+          sub.textContent = [mu.length ? 'Murphy ' + mu.map((x) => x[3].replace('Unit ', '')).join(', ') : '', tx.length ? `${tx[0][0]} ${tx[0][2].split(' · ')[0]}–${tx[tx.length - 1][2].split(' · ')[0]}` : '', ew ? 'EEW ' + ew[2].replace('Unit ', '') : ''].filter(Boolean).join(' · '); });
+        const list = t.content.querySelector('.un-list'); if (list && max < L.units.length) list.insertAdjacentHTML('beforeend', `<p class="lad-more">Week ${max + 1} and later appear as you go: they start where ${esc(g.solo && g.students[0] ? g.students[0].name.split(' ')[0] : g.name)} really is.</p>`);
+        const sec = t.content.querySelector('.tp-sec h4'); if (sec) sec.textContent = `Weeks 1–${max} of ${L.units.length}`;
+        const cu = weekOf(g.lvl, c.w), cl = cu && cu.lessons[c.l - 1], hs = t.content.querySelector('.hn-sub'); if (cl && hs) hs.textContent = `Next: Day ${c.l} · ${ladSub(L, cu, cl, g)}`;
+        h = t.innerHTML;
+      }
+      if ((f.w || c.w) >= max) h = h.replace(/(<button data-r30cl="\d+\|0" )((?:(?!disabled)[^>])*aria-label="Next we)/, '$1disabled $2');
+      return h;
+    };
+    PUSH.r30cls._lad = 1; };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wrapCls); else setTimeout(wrapCls, 0);
+}
 // the yellow box sits right under the title, above the lesson files (final.js moves the files up first)
 {
   const _l = PUSH.lesson;
@@ -84,3 +223,29 @@ document.addEventListener('click', (e) => { const b = e.target.closest('[data-la
     const t = document.createElement('template'); t.innerHTML = html; const box = t.content.querySelector('.lad-box'), head = t.content.querySelector('.tp-whead');
     if (box && head) head.after(box); return t.innerHTML; };
 }
+
+(function () {
+  const st = document.createElement('style');
+  st.textContent = `.lad-box{background:linear-gradient(160deg,#FFF8DC,#FFEFB3);border-radius:20px;padding:12px 12px 10px;margin:8px 0 14px;color:#3a2f00;box-shadow:0 1px 2px #0000000f}
+.lad-k{display:flex;align-items:center;gap:6px;font:700 13px -apple-system,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#9a6b00;margin:0 4px 8px}.lad-k svg{width:15px;height:15px}
+.lad-r{display:flex;align-items:center;gap:10px;background:#ffffffd9;border-radius:14px;padding:10px 12px;margin-top:6px}
+.lad-b{flex-shrink:0;min-width:58px;text-align:center;background:var(--c);color:#fff;border-radius:8px;padding:4px 6px;font:700 12px -apple-system,system-ui,sans-serif}
+.lad-t{flex:1;min-width:0;padding-right:4px;font-size:15px;font-weight:500;color:#1c1c1e;line-height:1.25}
+.lad-pg{flex-shrink:0;font-size:17px;font-weight:700;color:#1c1c1e;white-space:nowrap}
+.lad-left{margin:10px 4px 0;padding-top:8px;border-top:1px solid #0000001a;font-size:14px;display:flex;flex-direction:column;gap:3px}.lad-left b{display:flex;align-items:center;gap:5px}.lad-left svg{width:14px;height:14px}
+.lad-acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 2px 0}
+.lad-rep{border:0;background:#ffffffb3;border-radius:12px;padding:8px 12px;font:600 14px -apple-system,system-ui,sans-serif;color:#7a5a00;display:inline-flex;align-items:center;gap:6px}.lad-rep svg{width:16px;height:16px}
+.lad-wk .tp-lesrow2 .tx>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lr-sub{margin:2px 4px 12px;color:#6e6e73;font-size:14px}
+.lr-list{background:#fff;border-radius:16px;overflow:hidden}
+.lr-t,.lr-n{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #f0f0f3;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.lr-t:last-child,.lr-n:last-child{border-bottom:0}
+.lr-t>span,.lr-n>span{flex:1;min-width:0;display:flex;flex-direction:column}.lr-t b,.lr-n b{font-size:16px;font-weight:600;color:#1c1c1e}.lr-t small,.lr-n small{font-size:13px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lr-t em{font-style:normal;font-size:13px;font-weight:600;color:#FF3B30;flex-shrink:0}.lr-t.on em{color:#34C759}
+.lr-ck{width:26px;height:26px;border-radius:50%;border:2px solid #d1d1d6;display:grid;place-items:center;flex-shrink:0;transition:background .15s,border-color .15s}.lr-ck svg{width:15px;height:15px;color:#fff;opacity:0}
+.lr-ck.on{background:#34C759;border-color:#34C759}.lr-ck.on svg{opacity:1}
+.lr-step{display:flex;align-items:center;gap:4px;background:#f2f2f7;border-radius:12px;padding:3px;flex-shrink:0}.lr-step button{display:grid;place-items:center;padding:0;line-height:1;width:38px;height:34px;border:0;border-radius:9px;background:#fff;font:600 20px system-ui,sans-serif;color:#007AFF;box-shadow:0 1px 2px #0001}.lr-step b{min-width:30px;text-align:center;font-size:18px}
+.lr-note{margin:10px 4px 0;color:#8e8e93;font-size:13px}
+.lad-more{margin:8px 6px 0;color:#8e8e93;font-size:13px;text-align:center}`;
+  document.head.appendChild(st);
+})();

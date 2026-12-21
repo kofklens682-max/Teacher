@@ -40,9 +40,9 @@
       if (done) pill = `<span class="h3-pill ok"><i>${ic('Check')}</i>Taught</span>`;
       else if (now) { const m = e - nowMin(); pill = `<span class="h3-pill live"><i></i>ends in ${m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : m + ' min'}</span>`; }
       else { const m = (today ? 0 : Math.round((d - day0()) / 6e4)) + s - nowMin(); if (m > 0) pill = `<span class="h3-pill">in ${m < 60 ? m + ' min' : m < 48 * 60 ? Math.round(m / 60) + ' h' : Math.round(m / 1440) + ' days'}</span>`; }
-      const topic = les ? clean(les.subtopic) : '', book = LVNAME(g.lvl) || '';
+      const topic = les ? clean(t && lv(g.lvl) && lv(g.lvl).lad && typeof ladSub === 'function' ? ladSub(lv(g.lvl), weekOf(g.lvl, t.w), les, g) : les.subtopic) : '', book = LVNAME(g.lvl) || '';
       const line2 = t ? `Week ${t.w} · ${dayWord(g.lvl)} ${t.l}${book ? ' · ' + esc(book) : ''}` : esc(book);
-      const ladL = t && lv(g.lvl) && lv(g.lvl).lad ? ((weekOf(g.lvl, t.w) || {}).lessons || [])[t.l - 1] : null; const line2b = ladL && ladL.pages ? line2 + ' · ' + esc(ladL.pages) : line2;
+      const ladU = t && lv(g.lvl) && lv(g.lvl).lad ? weekOf(g.lvl, t.w) : null, ladL = ladU ? (ladU.lessons || [])[t.l - 1] : null; const line2b = ladL && typeof ladPages === 'function' ? line2 + ' · ' + esc(ladPages(lv(g.lvl), ladU, ladL, g)) : line2; // 21 Dec: this group's own pages
       const open = past && t && planned(g.lvl) ? `data-push="lesson" data-lvl="${g.lvl}" data-w="${t.w}" data-l="${t.l}" data-g="${g.id}"` : openLessonAttr(g);
       const name = g.solo ? g.students[0].name + ' · Individual' : g.name;
       return `<button class="nx-hcard h3${done ? ' done' : ''}${past ? ' past' : ''}${k === cur ? ' cur' : ''}" data-hk="${k}" style="--c:${gColor(g)};--off:${k - cur}" ${open}>

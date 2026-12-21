@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pre-Intermediate W11 slides · must / might / can't for guessing</title><style>@import url("https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap");
+:root{--o:#e8833a;--pu:#a855c7;--g:#dff3e2;--pk:#fbe1e6;--bl:#e1ecfb;--t:#1c1c1e;--red:#d33;--ok:#1f8a3b}
+*{box-sizing:border-box}html,body{margin:0;height:100%;height:100dvh;background:#e9e9ee;font-family:Andika,"Comic Sans MS",system-ui,sans-serif;color:var(--t)}
+body{display:flex;flex-direction:column}
+#bar{display:flex;gap:6px;padding:8px 8px 4px;justify-content:center;flex-wrap:nowrap;overflow-x:auto;font-family:system-ui,sans-serif;font-size:14px;flex-shrink:0;scrollbar-width:none}#bar::-webkit-scrollbar{display:none}#bar:empty,#bar.one{display:none}
+#bar button{border:0;background:#fff;padding:7px 14px;border-radius:16px;font:600 14px system-ui,sans-serif;cursor:pointer;white-space:nowrap;flex-shrink:0;color:#1c1c1e;box-shadow:0 1px 2px #0001}#bar button.on{background:#0a84ff;color:#fff}
+.stage{display:flex;align-items:center;justify-content:center;flex:1;min-height:0}
+.turn{display:none;text-align:center;font:500 13px system-ui,sans-serif;color:#8e8e93;padding:2px 0 0}@media (orientation:portrait) and (max-width:700px){.turn{display:block}}
+.slide{background:#fff;width:min(96vw,calc((100vh - 96px)*16/9));width:min(96vw,calc((100dvh - 96px)*16/9));aspect-ratio:16/9;border-radius:10px;box-shadow:0 4px 20px #0002;padding:3% 5%;position:relative;overflow:hidden;font-size:clamp(13px,2.15vw,28px);display:flex;flex-direction:column;cursor:pointer}
+.slide h2{margin:0 0 .45em;font-size:1.45em;color:var(--o);font-weight:700}
+.o{color:var(--o)}.p{color:var(--pu)}.b{font-weight:700}.u{text-decoration:underline;text-decoration-color:var(--o);text-underline-offset:4px}
+.big{font-size:2.3em;text-align:center;margin:auto;line-height:1.2}.small{font-size:.72em;color:#666}.center{text-align:center}
+table.f{border-collapse:collapse;margin:0 auto}table.f td{padding:.12em .7em}table.f td.s{color:var(--o);font-weight:700}
+.box{outline:3px solid var(--o);border-radius:4px;padding:0 .15em}
+.band{border-radius:6px;padding:.25em .7em;margin:.2em 0}.band.g{background:var(--g)}.band.k{background:var(--pk)}.band.q{background:var(--bl)}
+.band .lab{font-size:.8em;font-weight:700;color:#555;display:block;margin-bottom:.1em}
+.w{display:inline-flex;flex-direction:column;align-items:center;margin-right:.35em;vertical-align:bottom}.w i{font-style:normal;font-size:.5em;color:var(--o);font-weight:700;line-height:1}
+.x{color:var(--red);text-decoration:line-through}.okw{color:var(--ok);font-weight:700}
+.mist{display:grid;grid-template-columns:1fr 1fr;gap:.4em 1.2em;margin-top:.3em}.mist div:nth-child(odd){color:var(--red);text-decoration:line-through}.mist div:nth-child(even){color:var(--ok);font-weight:700}
+.tl{position:relative;height:2.6em;margin:.5em 0 1.4em;border-bottom:3px solid #333}.tl span{position:absolute;bottom:-1.5em;font-size:.65em;color:var(--o);font-weight:700}
+.chk{list-style:none;padding:0;margin:.2em 0;columns:2}.chk li:before{content:"✓ ";color:var(--ok);font-weight:700}
+.note{position:absolute;right:3%;top:3%;background:#fff3cd;border:2px dashed #e0a800;border-radius:10px;padding:.1em .5em;font-size:.7em;font-weight:700}
+.try{background:#f4f4f6;border-radius:8px;padding:.15em .6em;margin:.15em 0;min-height:1.5em}
+.f{visibility:hidden}.f.on{visibility:visible;animation:fi .35s}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+table.f{visibility:visible}
+.num{position:absolute;right:2%;bottom:2%;font-size:.5em;color:#aaa;font-family:system-ui}
+.nav{display:flex;justify-content:center;gap:10px;padding:6px;flex-shrink:0;font-family:system-ui;font-size:14px}.nav button{border:0;background:#fff;border-radius:16px;padding:7px 16px;font:inherit;cursor:pointer}
+.row{display:flex;gap:1.1em;align-items:flex-start;justify-content:center;flex-wrap:wrap}.row>div{text-align:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+</style>
+<style>
+.h{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}.h.on{opacity:1;transform:none}
+.parts{display:flex;gap:.4em;font-size:.6em;font-family:system-ui;margin-bottom:.6em}.parts span{padding:.15em .6em;border-radius:1em;background:#f0f0f3;color:#999}.parts span.cur{background:#e8833a;color:#fff}
+.mt{position:relative;margin:.2em auto 0;font-size:1.05em}.mt .col{position:absolute;top:0;transition:transform .7s ease,opacity .6s}
+.mt .col div{height:1.45em;line-height:1.45em;white-space:nowrap}.mt .hd{font-weight:700;font-size:.85em;color:#333}
+.mt .be div:not(.hd){color:var(--o);font-weight:700}.mt .nt div:not(.hd){color:var(--red);font-weight:700}
+.mt .pp div:not(.hd){color:var(--pu);font-weight:700}
+.hb{display:inline-block;padding:0 .3em;border:2.5px solid transparent;border-radius:6px;transition:border-color .5s}.hb.ring{border-radius:50%}.hb.on2{border-color:var(--o)}
+.formula{text-align:center;font-size:.95em;margin-top:.3em}.formula b{color:var(--o)}
+.done{position:absolute;left:5%;bottom:5%;color:var(--ok);font-weight:700;font-size:.8em}
+.ex{display:grid;grid-template-columns:repeat(2,1fr);gap:.35em 1.4em;margin-top:.3em}.ex div{display:flex;gap:.45em;align-items:center}.ex .ic{font-size:1.25em}
+.use{font-size:1.25em;color:var(--o);text-decoration:underline;text-underline-offset:4px;margin:0 0 .3em}
+.gap{display:inline-block;min-width:2.6em;border-bottom:2px solid #333;text-align:center}.gap .h{color:var(--o);font-weight:700}
+.tr{font-size:.62em;color:#888}
+.mt .col.mr{transform:translateX(2.4em)}
+.scale{position:relative;height:1.2em;margin:.6em 1em 0;border-radius:1em;background:linear-gradient(90deg,#fbe1e6,#e1ecfb 50%,#dff3e2)}
+.sc3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1em;text-align:center;margin-top:.4em}.sc3 b{font-size:1.15em}
+.qa div{margin:.12em 0}
+.tb{border-collapse:collapse;margin:.2em auto;font-size:.95em}.tb td{padding:.2em .7em;border-top:1px solid #eee}.tb .hd2{font-weight:700;color:#555;font-size:.85em}
+</style></head><body>
+<div class="bar" id="bar"></div>
+<div class="stage"><div class="slide" id="s" onclick="go(1)"></div></div>
+<div class="nav"><button onclick="go(-1)">◀</button><span id="pos" style="padding-top:7px"></span><button onclick="go(1)">▶</button></div>
+<script>
+const P=n=>`<div class="parts">${['1 FORM','2 HOW TO USE','3 TWO MEANINGS','4 CHECK'].map((p,i)=>`<span class="${i==n?'cur':''}">${p}</span>`).join('')}</div>`;
+const N=n=>`<div class="note">✍ Notes box ${n}</div>`;
+const col=(cls,left,head,cells,extra='')=>`<div class="col ${cls}" style="left:${left}em" ${extra}><div class="hd">${head}</div>${cells.map(c=>`<div>${c}</div>`).join('')}</div>`;
+const EX=a=>`<div class="ex">${a.map((x,k)=>`<div class="h" id="e${k+1}"><span class="ic">${x[0]}</span><span>${x[1]}</span></div>`).join('')}</div>`;
+const S=(p,n)=>Array.from({length:n},(_,k)=>[['#'+p+(k+1),'on']]);
+const QA=(a,id='g',fs='1em')=>`<div class="qa" style="font-size:${fs};line-height:1.45">${a.map((x,i)=>`<div>${i+1}. ${x[0]} → <span class="h o" id="${id}${i+1}">${x[1]}</span></div>`).join('')}</div>`;
+const GAP=(a)=>`<div style="font-size:1.02em;line-height:1.65">${a.map((x,i)=>`<div>${i+1}. ${x[0]} <span class="gap"><span class="h" id="g${i+1}">${x[1]}</span></span> ${x[2]}</div>`).join('')}</div>`;
+const MIS=a=>`<div style="font-size:1.05em;line-height:1.5">${a.map((m,i)=>`<div class="h" id="m${i+1}"><span class="x">${m[0]}</span> → <span class="okw h" id="k${i+1}">${m[1]}</span></div>`).join('')}</div>`;
+const MS=n=>Array.from({length:n},(_,k)=>k+1).flatMap(k=>[[['#m'+k,'on']],[['#k'+k,'on']]]);
+const H=r=>r*1.45;
+const M='<b class="o">must</b>',MI='<b class="o">might</b>',C='<b class="o">can\'t</b>';
+// each slide: [html, steps]; a step = list of [selector, class] to add
+const DECKS={
+"Day 1 · must / might / can't for guessing (our sheet)":[
+[`<div class="big">guessing<br><span class="o">must · might · can't</span><div class="small">our sheet (no Murphy unit) · Pre-Intermediate · Week 11 · Day 1</div><div class="small" style="margin-top:1em">1 Form → 2 How to use → 3 Two meanings → 4 Check · 2 practice slides in every part</div></div>`,[]],
+// ---------- 1 FORM ----------
+[P(0)+N(1)+`<h2>We don't KNOW. We GUESS.</h2>
+<div class="band g">🧥💧 Ali's coat is wet. → <span class="h" id="a">It ${M} be raining. <span class="small">(I'm sure: 100% yes)</span></span></div>
+<div class="band q">📵 Lola isn't answering. → <span class="h" id="b">She ${MI} be asleep. <span class="small">(maybe: 50%)</span></span></div>
+<div class="band k">🍽️ Timur ate two plates of plov. → <span class="h" id="c">He ${C} be hungry. <span class="small">(I'm sure: 100% no)</span></span></div>
+<div class="h" id="d" style="margin-top:.3em;line-height:1.5">We see something (a reason) → we think → we guess. The modal shows <b>how sure</b> we are.</div>
+<p class="center tr h" id="t" style="font-size:.7em">must — должно быть · …sa kerak &nbsp;|&nbsp; might — может быть, возможно · balki &nbsp;|&nbsp; can't — не может быть · …bo‘lishi mumkin emas</p>`,
+[[['#a','on']],[['#b','on']],[['#c','on']],[['#d','on']],[['#t','on']]]],
+[P(0)+N(2)+`<h2>Grammar basics: the form</h2><div class="mt" style="height:${H(7)}em;width:19em">
+${col('sb',0,'<span class="hb" id="h1">subject</span>',['She','He','It','They','You','That'])}
+${col('be h',3.8,'<span class="hb ring" id="h2">modal</span>',['must','might','can\'t','must','might','can\'t'],'id="c2"')}
+${col('pp h',7.4,'verb',['be','be','be','know','need','be'],'id="c3"')}
+${col('h',10.6,'',['tired.','at home.','true.','the answer.','a coat.','Aziz.'],'id="c4"')}</div>
+<div class="formula h" id="f">subject + <b>must / might / can't</b> + verb (base form)</div>
+<p class="center h" id="g" style="font-size:.85em"><span class="x">She must to be</span> &nbsp;<span class="x">She musts be</span> → <span class="okw">She must be</span> <span class="small">· no "to", no -s, the same for everybody</span></p>`,
+[[['#c2','on'],['#h2','on2']],[['#c3','on']],[['#c4','on']],[['#h1','on2'],['#f','on']],[['#g','on']]]],
+[P(0)+N(3)+`<h2>How sure are you? · "Is that Aziz?"</h2>
+<div class="scale"></div>
+<div class="sc3"><div class="h" id="a"><b style="color:var(--red)">can't</b><br><span class="small">100% NO</span></div><div class="h" id="b"><b style="color:#2c6fd1">might · may · could</b><br><span class="small">50% maybe</span></div><div class="h" id="c"><b style="color:var(--ok)">must</b><br><span class="small">100% YES</span></div></div>
+<div class="sc3" style="font-size:.9em;margin-top:.6em"><div class="h" id="d">It <b>can't</b> be Aziz. He's in London.</div><div class="h" id="e">It <b>might</b> be Aziz. I can't see well.</div><div class="h" id="f">It <b>must</b> be Aziz. That's his car!</div></div>
+<p class="center small h" id="g" style="margin-top:.8em">might = may = could here: all mean <b>maybe</b>.</p>`,
+[[['#a','on']],[['#b','on']],[['#c','on']],[['#d','on']],[['#e','on']],[['#f','on']],[['#g','on']]]],
+[P(0)+N(4)+`<h2>Maybe not: <span style="color:var(--red)">might not</span></h2><div class="mt" style="height:${H(7)}em;width:21em">
+${col('sb',0,'subject',['She','They','It','He','You','The shop'])}
+${col('be',4.6,'modal',['might','might','might','might','might','might'])}
+${col('nt h',7.8,'',Array(6).fill('not'),'id="c4"')}
+${col('pp',7.8,'verb',['be','come','rain','know','like','be'],'id="c3"')}
+${col('',10.8,'',['hungry.','today.','tomorrow.','the answer.','it.','open.'],'id="c5"')}</div>
+<div class="formula h" id="f"><b>might not</b> = maybe not (50%) · <b style="color:var(--red)">can't</b> = sure NO (100%)</div>
+<p class="center h" id="g" style="font-size:.85em">⚠ <b>mustn't</b> is NOT a guess. mustn't = don't do it (a rule): You mustn't smoke here.</p>`,
+[[['#c3','mr'],['#c5','mr']],[['#c4','on']],[['#f','on']],[['#g','on']]]],
+[P(0)+`<h2>Grammar basics: 3 ways to guess</h2>
+<div class="band g"><span class="lab">100% YES</span>${M} + verb &nbsp; <span class="small">He must be at work.</span></div>
+<div class="band q h" id="a"><span class="lab">50% MAYBE</span>${MI} / may / could + verb &nbsp; <span class="small">He might be at work. · He might not be at work.</span></div>
+<div class="band k h" id="b"><span class="lab">100% NO</span>${C} + verb &nbsp; <span class="small">He can't be at work.</span></div>
+<div class="done h" id="d">✓ Form: done. Let's practise (2 practice slides).</div>`,[[['#a','on']],[['#b','on']],[['#d','on']]]],
+[P(0)+`<h2>Practice 1a · the first one together</h2>
+<div class="band g">1. Look at those dark clouds. It ___ rain.</div><div class="band q h" id="a">→ It <b class="o">might</b> rain. <span class="small">(maybe)</span></div>
+<div class="try h" id="c">2. She's got a big house and three cars. She ___ be rich.<br>3. He ate an hour ago. He ___ be hungry.<br>4. I'm not sure where Lola is. She ___ be at the library.</div>
+<p class="small center h" id="d">⏸ Your turn: must, might or can't for 2, 3 and 4?</p>`,[[['#a','on']],[['#c','on']],[['#d','on']]]],
+[P(0)+`<h2>Answers · let's read them together</h2>
+<div class="band g h" id="a1">2. She's got a big house and three cars. She <b class="o">must</b> be rich. <span class="small">(sure: yes)</span></div>
+<div class="band k h" id="a2">3. He ate an hour ago. He <b class="o">can't</b> be hungry. <span class="small">(sure: no)</span></div>
+<div class="band q h" id="a3">4. I'm not sure where Lola is. She <b class="o">might</b> be at the library. <span class="small">(maybe)</span></div>`,S('a',3)],
+[P(0)+`<h2>Practice 1b · make a guess (use the word)</h2>${QA([
+['It\'s 40 °C in Tashkent today. <span class="small">(hot)</span>','It must be hot.'],['Sardor\'s phone is off. <span class="small">(busy)</span>','He might be busy.'],
+['The lights are off in their flat. <span class="small">(at home)</span>','They can\'t be at home. / They might not be at home.'],['She speaks perfect English. <span class="small">(practise a lot)</span>','She must practise a lot.'],
+['That leather bag costs $5. <span class="small">(real leather)</span>','It can\'t be real leather.'],['I don\'t know where Dad is. <span class="small">(at the bazaar)</span>','He might be at the bazaar.']],'g','.92em')}
+<p class="small center">⏸ Say your guess first. Tap to check.</p>`,S('g',6)],
+// ---------- 2 HOW TO USE ----------
+[P(1)+N(5)+`<h2>How to use it</h2><div class="use">#1 must = I'm sure it's true</div>${EX([
+['🥵','You walked 10 km! You '+M+' be tired.'],['🏆','Pakhtakor won again. The fans '+M+' be happy.'],
+['🧥','Everyone is wearing coats. It '+M+' be cold.'],['📱','Your phone again! It '+M+' be your mum.'],
+['🗣️','She speaks perfect English. She '+M+' practise a lot.'],['🍚','Mum is cooking plov. It '+M+' be Thursday!']])}
+<p class="center small h" id="e7">I see a reason → I'm sure → <b>must</b>.</p>`,S('e',7)],
+[P(1)+`<h2>How to use it</h2><div class="use">#2 might / may / could = maybe</div>${EX([
+['🌧️','Take an umbrella. It '+MI+' rain.'],['😴','Ali isn\'t answering. He '+MI+' be asleep.'],
+['🎁','What\'s in the box? It <b class="o">could</b> be a phone.'],['🤒','She looks pale. She '+MI+' be ill.'],
+['🛒','Dad isn\'t here. He <b class="o">may</b> be at the bazaar.'],['🚌','Let\'s wait. The bus '+MI+' come soon.']])}
+<p class="center small h" id="e7">might = may = could (here). Same meaning: <b>maybe</b>.</p>`,S('e',7)],
+[P(1)+`<h2>How to use it</h2><div class="use">#3 can't = I'm sure it's NOT true</div>${EX([
+['🙅','That '+C+' be Aziz. He\'s in London.'],['🍈','$100 for a melon? That '+C+' be right!'],
+['🍰','You '+C+' be hungry. You\'ve just eaten!'],['👧','She '+C+' be 30. She looks 18!'],
+['🌙','It '+C+' be midnight already!'],['📺','The TV '+C+' be broken. It\'s new!']])}
+<p class="center small h" id="e7">The opposite of guess-must = <b>can't</b> &nbsp; <span class="x">mustn't</span></p>`,S('e',7)],
+[P(1)+`<h2>How to use it</h2><div class="use">#4 talking about people and photos</div>${EX([
+['👨‍✈️','He\'s wearing a uniform. He '+M+' be a pilot.'],['👩‍🏫','She\'s carrying a lot of books. She '+MI+' be a teacher.'],
+['👬','They '+C+' be brothers. They look so different.'],['🏔️','There\'s snow everywhere. It '+M+' be winter.'],
+['😃','They\'re smiling. They '+MI+' be on holiday.'],['📸','This photo '+C+' be new. It\'s black and white.']])}
+<p class="center small h" id="e7">Great for speaking: describe a photo → guess → give a reason.</p>`,S('e',7)],
+[P(1)+`<h2>Mini review · how to use it</h2><div class="formula">I see a reason → I <b>guess</b></div>
+<div style="margin-top:.4em;line-height:1.6"><div class="h" id="a"><span class="o u">#1 must</span> · 100% yes · You walked 10 km! You must be tired.</div>
+<div class="h" id="b"><span class="o u">#2 might / may / could</span> · maybe · Take an umbrella. It might rain.</div>
+<div class="h" id="c"><span class="o u">#3 can't</span> · 100% no · You can't be hungry. You've just eaten!</div>
+<div class="h" id="d"><span class="o u">#4 people and photos</span> · He's wearing a uniform. He must be a pilot.</div></div>
+<div class="done h" id="e">✓ How to use: done. Let's practise.</div>`,[['#a'],['#b'],['#c'],['#d'],['#e']].map(x=>[[x[0],'on']])],
+[P(1)+`<h2>Practice 2a · why? Make a guess</h2>${QA([
+['Your friend is yawning.','e.g. She must be tired.'],['Bobur is wearing a Barcelona shirt.','e.g. He must like football. / He might be a Barcelona fan.'],
+['There\'s nobody in the classroom.','e.g. The lesson can\'t be today. / The students might be late.'],['Your brother is smiling at his phone.','e.g. He might have good news.'],
+['Grandma isn\'t at home.','e.g. She might be at the bazaar.'],['The car is very old and dirty.','e.g. It can\'t be new!']],'g','.92em')}
+<p class="small center">⏸ Your guess first (more than one answer is OK). Then tap for an example.</p>`,S('g',6)],
+[P(1)+`<h2>Practice 2b · say it with must / might / can't</h2>${QA([
+['I\'m sure he\'s at work.','He must be at work.'],['Maybe she\'s at home.','She might be at home.'],['I\'m sure it isn\'t true.','It can\'t be true.'],
+['Perhaps they\'re lost.','They might be lost.'],['I\'m sure you\'re joking!','You must be joking!'],['I\'m sure that isn\'t Bobur\'s car.','That can\'t be Bobur\'s car.']])}
+<p class="small center">I'm sure → <b>must</b> · maybe / perhaps → <b>might</b> · I'm sure … not → <b>can't</b></p>`,S('g',6)],
+// ---------- 3 TWO MEANINGS ----------
+[P(2)+N(6)+`<h2>must: a rule or a guess?</h2>
+<table class="tb"><tr><td class="hd2 h c1"><span class="hb" id="h1">RULE</span> = I have to</td><td class="hd2 h c2"><span class="hb" id="h2">GUESS</span> = I'm sure</td></tr>
+<tr><td class="h c1">You <b class="o">must</b> wear a uniform.</td><td class="h c2">He <b class="o">must</b> be a pilot.</td></tr>
+<tr><td class="h c1">I <b class="o">must</b> finish my homework.</td><td class="h c2">You <b class="o">must</b> be tired.</td></tr>
+<tr><td class="h c1">We <b class="o">must</b> be on time.</td><td class="h c2">She <b class="o">must</b> be at home.</td></tr>
+<tr><td class="h c1 tr" style="font-size:.7em">рус. должен · o‘zb. …ishim kerak (majbur)</td><td class="h c2 tr" style="font-size:.7em">рус. должно быть · o‘zb. …sa kerak</td></tr></table>
+<p class="center small h" id="f">The same word, two meanings. Ask: <b>is it a rule</b> or <b>is it a guess from a reason?</b></p>`,
+[[['.c1','on'],['#h1','on2']],[['.c2','on'],['#h2','on2']],[['#f','on']]]],
+[P(2)+N(7)+`<h2>can't and mustn't</h2>
+<table class="tb"><tr><td class="hd2">word</td><td class="hd2">meaning</td><td class="hd2">example</td><td class="hd2 tr">рус · o‘zb</td></tr>
+${[["can't",'not able','I can\'t swim.','не умею · qila olmayman'],["can't",'<b>guess:</b> sure NO','That can\'t be true.','не может быть · bo‘lishi mumkin emas'],["mustn't",'rule: don\'t do it!','You mustn\'t smoke here.','нельзя · mumkin emas']].map((r,i)=>`<tr class="h" id="r${i+1}"><td class="o"><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="tr" style="font-size:.7em">${r[3]}</td></tr>`).join('')}</table>
+<p class="center h" id="f" style="font-size:.95em">Guess NO = <b class="o">can't</b> &nbsp; <span class="x">mustn't</span></p>`,
+[[['#r1','on']],[['#r2','on']],[['#r3','on']],[['#f','on']]]],
+[P(2)+`<h2>Practice 3a · rule, guess or ability?</h2>${QA([
+['You must wear a seat belt.','rule'],['He isn\'t answering. He must be busy.','guess'],['I can\'t ride a horse.','ability (not able)'],
+['That can\'t be your bag. Yours is red.','guess'],['You mustn\'t use your phone in the exam.','rule'],['She studied all night. She must be tired.','guess']])}
+<p class="small center">⏸ Say rule, guess or ability. Tap to check.</p>`,S('g',6)],
+[P(2)+`<h2>Practice 3b · guessing game · about you</h2>
+<div class="band q">🎒 I have something in my bag. Guess what it is!</div>
+<div class="band q h" id="a">📱 I show you a photo on my phone. Who is it? Where is it?</div>
+<div style="margin-top:.4em;line-height:1.6;font-size:1.05em"><div class="h" id="b">It <b class="o">might</b> be a … &nbsp; <span class="small">(no idea)</span></div>
+<div class="h" id="c">It <b class="o">can't</b> be a … because … &nbsp; <span class="small">(sure: no)</span></div>
+<div class="h" id="d">It <b class="o">must</b> be a … because … &nbsp; <span class="small">(sure: yes)</span></div></div>
+<p class="small center h" id="e">Then swap: you hide something, I guess. 1 point for every correct sentence.</p>`,S('',0).concat([[['#a','on']],[['#b','on']],[['#c','on']],[['#d','on']],[['#e','on']]])],
+// ---------- 4 CHECK ----------
+[P(3)+N(8)+`<h2>🚨 Common mistakes</h2>${MIS([
+['She must to be tired.','She must be tired.'],['He musts be at home.','He must be at home.'],['It mustn\'t be true.','It can\'t be true.'],
+['Maybe he might be late.','He might be late.'],['She can be at home now. (a guess)','She might be at home now.'],['It must is cold.','It must be cold.']])}`,MS(6)],
+[P(3)+`<h2>Practice 4a · right or wrong? Correct it</h2>${QA([
+['You must be hungry.','✓ right'],['They can be at the cinema now.','They might be at the cinema now.'],['He mustn\'t be the new teacher. He\'s too young.','He can\'t be the new teacher.'],
+['It might rains tomorrow.','It might rain tomorrow.'],['She can\'t be 50. She looks so young!','✓ right'],['Maybe she must be ill.','She might be ill. / She must be ill.']],'g','.95em')}`,S('g',6)],
+[P(3)+`<h2>Practice 4b · must, might or can't?</h2>${GAP([
+['You\'ve lived in Samarkand for a year! You','must','know the city well.'],['I\'m not sure. The answer','might','be B.'],
+['That','can\'t','be our teacher. She\'s on holiday in Dubai.'],['Take some food. You','might','get hungry.'],
+['Look at all those people! The match','must','be important.'],['He wants to walk to Samarkand? He','can\'t','be serious!']])}`,S('g',6)],
+[P(3)+N(9)+`<h2>MINI REVIEW · copy this into your notes</h2><div class="cols" style="font-size:.92em;line-height:1.5">
+<div><b>FORM</b><br>subject + <b class="o">must / might / can't</b> + verb<br><span class="small">no "to", no -s: She must be…</span><br><b class="o">must</b> = 100% yes · <b class="o">might / may / could</b> = maybe<br><b class="o">can't</b> = 100% no · <b class="o">might not</b> = maybe not</div>
+<div><b>HOW TO USE</b><br>I see a reason → I guess<br>You walked 10 km. You must be tired.<br>It might rain. · That can't be Aziz.<br><b>TWO MEANINGS</b><br>must = rule OR guess · mustn't = rule only<br>guess NO = can't <span class="x">mustn't</span></div></div>`,[]]],
+
+"Day 1 · Quick quiz · relative clauses 2 + Can you tell me where…?":[
+[`<h2>Quick quiz · relative clauses 2 + Can you tell me…?</h2>${QA([
+['Drop who / that: The girl that I met was nice.','The girl I met was nice.'],['One sentence: We stayed at a hotel. It was cheap.','The hotel we stayed at was cheap.'],
+['Can you drop who? The man who lives next door is a pilot.','No! who = subject (who lives)'],['Make it polite: Where is the bank?','Can you tell me where the bank is?'],
+['Do you know what time ___? (the film starts / does the film start)','the film starts'],['I don\'t know ___ she is at home.','if']],'q','.95em')}
+<p class="small center">⏸ Answer fast, then tap to check.</p>`,S('q',6)]],
+
+"Day 1 · mini grammar: phrasal verbs 1 (Murphy 101)":[
+[N(10)+`<h2>Mini grammar · verb + little word = new meaning</h2><div class="mt" style="height:${H(9)}em;width:30.5em;font-size:.95em">
+${col('sb',0,'verb',['get','sit','go','come','run','fall','get','turn'])}
+${col('be h',2.8,'<span class="hb ring on2">+ word</span>',['up','down','out','back','away','down / over','on / off','round'],'id="c2"')}
+${col('h',8.8,'<span class="tr">рус · o‘zb</span>',['вставать · turmoq','садиться · o‘tirmoq','выходить, гулять · chiqmoq','возвращаться · qaytib kelmoq','убегать · qochib ketmoq','падать · yiqilmoq','сесть/выйти · minmoq/tushmoq','оборачиваться · o‘girilmoq'].map(t=>`<span class="tr" style="font-size:.7em">${t}</span>`),'id="c3"')}
+${col('h',19.2,'example',['I get up at seven.','Please sit down.','Let\'s go out tonight.','Come back soon!','The cat ran away.','He fell over.','Get off at Chorsu.','Turn round!'],'id="c4"')}</div>`,
+[[['#c2','on']],[['#c3','on']],[['#c4','on']]]],
+[`<h2>Mini practice · which little word?</h2>${GAP([
+['I usually get','up','at half past six.'],['Please sit','down','and open your books.'],['The dog ran','away','and we couldn\'t find it.'],
+['What time will you come','back','?'],['Get','off','the bus at Amir Temur Square.'],['Be careful! Don\'t fall','over','!']])}`,S('g',6)]],
+
+"Day 2 · mini grammar: phrasal verbs 2 (Murphy 102)":[
+[N(11)+`<h2>Mini grammar · put on your coat = put your coat on</h2><div class="mt" style="height:${H(7)}em;width:16em">
+${col('sb',0,'verb',['Put','Turn','Pick','Take','Throw','Write'])}
+${col('be',3,'<span class="hb ring on2">word</span>',['on','off','up','off','away','down'],'id="c2"')}
+${col('',5.9,'thing',['<span class="v1">your coat</span><span class="v2">it</span>','<span class="v1">the light</span><span class="v2">it</span>','<span class="v1">your bag</span><span class="v2">it</span>','<span class="v1">your shoes</span><span class="v2">them</span>','<span class="v1">that box</span><span class="v2">it</span>','<span class="v1">the word</span><span class="v2">it</span>'],'id="c3"')}</div>
+<div class="formula h" id="f">verb + <b>on / off / up…</b> + thing = verb + thing + <b>on / off / up…</b></div>
+<p class="center h" id="g" style="font-size:.9em">it / them always in the middle: <span class="okw">Turn it off.</span> <span class="x">Turn off it.</span></p>`,
+[[['#c2','pm'],['#c3','po']],[['#f','on']],[['#c3','chg'],['#c2','pk']],[['#g','on']]]],
+[`<h2>What do they mean?</h2><table class="tb" style="font-size:.9em">
+${[['put on','надевать · kiymoq','Put your hat on. It\'s cold.'],['take off','снимать · yechmoq','Take your shoes off, please.'],['turn on / off','включать / выключать · yoqmoq / o‘chirmoq','Turn the TV off.'],['pick up','поднимать · yerdan olmoq','Pick up that paper.'],['throw away','выбрасывать · tashlab yubormoq','Don\'t throw it away!'],['write down','записывать · yozib olmoq','Write these words down.'],['try on','примерять · kiyib ko‘rmoq','Can I try it on?']].map((r,i)=>`<tr class="h" id="r${i+1}"><td class="o"><b>${r[0]}</b></td><td class="tr" style="font-size:.72em">${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>`,S('r',7)],
+[`<h2>Mini practice · use it or them</h2>${QA([
+['Take off your shoes.','Take them off.'],['Turn on the light.','Turn it on.'],['Pick up the paper.','Pick it up.'],
+['Write down these words.','Write them down.'],['Try on this jacket.','Try it on.'],['Turn off your phone.','Turn it off.']])}`,S('g',6)]]};
+const css=document.createElement('style');css.textContent='.mt .col.pm{transform:translateX(5.6em)}.mt .col.pm.pk{transform:translateX(2.7em)}.mt .col.po{transform:translateX(-2.9em)}.v2{display:none}.chg .v1{display:none}.chg .v2{display:inline;color:var(--o);font-weight:700}';document.head.appendChild(css);
+for(const k of Object.keys(DECKS))if(!k.startsWith('Day 2'))delete DECKS[k];
+let dk=Object.keys(DECKS)[0],i=0,step=0;
+const bar=document.getElementById('bar');bar.innerHTML=Object.keys(DECKS).map(k=>`<button>${k}</button>`).join('');
+[...bar.children].forEach((b,n)=>b.onclick=e=>{e.stopPropagation();dk=Object.keys(DECKS)[n];i=0;show()});
+const q=new URLSearchParams(location.search).get('d');if(q!==null&&Object.keys(DECKS)[q])dk=Object.keys(DECKS)[q];
+function apply(n){const st=DECKS[dk][i][1][n];st.forEach(([sel,c])=>document.querySelectorAll('#s '+sel).forEach(e=>e.classList.add(c)))}
+function show(){step=0;const L=DECKS[dk];document.getElementById('s').innerHTML=L[i][0]+`<div class="num">${i+1}/${L.length}</div>`;document.getElementById('pos').textContent=`${i+1} / ${L.length}`;[...bar.children].forEach((b,n)=>b.classList.toggle('on',Object.keys(DECKS)[n]==dk))}
+function go(d){const S=DECKS[dk][i][1];if(d>0&&step<S.length){apply(step++);return}const ni=Math.max(0,Math.min(DECKS[dk].length-1,i+d));if(ni==i)return;i=ni;show();if(d<0){while(step<DECKS[dk][i][1].length)apply(step++)}}
+document.onkeydown=e=>{if(e.key=='ArrowRight'||e.key==' ')go(1);if(e.key=='ArrowLeft')go(-1)};show();
+</script><script id="autofit">(function(){const o=show;
+function space(s){s.querySelectorAll('.mt').forEach(mt=>{const fs=parseFloat(getComputedStyle(mt).fontSize);const cols=[...mt.querySelectorAll(':scope>.col')].sort((a,b)=>a.offsetLeft-b.offsetLeft);let shift=0;
+for(let k=1;k<cols.length;k++){const p=cols[k-1],c=cols[k];if(c.offsetLeft===p.offsetLeft)continue;const need=p.offsetLeft+p.scrollWidth+fs*0.7;const cur=c.offsetLeft+shift;if(cur<need)shift+=need-cur;if(shift>0)c.style.left=(c.offsetLeft+shift)/fs+'em'}
+const last=cols[cols.length-1];if(last){const w=(last.offsetLeft+last.scrollWidth)/fs+0.5;if(w*fs>mt.offsetWidth)mt.style.width=w+'em'}})}
+show=function(){o();const s=document.getElementById("s");s.style.fontSize="";let mv=false;try{mv=DECKS[dk][i][1].some(st=>st.some(x=>!/^(on|on2|on3|showq)$/.test(x[1])))}catch(e){}if(!mv)space(s);let f=parseFloat(getComputedStyle(s).fontSize),n=0;while((s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)&&n++<16){f*=0.94;s.style.fontSize=f+"px"}};show()})()</script><style>@media (max-height:520px){#bar{padding:4px 6px 2px}#bar button{padding:5px 12px}.nav{padding:3px}.slide{aspect-ratio:auto!important;width:98vw!important;height:calc(100dvh - 82px)!important}}@media (orientation:portrait) and (max-width:700px){.slide{aspect-ratio:4/3!important;width:97vw!important}}#s>*,#s .mt{flex-shrink:0}#s .done{position:static!important;margin-top:auto;padding-top:.3em}#s:has(.note) h2{padding-right:6.2em}.tl2:not(:has(.ln)){margin-bottom:2.2em!important}.tl2:not(:has(.ln)) .lb{bottom:-2.5em!important}.tl2:has(.ln) .nw{height:1.35em!important}.tl2:has(.ln){height:3.8em!important}.tl2:has(.ln) .pt{top:2.75em!important}.tl .now{bottom:-1.9em!important}.tl:has(.now){margin-bottom:2em!important}.tlx{margin-bottom:2.3em!important}.tlx span{bottom:-2.15em!important}.tlx i{z-index:2}</style><div class="turn">Turn the phone sideways for a bigger slide</div><script>(function(){const o2=show;show=function(){o2();const s=document.getElementById('s');let ch=false;s.querySelectorAll('.mt').forEach(m=>{const h=Math.max(0,...[...m.querySelectorAll(':scope>.col')].map(c=>c.offsetTop+c.scrollHeight));if(h&&m.offsetHeight<h-1){m.style.height=h+'px';ch=true}});if(ch){let f=parseFloat(getComputedStyle(s).fontSize),n=0;while((s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)&&n++<16){f*=0.94;s.style.fontSize=f+'px';s.querySelectorAll('.mt').forEach(m=>{m.style.height='';const h=Math.max(0,...[...m.querySelectorAll(':scope>.col')].map(c=>c.offsetTop+c.scrollHeight));m.style.height=h+'px'})}}};show();const b=document.getElementById('bar'),K=Object.keys(DECKS);[...b.children].forEach((x,i)=>{const k=K[i];x.title=k;x.textContent=/mini grammar/i.test(k)?'Mini grammar':/quick quiz/i.test(k)?'Quick quiz':/review/i.test(k)?'Review':'Grammar'});if(b.children.length<2)b.classList.add('one');const t=(K[0]||'').replace(/^Day \d · /,'');document.title=t})()</script></body></html>

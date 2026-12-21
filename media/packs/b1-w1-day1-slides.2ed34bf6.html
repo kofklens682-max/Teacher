@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pre-Intermediate W1 slides · to… and -ing</title><style>@import url("https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap");
+:root{--o:#e8833a;--pu:#a855c7;--g:#dff3e2;--pk:#fbe1e6;--bl:#e1ecfb;--t:#1c1c1e;--red:#d33;--ok:#1f8a3b}
+*{box-sizing:border-box}html,body{margin:0;height:100%;height:100dvh;background:#e9e9ee;font-family:Andika,"Comic Sans MS",system-ui,sans-serif;color:var(--t)}
+body{display:flex;flex-direction:column}
+#bar{display:flex;gap:6px;padding:8px 8px 4px;justify-content:center;flex-wrap:nowrap;overflow-x:auto;font-family:system-ui,sans-serif;font-size:14px;flex-shrink:0;scrollbar-width:none}#bar::-webkit-scrollbar{display:none}#bar:empty,#bar.one{display:none}
+#bar button{border:0;background:#fff;padding:7px 14px;border-radius:16px;font:600 14px system-ui,sans-serif;cursor:pointer;white-space:nowrap;flex-shrink:0;color:#1c1c1e;box-shadow:0 1px 2px #0001}#bar button.on{background:#0a84ff;color:#fff}
+.stage{display:flex;align-items:center;justify-content:center;flex:1;min-height:0}
+.turn{display:none;text-align:center;font:500 13px system-ui,sans-serif;color:#8e8e93;padding:2px 0 0}@media (orientation:portrait) and (max-width:700px){.turn{display:block}}
+.slide{background:#fff;width:min(96vw,calc((100vh - 96px)*16/9));width:min(96vw,calc((100dvh - 96px)*16/9));aspect-ratio:16/9;border-radius:10px;box-shadow:0 4px 20px #0002;padding:3% 5%;position:relative;overflow:hidden;font-size:clamp(13px,2.15vw,28px);display:flex;flex-direction:column;cursor:pointer}
+.slide h2{margin:0 0 .45em;font-size:1.45em;color:var(--o);font-weight:700}
+.o{color:var(--o)}.p{color:var(--pu)}.b{font-weight:700}.u{text-decoration:underline;text-decoration-color:var(--o);text-underline-offset:4px}
+.big{font-size:2.3em;text-align:center;margin:auto;line-height:1.2}.small{font-size:.72em;color:#666}.center{text-align:center}
+table.f{border-collapse:collapse;margin:0 auto}table.f td{padding:.12em .7em}table.f td.s{color:var(--o);font-weight:700}
+.box{outline:3px solid var(--o);border-radius:4px;padding:0 .15em}
+.band{border-radius:6px;padding:.25em .7em;margin:.2em 0}.band.g{background:var(--g)}.band.k{background:var(--pk)}.band.q{background:var(--bl)}
+.band .lab{font-size:.8em;font-weight:700;color:#555;display:block;margin-bottom:.1em}
+.w{display:inline-flex;flex-direction:column;align-items:center;margin-right:.35em;vertical-align:bottom}.w i{font-style:normal;font-size:.5em;color:var(--o);font-weight:700;line-height:1}
+.x{color:var(--red);text-decoration:line-through}.okw{color:var(--ok);font-weight:700}
+.mist{display:grid;grid-template-columns:1fr 1fr;gap:.4em 1.2em;margin-top:.3em}.mist div:nth-child(odd){color:var(--red);text-decoration:line-through}.mist div:nth-child(even){color:var(--ok);font-weight:700}
+.tl{position:relative;height:2.6em;margin:.5em 0 1.4em;border-bottom:3px solid #333}.tl span{position:absolute;bottom:-1.5em;font-size:.65em;color:var(--o);font-weight:700}
+.chk{list-style:none;padding:0;margin:.2em 0;columns:2}.chk li:before{content:"✓ ";color:var(--ok);font-weight:700}
+.note{position:absolute;right:3%;top:3%;background:#fff3cd;border:2px dashed #e0a800;border-radius:10px;padding:.1em .5em;font-size:.7em;font-weight:700}
+.try{background:#f4f4f6;border-radius:8px;padding:.15em .6em;margin:.15em 0;min-height:1.5em}
+.f{visibility:hidden}.f.on{visibility:visible;animation:fi .35s}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+table.f{visibility:visible}
+.num{position:absolute;right:2%;bottom:2%;font-size:.5em;color:#aaa;font-family:system-ui}
+.nav{display:flex;justify-content:center;gap:10px;padding:6px;flex-shrink:0;font-family:system-ui;font-size:14px}.nav button{border:0;background:#fff;border-radius:16px;padding:7px 16px;font:inherit;cursor:pointer}
+.row{display:flex;gap:1.1em;align-items:flex-start;justify-content:center;flex-wrap:wrap}.row>div{text-align:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+</style>
+<style>
+.h{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}.h.on{opacity:1;transform:none}
+.parts{display:flex;gap:.4em;font-size:.6em;font-family:system-ui;margin-bottom:.6em}.parts span{padding:.15em .6em;border-radius:1em;background:#f0f0f3;color:#999}.parts span.cur{background:#e8833a;color:#fff}
+.mt{position:relative;margin:.2em auto 0;font-size:1.05em}.mt .col{position:absolute;top:0;transition:transform .7s ease,opacity .6s}
+.mt .col div{height:1.45em;line-height:1.45em;white-space:nowrap}.mt .hd{font-weight:700;font-size:.85em;color:#333}
+.mt .be div:not(.hd){color:var(--o);font-weight:700}.mt .nt div:not(.hd){color:var(--red);font-weight:700}
+.hb{display:inline-block;padding:0 .3em;border:2.5px solid transparent;border-radius:6px;transition:border-color .5s}.hb.ring{border-radius:50%}.hb.on2{border-color:var(--o)}
+.formula{text-align:center;font-size:.95em;margin-top:.3em}.formula b{color:var(--o)}
+.done{position:absolute;left:5%;bottom:5%;color:var(--ok);font-weight:700;font-size:.8em}
+.ex{display:grid;grid-template-columns:repeat(2,1fr);gap:.35em 1.4em;margin-top:.3em}.ex div{display:flex;gap:.45em;align-items:center}.ex .ic{font-size:1.25em}
+.use{font-size:1.25em;color:var(--o);text-decoration:underline;text-underline-offset:4px;margin:0 0 .3em}
+.gap{display:inline-block;min-width:2.6em;border-bottom:2px solid #333;text-align:center}.gap .h{color:var(--o);font-weight:700}
+.rv{line-height:1.55}.rv .h{display:inline}.rv>div{break-inside:avoid}
+.qm{opacity:0;transition:opacity .5s}.showq .qm{opacity:1}.showq .dot{display:none}
+/* morph moves for this deck */
+.mvn{transform:translateX(4.4em)}.mvd{transform:translateX(3em)}
+table.sa{border-collapse:collapse;margin:0 auto}table.sa td{padding:.12em .7em}
+</style></head><body>
+<div class="bar" id="bar"></div>
+<div class="stage"><div class="slide" id="s" onclick="go(1)"></div></div>
+<div class="nav"><button onclick="go(-1)">◀</button><span id="pos" style="padding-top:7px"></span><button onclick="go(1)">▶</button></div>
+<script>
+const P=n=>`<div class="parts">${['1 FORM','2 HOW TO USE','3 -ING SPELLING','4 CHECK'].map((p,i)=>`<span class="${i==n?'cur':''}">${p}</span>`).join('')}</div>`;
+const N=n=>`<div class="note">✍ Notes box ${n}</div>`;
+const col=(cls,left,head,cells,extra='')=>`<div class="col ${cls}" style="left:${left}em" ${extra}><div class="hd">${head}</div>${cells.map(c=>`<div>${c}</div>`).join('')}</div>`;
+const sm=t=>`<span class="small">${t}</span>`;
+const S=(n,p,from=1)=>Array.from({length:n},(_,k)=>[['#'+p+(k+from),'on']]);
+// example slide: 6 examples appear one by one (+ optional last line)
+const EX=(part,nb,title,use,list,items,foot)=>[P(part)+(nb?N(nb):'')+`<h2>${title}</h2><div class="use">${use}</div>${list?`<div class="small" style="margin:-.15em 0 .25em">${list}</div>`:''}<div class="ex">${items.map((x,k)=>`<div class="h" id="e${k+1}"><span class="ic">${x[0]}</span><span>${x[1]}</span></div>`).join('')}</div>${foot?`<p class="center small h" id="e${items.length+1}">${foot}</p>`:''}`,S(items.length+(foot?1:0),'e')];
+// gap practice: {answer} becomes a gap, answers appear on tap
+const GAPS=(part,title,items,hint,fs='1em')=>{let k=0;const body=items.map((x,i)=>`<div>${i+1}. ${x.replace(/\{([^}]*)\}/g,(m,a)=>`<span class="gap"><span class="h" id="g${++k}">${a}</span></span>`)}</div>`).join('');return [(part==null?'':P(part))+`<h2>${title}</h2><div class="rv" style="columns:2;column-gap:2em;font-size:${fs}">${body}</div><p class="small center">${hint}</p>`,S(k,'g')]};
+// question → answer on tap
+const ANS=(part,title,items,hint,start=1,fs='1.05em')=>[(part==null?'':P(part))+`<h2>${title}</h2><div style="font-size:${fs};line-height:1.65">${items.map((x,i)=>`<div>${i+start}. ${x[0]} → <b class="o h" id="a${i+1}">${x[1]}</b></div>`).join('')}</div>${hint?`<p class="small center">${hint}</p>`:''}`,S(items.length,'a')];
+const MIST=(part,nb,list)=>[P(part)+N(nb)+`<h2>🚨 Common mistakes</h2><div style="font-size:1em;line-height:1.48">${list.map((m,i)=>`<div class="h" id="m${i+1}"><span class="x">${m[0]}</span> → <span class="okw h" id="k${i+1}">${m[1]}</span></div>`).join('')}</div>`,list.flatMap((_,i)=>[[['#m'+(i+1),'on']],[['#k'+(i+1),'on']]])];
+const H=r=>r*1.45;
+
+const DECKS={
+"Day 1 · to… and -ing + work / to work / working (Murphy 47, 34)":[
+[`<div class="big">verb + verb<br><span class="o">work · to work · working</span><div class="small">Murphy units 47 + 34 · Pre-Intermediate · Week 1 · Day 1</div><div class="small" style="margin-top:1em">1 Form → 2 How to use → 3 -ing spelling → 4 Check</div></div>`,[]],
+
+// ---------- 1 FORM ----------
+[P(0)+N(1)+`<h2>One verb after another</h2><div class="mt" style="height:${H(4)}em;width:30em">
+${col('sb',0,'subject',['I','I','I'])}
+${col('h',4,'<span class="hb" id="h1">verb 1</span>',['<b>can</b>','<b>want</b>','<b>enjoy</b>'],'id="c2"')}
+${col('h',8.2,'<span class="hb ring" id="h2">verb 2</span>',['swim.','<b class="o">to</b> swim.','swim<b class="o">ming</b>.'],'id="c3"')}
+${col('h',14.5,sm('русский · o‘zbekcha'),['умею плавать · suza olaman','хочу плавать · suzishni xohlayman','люблю плавать · suzishni yoqtiraman'].map(sm),'id="c4"')}</div>
+<div class="formula h" id="f"><b>verb 1</b> decides the form of <b>verb 2</b>: swim · <b>to</b> swim · swim<b>ming</b></div>
+<p class="center small h" id="g">In Russian it is <i>плавать</i> every time. English has <b class="o">3 forms</b> — learn which one comes after which verb.</p>`,
+[[['#c2','on'],['#h1','on2']],[['#c3','on'],['#h2','on2']],[['#c4','on']],[['#f','on']],[['#g','on']]]],
+
+[P(0)+N(2)+`<h2>Grammar basics: the 3 forms of verb 2</h2><div class="mt" style="height:${H(7)}em;width:18em">
+${col('sb',0,'<span class="hb" id="h1">base</span>',['work','go','play','read','be','swim'])}
+${col('h',5.5,'<span class="hb" id="h2">to + base</span>',['work','go','play','read','be','swim'].map(v=>`<b class="o">to</b> ${v}`),'id="c2"')}
+${col('h',12,'<span class="hb" id="h3">-ing</span>',['work<b class="o">ing</b>','go<b class="o">ing</b>','play<b class="o">ing</b>','read<b class="o">ing</b>','be<b class="o">ing</b>','swim<b class="o">ming</b>'],'id="c3"')}</div>
+<div style="font-size:.88em;line-height:1.45;margin-top:.2em">
+<div class="h" id="f1"><b class="o">base</b> after will · can · must · should · might · do / does / did</div>
+<div class="h" id="f2"><b class="o">to + base</b> after want · need · decide · hope · learn · would like</div>
+<div class="h" id="f3"><b class="o">-ing</b> after enjoy · mind · stop · finish · am / is / are</div></div>`,
+[[['#h1','on2']],[['#c2','on'],['#h2','on2']],[['#c3','on'],['#h3','on2']],[['#f1','on']],[['#f2','on']],[['#f3','on']]]],
+
+[P(0)+N(3)+`<h2>Negative: <span style="color:var(--red)">don't</span> goes before verb 1</h2><div class="mt" style="height:${H(5)}em;width:21em">
+${col('sb',0,'subject',['I','We','They','You'])}
+${col('nt h',4,'',["don't","don't","don't","don't"],'id="c4"')}
+${col('',4,'verb 1',['want','enjoy','need','like'],'id="c2"')}
+${col('',8.6,'verb 2',['<b class="o">to</b> go out.','cook<b class="o">ing</b>.','<b class="o">to</b> leave.','danc<b class="o">ing</b>.'],'id="c3"')}</div>
+<div class="formula h" id="f">subject + <b style="color:var(--red)">don't / doesn't / didn't</b> + verb 1 + verb 2 &nbsp;→ verb 2 does not change!</div>
+<p class="center small h" id="g">She <b style="color:var(--red)">doesn't</b> want to go. · He <b style="color:var(--red)">didn't</b> enjoy swimming. · I <b style="color:var(--red)">can't</b> swim. · You <b style="color:var(--red)">mustn't</b> be late.</p>`,
+[[['#c2','mvn'],['#c3','mvn']],[['#c4','on']],[['#f','on']],[['#g','on']]]],
+
+[P(0)+N(4)+`<h2>Question: <span class="o">Do</span> goes first</h2><div class="mt" id="mt" style="height:${H(4)}em;width:20em">
+${col('be h',0,'',['Do','Do','Do'],'id="c0"')}
+${col('sb',0,'subject',['you','you','they'],'id="c1"')}
+${col('',3.6,'verb 1',['want','enjoy','need'],'id="c2"')}
+${col('',8,'verb 2',['<b class="o">to</b> go out','cook<b class="o">ing</b>','<b class="o">to</b> leave'].map(x=>x+'<span class="dot">.</span><span class="qm">?</span>'),'id="c3"')}</div>
+<div class="formula h" id="f"><b>Do / Does / Did</b> + subject + verb 1 + verb 2 … <b>?</b></div>
+<p class="center small h" id="g"><b class="o">Can</b> you swim? · <b class="o">Does</b> she like reading? · <b class="o">Did</b> they decide to stay?</p>`,
+[[['#c1','mvd'],['#c2','mvd'],['#c3','mvd']],[['#c0','on'],['#mt','showq']],[['#f','on']],[['#g','on']]]],
+
+[P(0)+`<h2>Grammar basics: the 3 forms</h2>
+<div class="band g"><span class="lab">+ positive</span>subject + verb 1 + <b class="o">verb 2</b> &nbsp; <span class="small">I want to go. · I enjoy cooking.</span></div>
+<div class="band k h" id="a"><span class="lab">− negative</span>subject + <b style="color:var(--red)">don't</b> + verb 1 + <b class="o">verb 2</b> &nbsp; <span class="small">I don't want to go. · I don't enjoy cooking.</span></div>
+<div class="band q h" id="b"><span class="lab">? question</span><b class="o">Do</b> + subject + verb 1 + <b class="o">verb 2</b> ? &nbsp; <span class="small">Do you want to go? · Do you enjoy cooking?</span></div>
+<p class="center small h" id="c">can / will / must: <b>I can swim. · I can't swim. · Can you swim?</b></p>
+<div class="done h" id="d">✓ Form: done. Let's practise.</div>`,[[['#a','on']],[['#b','on']],[['#c','on']],[['#d','on']]]],
+
+[P(0)+`<h2>Mini practice 1 · the first one together</h2>
+<div class="band g">1. She enjoys reading.</div><div class="band k h" id="a">She doesn't enjoy reading.</div><div class="band q h" id="b">Does she enjoy reading?</div>
+<div class="try h" id="c">2. We need to buy bread. &nbsp; 3. You can drive. &nbsp; 4. He wants to be a doctor.</div>
+<p class="small center h" id="d">⏸ Your turn: make − and ? for 2, 3 and 4.</p>`,[[['#a','on']],[['#b','on']],[['#c','on']],[['#d','on']]]],
+
+[P(0)+`<h2>Answers · let's read them together</h2>
+<div class="band g">2. We need to buy bread.</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 .5em"><div class="band k h" id="a1">We don't need to buy bread.</div><div class="band q h" id="a2">Do we need to buy bread?</div></div>
+<div class="band g h" id="a3">3. You can drive.</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 .5em"><div class="band k h" id="a4">You can't drive.</div><div class="band q h" id="a5">Can you drive?</div></div>
+<div class="band g h" id="a6">4. He wants to be a doctor.</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 .5em"><div class="band k h" id="a7">He doesn't want to be a doctor.</div><div class="band q h" id="a8">Does he want to be a doctor?</div></div>`,S(8,'a')],
+
+// ---------- 2 HOW TO USE ----------
+EX(1,5,'How to use: verb + verb','#1 will / can / must … + base (no to)','will · can · could · must · should · might · do / does / did',
+[['📞','I<b class="o">\'ll call</b> you tonight.'],['🏊','I <b class="o">can swim</b> very well.'],['🚗','You <b class="o">must wear</b> a seat belt.'],['⏰','We <b class="o">should go</b> now.'],['🌧️','It <b class="o">might rain</b> tomorrow.'],['⚽','<b class="o">Did</b> you <b class="o">see</b> the match?']],
+`<span class="x">I can to swim.</span> → <span class="okw">I can swim.</span>`),
+EX(1,0,'How to use: verb + verb','#2 verb + to …','want · need · decide · hope · plan · learn · promise · forget · try · would like',
+[['👨‍⚕️','I <b class="o">want to be</b> a doctor.'],['🍞','We <b class="o">need to buy</b> bread.'],['🚙','My brother is <b class="o">learning to drive</b>.'],['🏛️','We <b class="o">decided to go</b> to Samarkand.'],['📱','I <b class="o">forgot to call</b> Mum.'],['✈️','I<b class="o">\'d like to visit</b> London.']],
+`<span class="x">I want go home.</span> → <span class="okw">I want to go home.</span>`),
+EX(1,0,'How to use: verb + verb','#3 verb + -ing','enjoy · mind · stop · finish · suggest',
+[['⚽','I <b class="o">enjoy playing</b> football.'],['⏰','I don\'t <b class="o">mind getting up</b> early.'],['🌧️','Has it <b class="o">stopped raining</b>?'],['🍽️','Have you <b class="o">finished eating</b>?'],['🛒','Aziz <b class="o">suggested going</b> to Chorsu Bazaar.'],['🪟','Do you <b class="o">mind opening</b> the window?']],
+`<span class="x">I enjoy to play.</span> → <span class="okw">I enjoy playing.</span>`),
+EX(1,0,'How to use: verb + verb','#4 verb + -ing OR to … (same meaning)','like · love · hate · prefer · start · begin · continue',
+[['📚','I like <b class="o">reading</b>. = I like <b class="o">to read</b>.'],['🌧️','It started <b class="o">raining</b>. = It started <b class="o">to rain</b>.'],['💃','Lola loves <b class="o">dancing</b>.'],['⏱️','I hate <b class="o">being</b> late.'],['🚌','I prefer <b class="o">to travel</b> by train.'],['🎹','My sister began <b class="o">to play</b> the piano at six.']],
+`⚠ but: <b>would like / would love</b> + <b class="o">to</b>: I'd love <b class="o">to</b> go to Paris.`),
+EX(1,0,'How to use: verb + verb','#5 am / is / are / was / were + -ing (continuous)','now (present continuous) · at a moment in the past (past continuous)',
+[['💻','Please be quiet. I<b class="o">\'m working</b>.'],['📺','Grandma <b class="o">is watching</b> TV.'],['🙅','Tom <b class="o">isn\'t working</b> today.'],['❓','What <b class="o">are</b> you <b class="o">doing</b>?'],['🌧️','It <b class="o">was raining</b> all day.'],['⚽','We <b class="o">were playing</b> football at 5.']],
+`<span class="x">She is work now.</span> → <span class="okw">She is working now.</span>`),
+[P(1)+`<h2>Mini review · how to use</h2>
+<div style="margin-top:.2em;line-height:1.55;font-size:.95em"><div class="h" id="a"><span class="o u">#1 will / can / must + base</span> · I can swim. It might rain.</div>
+<div class="h" id="b"><span class="o u">#2 verb + to</span> · I want to be a doctor. We decided to go.</div>
+<div class="h" id="c"><span class="o u">#3 verb + -ing</span> · I enjoy playing football. Has it stopped raining?</div>
+<div class="h" id="d"><span class="o u">#4 both</span> · I like reading. = I like to read.</div>
+<div class="h" id="e"><span class="o u">#5 am / is / are + -ing</span> · I'm working. It was raining.</div></div>
+<div class="done h" id="f">✓ How to use: done. Let's practise.</div>`,['a','b','c','d','e','f'].map(x=>[['#'+x,'on']])],
+GAPS(1,'Mini practice 2 · base, to … or -ing?',[
+'We decided {to go} to Samarkand. '+sm('(go)'),'I enjoy {reading} books. '+sm('(read)'),'You must {be} at school at 8. '+sm('(be)'),'Do you want {to come} with us? '+sm('(come)'),
+'Has it stopped {raining}? '+sm('(rain)'),'My sister is {learning} English. '+sm('(learn)'),"I'd like {to visit} London. "+sm('(visit)'),'Would you mind {opening} the door? '+sm('(open)')],
+'⏸ Say the answers first. Tap to check.','.98em'),
+
+// ---------- 3 -ING SPELLING ----------
+[P(2)+N(6)+`<h2>-ing spelling: 4 rules</h2><div class="mt" style="height:${H(5)}em;width:25em">
+${col('sb',0,'<span class="hb on2">rule</span>',['1 + ing','2 drop -e','3 double','4 ie → y'])}
+${col('',6,'examples',[
+'<span class="h" id="r1">work → work<b class="o">ing</b> · play → play<b class="o">ing</b></span>',
+'<span class="h" id="r2">come → com<b class="o">ing</b> · write → writ<b class="o">ing</b></span>',
+'<span class="h" id="r3">run → run<b class="o">ning</b> · swim → swim<b class="o">ming</b></span>',
+'<span class="h" id="r4">lie → l<b class="o">ying</b> · die → d<b class="o">ying</b></span>'])}</div>
+<p class="center small h" id="f">Rule 3: one vowel + one consonant at the end → double it: s-w-<b class="o">i</b>-<b class="o">m</b> → swim<b class="o">m</b>ing · stop → stop<b class="o">p</b>ing · get → get<b class="o">t</b>ing</p>
+<p class="center small h" id="g">⚠ see → seeing · be → being (no change) · British English: travel → travel<b class="o">l</b>ing</p>`,
+[[['#r1','on']],[['#r2','on']],[['#r3','on']],[['#r4','on']],[['#f','on']],[['#g','on']]]],
+[P(2)+`<h2>Mini practice 3 · write the -ing form</h2><div class="rv" style="columns:2;font-size:1.1em;line-height:1.7">${[['make','making'],['sit','sitting'],['study','studying'],['lie','lying'],['dance','dancing'],['get','getting'],['shop','shopping'],['play','playing']].map((w,k)=>`<div>${k+1}. ${w[0]} → <b class="o h" id="a${k+1}">${w[1]}</b></div>`).join('')}</div><p class="small center">⏸ Write them first. Tap to check.</p>`,S(8,'a')],
+[P(2)+`<h2>Mini practice · about you</h2><div style="font-size:1.05em;line-height:1.65">
+${['What do you enjoy doing at the weekend?','What do you want to do after school?','What are you learning to do now?','Do you mind getting up early?','What did you decide to do last summer?','What can you do very well?'].map((q,i)=>`<div class="h" id="q${i+1}">${i+1}. ${q}</div>`).join('')}</div>
+<p class="small center">Answer in full sentences: <b>I enjoy playing…</b> / <b>I want to…</b> Then ask me the same questions.</p>`,S(6,'q')],
+
+// ---------- 4 CHECK ----------
+MIST(3,7,[['I enjoy to play football.','I enjoy playing football.'],['I want go home.','I want to go home.'],['I can to swim.','I can swim.'],['She is work now.','She is working now.'],["I'd like going to London.","I'd like to go to London."],["He doesn't wants to come.","He doesn't want to come."],['writeing · swiming','writing · swimming']]),
+[P(3)+N(8)+`<h2>MINI REVIEW · copy this into your notes</h2><div class="cols" style="font-size:.9em;line-height:1.45">
+<div><b>FORM</b><br>verb 1 + <b class="o">verb 2</b><br>+ I want to go.<br>− I <b style="color:var(--red)">don't</b> want to go.<br>? <b class="o">Do</b> you want to go?<br>verb 2 never changes!<br><b>-ING SPELLING</b><br>work<b class="o">ing</b> · com<b class="o">ing</b> · swim<b class="o">ming</b> · l<b class="o">ying</b></div>
+<div><b>HOW TO USE</b><br>#1 will / can / must + <b class="o">base</b><br>#2 want / need / decide + <b class="o">to</b><br>#3 enjoy / mind / stop / finish + <b class="o">-ing</b><br>#4 like / love / start + <b class="o">-ing</b> or <b class="o">to</b><br>#5 am / is / are / was + <b class="o">-ing</b><br><b>would like</b> + <b class="o">to</b></div></div>`,[]]],
+
+"Day 1 · mini grammar: there was / has been / will be (Murphy 32)":[
+[N(9)+`<h2>Mini grammar · there + BE in different times</h2><div class="mt" style="height:${H(5)}em;width:30em">
+${col('sb',0,'time',['now','past','present perfect','future'].map(sm))}
+${col('be h',6.2,'<span class="hb on2">form</span>',['There is / are','There was / were','There has / have been','There will be'],'id="c2"')}
+${col('h',18.6,sm('русский · o‘zbekcha'),['есть · bor','был, было · bor edi','было, произошло · bo‘ldi','будет · bo‘ladi'].map(sm),'id="c3"')}</div>
+<p class="center small h" id="f">Russian and Uzbek put "there" at the end (В парке было много людей). English starts with <b class="o">There was…</b></p>`,[[['#c2','on']],[['#c3','on']],[['#f','on']]]],
+[`<h2>Examples</h2><div class="ex">
+${[['🌳',"<b class=\"o\">There's</b> a park near my house."],['⛈️','<b class="o">There was</b> a storm last night.'],['👥','<b class="o">There were</b> 30 people at the wedding.'],['🚗',"Look! <b class=\"o\">There's been</b> an accident."],['🎵','<b class="o">There will be</b> a concert on Saturday.'],['🙅',"<b class=\"o\">There won't be</b> time tomorrow."]].map((x,k)=>`<div class="h" id="e${k+1}"><span class="ic">${x[0]}</span><span>${x[1]}</span></div>`).join('')}</div>
+<p class="center small h" id="e7">last night = finished time → <b>There was</b> an accident last night. <span class="x">There has been an accident last night.</span></p>`,S(7,'e')],
+GAPS(null,'Mini practice · is, was, has been or will be?',['There {was} a good film on TV yesterday.','Look! There {has been} an accident.','There {will be} a test next week.','There {is} a bank near here.','There {were} a lot of people at the bazaar.','There {will be} rain tomorrow.'],'Tap to check.','1em')],
+
+"Day 2 · mini grammar: it… (Murphy 33)":[
+[N(10)+`<h2>Mini grammar · English needs a subject: it</h2>
+<p class="center" style="margin:.1em 0 .3em">Холодно. · Sovuq. &nbsp;→&nbsp; <b class="o">It's</b> cold. <span class="x">Is cold.</span></p>
+<div class="mt" style="height:${H(6)}em;width:31em">
+${col('sb',0,'use it for',['time','day / date','weather','distance','It\'s + adj + to…'].map(sm))}
+${col('h',6.8,'<span class="hb on2">example</span>',["<b class=\"o\">It's</b> half past six.","<b class=\"o\">It's</b> Monday.","<b class=\"o\">It's</b> raining.","<b class=\"o\">It's</b> 3 km to school.","<b class=\"o\">It's</b> nice to see you."],'id="c2"')}
+${col('h',19,sm('русский · o‘zbekcha'),['Половина седьмого · Olti yarim','Понедельник · Dushanba','Идёт дождь · Yomg‘ir yog‘yapti','3 км до школы · Maktabgacha 3 km','Рад тебя видеть · Xursandman'].map(sm),'id="c3"')}</div>
+<p class="center small h" id="f">How far is it? → <b>It's</b> a long way. / <b>It</b> isn't far.</p>`,[[['#c2','on']],[['#c3','on']],[['#f','on']]]],
+ANS(null,'Mini practice · add it',[['Is cold today.',"It's cold today."],['What time is? — Is seven.',"What time is it? — It's seven."],['Is far from here to the airport?','Is it far from here to the airport?'],['Was my birthday yesterday.','It was my birthday yesterday.'],['Is easy to learn this game.',"It's easy to learn this game."]],'Say it first, then tap.',1,'1em')],
+
+"Day 3 · mini grammar: I / me / my / mine (Murphy 56)":[
+[N(11)+`<h2>Mini grammar · I · me · my · mine</h2><div class="mt" style="height:${H(8)}em;width:20em">
+${col('sb',0,'<span class="hb on2">subject</span>',['I','you','he','she','it','we','they'])}
+${col('h',5,'<span class="hb on2">object</span>',['me','you','him','her','it','us','them'],'id="c2"')}
+${col('be h',10,'<span class="hb on2">my + noun</span>',['my','your','his','her','its','our','their'],'id="c3"')}
+${col('be h',16,'<span class="hb on2">alone</span>',['mine','yours','his','hers','—','ours','theirs'],'id="c4"')}</div>
+<p class="center small h" id="f"><b class="o">my</b> phone = мой телефон · mening telefonim &nbsp;|&nbsp; It's <b class="o">mine</b>. = Он мой. · Bu <b>meniki</b>.</p>`,[[['#c2','on']],[['#c3','on']],[['#c4','on']],[['#f','on']]]],
+[`<h2>Examples · one sentence, all four</h2><div style="font-size:1.05em;line-height:1.7">
+<div class="h" id="e1"><b>I</b> gave <b class="o">him</b> <b class="o">my</b> number, and he gave <b class="o">me</b> <b class="o">his</b>.</div>
+<div class="h" id="e2">Is this <b class="o">your</b> bag? — No, it isn't <b class="o">mine</b>. It's <b class="o">hers</b>.</div>
+<div class="h" id="e3"><b>We</b> know <b class="o">them</b>, but <b>they</b> don't know <b class="o">us</b>.</div>
+<div class="h" id="e4">Their flat is big, but <b class="o">ours</b> is small.</div></div>
+<p class="center small h" id="e5">mine / yours / hers + NO noun: <span class="x">It's mine phone.</span> → <span class="okw">It's my phone. / It's mine.</span></p>`,S(5,'e')],
+GAPS(null,'Mini practice · choose the right word',['This is {my} brother. '+sm('(I)'),'Can you help {me}? '+sm('(I)'),'That car is {theirs}. '+sm('(they)'),'I know {her} very well. '+sm('(she)'),'Is this pen {yours}? '+sm('(you)'),'{We} live in Chilanzar. '+sm('(we)')],'Tap to check.','1em')],
+
+"Day 1 · quick quiz: for / since / ago + present perfect & past simple":[
+[`<div class="big">Quick quiz<br><span class="o" style="font-size:.6em">for · since · ago<br>present perfect or past simple?</span><div class="small">6 quick questions · say the answer, then tap</div></div>`,[]],
+ANS(null,'Quick quiz · 1–3',[["I've lived in Tashkent ___ 2015.",'since'],["She's had her phone ___ two years.",'for'],['We went to Bukhara three weeks ___.','ago']],'',1,'1.15em'),
+ANS(null,'Quick quiz · 4–6',[['How long ___ you known your best friend?','have'],['I ___ that film last week. (see)','saw'],["They've been married ___ ten years.",'for']],'',4,'1.15em')]};
+
+for(const k of Object.keys(DECKS))if(!k.startsWith('Day 1'))delete DECKS[k];
+let dk=Object.keys(DECKS)[0],i=0,step=0;
+const bar=document.getElementById('bar');bar.innerHTML=Object.keys(DECKS).map(k=>`<button>${k}</button>`).join('');
+[...bar.children].forEach((b,n)=>b.onclick=e=>{e.stopPropagation();dk=Object.keys(DECKS)[n];i=0;show()});
+const q=new URLSearchParams(location.search).get('d');if(q!==null&&Object.keys(DECKS)[q])dk=Object.keys(DECKS)[q];
+function apply(n){const st=DECKS[dk][i][1][n];st.forEach(([sel,c])=>document.querySelectorAll('#s '+sel).forEach(e=>e.classList.add(c)))}
+function show(){step=0;const L=DECKS[dk];document.getElementById('s').innerHTML=L[i][0]+`<div class="num">${i+1}/${L.length}</div>`;document.getElementById('pos').textContent=`${i+1} / ${L.length}`;[...bar.children].forEach((b,n)=>b.classList.toggle('on',Object.keys(DECKS)[n]==dk))}
+function go(d){const S=DECKS[dk][i][1];if(d>0&&step<S.length){apply(step++);return}const ni=Math.max(0,Math.min(DECKS[dk].length-1,i+d));if(ni==i)return;i=ni;show();if(d<0){while(step<DECKS[dk][i][1].length)apply(step++)}}
+document.onkeydown=e=>{if(e.key=='ArrowRight'||e.key==' ')go(1);if(e.key=='ArrowLeft')go(-1)};show();
+</script><script id="autofit">(function(){const o=show;
+function space(s){s.querySelectorAll('.mt').forEach(mt=>{const fs=parseFloat(getComputedStyle(mt).fontSize);const cols=[...mt.querySelectorAll(':scope>.col')].sort((a,b)=>a.offsetLeft-b.offsetLeft);let shift=0;
+for(let k=1;k<cols.length;k++){const p=cols[k-1],c=cols[k];if(c.offsetLeft===p.offsetLeft)continue;const need=p.offsetLeft+p.scrollWidth+fs*0.7;const cur=c.offsetLeft+shift;if(cur<need)shift+=need-cur;if(shift>0)c.style.left=(c.offsetLeft+shift)/fs+'em'}
+const last=cols[cols.length-1];if(last){const w=(last.offsetLeft+last.scrollWidth)/fs+0.5;if(w*fs>mt.offsetWidth)mt.style.width=w+'em'}})}
+show=function(){o();const s=document.getElementById("s");s.style.fontSize="";let mv=false;try{mv=DECKS[dk][i][1].some(st=>st.some(x=>!/^(on|on2|on3|showq)$/.test(x[1])))}catch(e){}if(!mv)space(s);let f=parseFloat(getComputedStyle(s).fontSize),n=0;while((s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)&&n++<16){f*=0.94;s.style.fontSize=f+"px"}};show()})()</script><style>@media (max-height:520px){#bar{padding:4px 6px 2px}#bar button{padding:5px 12px}.nav{padding:3px}.slide{aspect-ratio:auto!important;width:98vw!important;height:calc(100dvh - 82px)!important}}@media (orientation:portrait) and (max-width:700px){.slide{aspect-ratio:4/3!important;width:97vw!important}}#s>*,#s .mt{flex-shrink:0}#s .done{position:static!important;margin-top:auto;padding-top:.3em}#s:has(.note) h2{padding-right:6.2em}.tl2:not(:has(.ln)){margin-bottom:2.2em!important}.tl2:not(:has(.ln)) .lb{bottom:-2.5em!important}.tl2:has(.ln) .nw{height:1.35em!important}.tl2:has(.ln){height:3.8em!important}.tl2:has(.ln) .pt{top:2.75em!important}.tl .now{bottom:-1.9em!important}.tl:has(.now){margin-bottom:2em!important}.tlx{margin-bottom:2.3em!important}.tlx span{bottom:-2.15em!important}.tlx i{z-index:2}</style><div class="turn">Turn the phone sideways for a bigger slide</div><script>(function(){const o2=show;show=function(){o2();const s=document.getElementById('s');let ch=false;s.querySelectorAll('.mt').forEach(m=>{const h=Math.max(0,...[...m.querySelectorAll(':scope>.col')].map(c=>c.offsetTop+c.scrollHeight));if(h&&m.offsetHeight<h-1){m.style.height=h+'px';ch=true}});if(ch){let f=parseFloat(getComputedStyle(s).fontSize),n=0;while((s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)&&n++<16){f*=0.94;s.style.fontSize=f+'px';s.querySelectorAll('.mt').forEach(m=>{m.style.height='';const h=Math.max(0,...[...m.querySelectorAll(':scope>.col')].map(c=>c.offsetTop+c.scrollHeight));m.style.height=h+'px'})}}};show();const b=document.getElementById('bar'),K=Object.keys(DECKS);[...b.children].forEach((x,i)=>{const k=K[i];x.title=k;x.textContent=/mini grammar/i.test(k)?'Mini grammar':/quick quiz/i.test(k)?'Quick quiz':/review/i.test(k)?'Review':'Grammar'});if(b.children.length<2)b.classList.add('one');const t=(K[0]||'').replace(/^Day \d · /,'');document.title=t})()</script></body></html>

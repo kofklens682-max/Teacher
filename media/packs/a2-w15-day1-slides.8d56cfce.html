@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elementary W15 slides · for / since / ago + present perfect or past simple</title><style>@import url("https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap");
+:root{--o:#e8833a;--pu:#a855c7;--g:#dff3e2;--pk:#fbe1e6;--bl:#e1ecfb;--t:#1c1c1e;--red:#d33;--ok:#1f8a3b}
+*{box-sizing:border-box}html,body{margin:0;height:100%;height:100dvh;background:#e9e9ee;font-family:Andika,"Comic Sans MS",system-ui,sans-serif;color:var(--t)}
+body{display:flex;flex-direction:column}
+#bar{display:flex;gap:6px;padding:8px 8px 4px;justify-content:center;flex-wrap:nowrap;overflow-x:auto;font-family:system-ui,sans-serif;font-size:14px;flex-shrink:0;scrollbar-width:none}#bar::-webkit-scrollbar{display:none}#bar:empty,#bar.one{display:none}
+#bar button{border:0;background:#fff;padding:7px 14px;border-radius:16px;font:600 14px system-ui,sans-serif;cursor:pointer;white-space:nowrap;flex-shrink:0;color:#1c1c1e;box-shadow:0 1px 2px #0001}#bar button.on{background:#0a84ff;color:#fff}
+.stage{display:flex;align-items:center;justify-content:center;flex:1;min-height:0}
+.turn{display:none;text-align:center;font:500 13px system-ui,sans-serif;color:#8e8e93;padding:2px 0 0}@media (orientation:portrait) and (max-width:700px){.turn{display:block}}
+.slide{background:#fff;width:min(96vw,calc((100vh - 96px)*16/9));width:min(96vw,calc((100dvh - 96px)*16/9));aspect-ratio:16/9;border-radius:10px;box-shadow:0 4px 20px #0002;padding:3% 5%;position:relative;overflow:hidden;font-size:clamp(13px,2.15vw,28px);display:flex;flex-direction:column;cursor:pointer}
+.slide h2{margin:0 0 .45em;font-size:1.45em;color:var(--o);font-weight:700}
+.o{color:var(--o)}.p{color:var(--pu)}.b{font-weight:700}.u{text-decoration:underline;text-decoration-color:var(--o);text-underline-offset:4px}
+.big{font-size:2.3em;text-align:center;margin:auto;line-height:1.2}.small{font-size:.72em;color:#666}.center{text-align:center}
+table.f{border-collapse:collapse;margin:0 auto}table.f td{padding:.12em .7em}table.f td.s{color:var(--o);font-weight:700}
+.box{outline:3px solid var(--o);border-radius:4px;padding:0 .15em}
+.band{border-radius:6px;padding:.25em .7em;margin:.2em 0}.band.g{background:var(--g)}.band.k{background:var(--pk)}.band.q{background:var(--bl)}
+.band .lab{font-size:.8em;font-weight:700;color:#555;display:block;margin-bottom:.1em}
+.w{display:inline-flex;flex-direction:column;align-items:center;margin-right:.35em;vertical-align:bottom}.w i{font-style:normal;font-size:.5em;color:var(--o);font-weight:700;line-height:1}
+.x{color:var(--red);text-decoration:line-through}.okw{color:var(--ok);font-weight:700}
+.mist{display:grid;grid-template-columns:1fr 1fr;gap:.4em 1.2em;margin-top:.3em}.mist div:nth-child(odd){color:var(--red);text-decoration:line-through}.mist div:nth-child(even){color:var(--ok);font-weight:700}
+.tl{position:relative;height:2.6em;margin:.5em 0 1.4em;border-bottom:3px solid #333}.tl span{position:absolute;bottom:-1.5em;font-size:.65em;color:var(--o);font-weight:700}
+.chk{list-style:none;padding:0;margin:.2em 0;columns:2}.chk li:before{content:"✓ ";color:var(--ok);font-weight:700}
+.note{position:absolute;right:3%;top:3%;background:#fff3cd;border:2px dashed #e0a800;border-radius:10px;padding:.1em .5em;font-size:.7em;font-weight:700}
+.try{background:#f4f4f6;border-radius:8px;padding:.15em .6em;margin:.15em 0;min-height:1.5em}
+.f{visibility:hidden}.f.on{visibility:visible;animation:fi .35s}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+table.f{visibility:visible}
+.num{position:absolute;right:2%;bottom:2%;font-size:.5em;color:#aaa;font-family:system-ui}
+.nav{display:flex;justify-content:center;gap:10px;padding:6px;flex-shrink:0;font-family:system-ui;font-size:14px}.nav button{border:0;background:#fff;border-radius:16px;padding:7px 16px;font:inherit;cursor:pointer}
+.row{display:flex;gap:1.1em;align-items:flex-start;justify-content:center;flex-wrap:wrap}.row>div{text-align:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+</style>
+<style>
+.h{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}.h.on{opacity:1;transform:none}
+.parts{display:flex;gap:.4em;font-size:.6em;font-family:system-ui;margin-bottom:.6em}.parts span{padding:.15em .6em;border-radius:1em;background:#f0f0f3;color:#999}.parts span.cur{background:#e8833a;color:#fff}
+.mt{position:relative;margin:.2em auto 0;font-size:1.05em}.mt .col{position:absolute;top:0;transition:transform .7s ease,opacity .6s}
+.mt .col div{height:1.45em;line-height:1.45em;white-space:nowrap}.mt .hd{font-weight:700;font-size:.85em;color:#333}
+.mt .be div:not(.hd){color:var(--o);font-weight:700}.mt .nt div:not(.hd){color:var(--red);font-weight:700}
+.hb{display:inline-block;padding:0 .3em;border:2.5px solid transparent;border-radius:6px;transition:border-color .5s}.hb.ring{border-radius:50%}.hb.on2{border-color:var(--o)}
+.ct{color:var(--o);font-weight:700;opacity:0;transition:opacity .6s .3s}.on3 .ct{opacity:1}
+.mv-l{transform:translateX(-3.6em)}.mv-r{transform:translateX(3.6em)}.fade{opacity:0}
+.qm{opacity:0;transition:opacity .5s}.showq .qm{opacity:1}.showq .dot{display:none}
+.formula{text-align:center;font-size:.95em;margin-top:.3em}.formula b{color:var(--o)}
+.done{position:absolute;left:5%;bottom:5%;color:var(--ok);font-weight:700;font-size:.8em}
+.ex{display:grid;grid-template-columns:repeat(2,1fr);gap:.35em 1.4em;margin-top:.3em}.ex div{display:flex;gap:.45em;align-items:center}.ex .ic{font-size:1.25em}
+.use{font-size:1.25em;color:var(--o);text-decoration:underline;text-underline-offset:4px;margin:0 0 .3em}
+.gap{display:inline-block;min-width:2.6em;border-bottom:2px solid #333;text-align:center}.gap .h{color:var(--o);font-weight:700}
+.rv{line-height:1.5}.rv .h{display:inline}
+.tl{margin:.1em 1.5em 1.6em;height:1em}.tl span{white-space:nowrap}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.25em 1.2em;font-size:.88em;line-height:1.3}.pair .hd{font-weight:700;color:#555;font-size:.85em}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:.45em;margin-top:.2em}.cards>div{background:#f7f7f9;border-radius:10px;padding:.25em .2em;text-align:center}
+.pic{height:2.3em;font-size:1.3em;display:flex;align-items:center;justify-content:center;line-height:1}
+.cards b{color:var(--o);display:block}.cards .small{display:block}
+.vt{display:inline-flex;flex-direction:column;align-items:center;line-height:1}
+.leg{display:block;width:.14em;height:.9em;background:#8b5a2b}
+.mt .col.fade{opacity:0}
+</style></head><body>
+<div class="bar" id="bar"></div>
+<div class="stage"><div class="slide" id="s" onclick="go(1)"></div></div>
+<div class="nav"><button onclick="go(-1)">◀</button><span id="pos" style="padding-top:7px"></span><button onclick="go(1)">▶</button></div>
+<script>
+const P=n=>`<div class="parts">${['1 FORM','2 HOW TO USE','3 PRESENT PERFECT or PAST?','4 CHECK'].map((p,i)=>`<span class="${i==n?'cur':''}">${p}</span>`).join('')}</div>`;
+const N=n=>`<div class="note">✍ Notes box ${n}</div>`;
+const col=(cls,left,head,cells,extra='')=>`<div class="col ${cls}" style="left:${left}em" ${extra}><div class="hd">${head}</div>${cells.map(c=>`<div>${c}</div>`).join('')}</div>`;
+const seq=(p,n)=>Array.from({length:n},(_,k)=>[['#'+p+(k+1),'on']]);
+const TL=m=>`<div class="tl">${m.map(([l,t])=>`<span style="left:${l}%">${t}</span>`).join('')}</div>`;
+const gp=(id,a)=>`<span class="gap"><span class="h" id="${id}">${a}</span></span>`;
+const PIC={
+next:`📦🐱`,
+between:`📦🐱📦`,
+front:`<span style="position:relative;display:inline-block;width:1.5em;height:1.5em"><span style="position:absolute;left:0;top:0">📦</span><span style="position:absolute;left:.4em;top:.5em;z-index:2">🐱</span></span>`,
+behind:`<span style="position:relative;display:inline-block;width:1.5em;height:1.5em"><span style="position:absolute;left:.3em;top:0;font-size:.8em">🐱</span><span style="position:absolute;left:0;top:.45em;z-index:2">📦</span></span>`,
+on:`<span class="vt"><span>🐱</span><span>📦</span></span>`,
+under:`<span class="vt"><span style="display:block;width:2.2em;height:.18em;background:#8b5a2b;border-radius:2px"></span><span style="display:flex;justify-content:space-between;align-items:flex-end;width:2em"><i class="leg"></i><span style="font-size:.75em">🐱</span><i class="leg"></i></span></span>`,
+above:`<span class="vt"><span style="font-size:.75em">🐱</span><span style="display:block;width:2.2em;border-top:2px dashed #888;margin:.1em 0"></span><span style="font-size:.75em">🐶</span></span>`,
+opp:`🏫<span style="display:inline-block;width:.9em;height:1.2em;background:repeating-linear-gradient(#999 0 .15em,transparent .15em .3em);margin:0 .2em"></span>🏦`};
+// each slide: [html, steps]; a step = list of [selector, class] to add
+const DECKS={
+"Day 1 · for / since / ago + present perfect or past simple (Murphy 18–19)":[
+[`<div class="big"><span class="o">for · since · ago</span><br>present perfect or past simple?<div class="small">Murphy units 18–19 · Elementary · Week 15 · Day 1</div><div class="small" style="margin-top:1em">1 Form → 2 How to use → 3 Present perfect or past? → 4 Check</div></div>`,[]],
+
+[P(0)+N(1)+`<h2>Grammar basics: for and since = how long?</h2><div class="mt" style="height:${7*1.45}em;width:31.5em;font-size:.95em">
+${col('',0,'present perfect',['Aziz has been here','I have lived here','We have known Lola','Dad has worked there','It has been raining','I have had this phone'])}
+${col('h',12.3,'<span class="hb ring" id="h2">for</span> + a period',['<b class="o">for</b> three days.','<b class="o">for</b> ten years.','<b class="o">for</b> a long time.','<b class="o">for</b> six months.','<b class="o">for</b> two hours.','<b class="o">for</b> a year.'],'id="c2"')}
+${col('h',22,'<span class="hb ring" id="h3">since</span> + the start',['<b class="o">since</b> Monday.','<b class="o">since</b> 2016.','<b class="o">since</b> school.','<b class="o">since</b> June.','<b class="o">since</b> 8 o\'clock.','<b class="o">since</b> December.'],'id="c3"')}</div>
+<div class="formula h" id="f">have / has + V3 + <b>for</b> + a period (how long?) · <b>since</b> + the start point</div>
+<div class="small center h" id="t">for three days = рус. уже три дня · o‘zb. uch kun(dan beri) &nbsp;|&nbsp; since Monday = с понедельника · dushanbadan beri</div>`,
+[[['#c2','on']],[['#h2','on2']],[['#c3','on']],[['#h3','on2'],['#f','on']],[['#t','on']]]],
+
+[P(0)+N(2)+`<h2>ago = before now → past simple</h2><div class="mt" style="height:${7*1.45}em;width:24.5em">
+${col('',0,'subject',['Aziz','I','We','My dad','Lola','We'])}
+${col('be h',4,'<span class="hb" id="h2">V2</span>',['arrived','moved','met','started','bought','had'],'id="c2"')}
+${col('h',8.5,'',['here','to this flat','Lola','his new job','this phone','dinner'],'id="c3"')}
+${col('h',15,'time',['three days','ten years','a long time','six months','a year','an hour'],'id="c4"')}
+${col('be h',21.6,'<span class="hb ring" id="h5">ago</span>',['ago.','ago.','ago.','ago.','ago.','ago.'],'id="c5"')}</div>
+<div class="formula h" id="f">subject + <b>V2</b> (past simple) + … + time + <b>ago</b></div>
+<div class="small center h" id="t">three days ago = рус. три дня назад · o‘zb. uch kun oldin &nbsp; ⚠ <b>ago</b> comes AFTER the time: <span class="okw">two years ago</span> <span class="x">ago two years</span></div>`,
+[[['#c2','on']],[['#c3','on']],[['#c4','on']],[['#c5','on']],[['#h2','on2'],['#h5','on2'],['#f','on']],[['#t','on']]]],
+
+[P(0)+N(3)+`<h2>Two tenses: + − ?</h2><table class="f" style="font-size:.92em">
+<tr><td></td><td class="b">present perfect <span class="small">(until now)</span></td><td class="b">past simple <span class="small">(finished time)</span></td></tr>
+<tr><td class="b">+</td><td class="h" id="a1">I<b class="o">'ve lived</b> here for ten years.</td><td class="h" id="a2">I <b class="o">moved</b> here ten years ago.</td></tr>
+<tr><td class="b">−</td><td class="h" id="a3">I <b style="color:var(--red)">haven't</b> <b class="o">seen</b> him since Monday.</td><td class="h" id="a4">I <b style="color:var(--red)">didn't</b> <b class="o">see</b> him yesterday.</td></tr>
+<tr><td class="b">?</td><td class="h" id="a5">How long <b class="o">have</b> you <b class="o">lived</b> here?</td><td class="h" id="a6">When <b class="o">did</b> you <b class="o">move</b> here?</td></tr>
+<tr><td></td><td class="h small" id="a7">have / has + V3 · haven't + V3 · have + subject + V3?</td><td class="h small" id="a8">V2 · didn't + V1 · did + subject + V1?</td></tr></table>`,
+seq('a',8)],
+
+[P(0)+N(4)+`<h2>V2 and V3: the verbs you need</h2><div class="mt" style="height:${9*1.45}em;width:26.5em">
+${col('',0,'verb',['go','see','buy','meet','be','have','write','win'])}
+${col('h',4.5,'<span class="hb on2">V2</span> (past)',['went','saw','bought','met','was / were','had','wrote','won'],'id="c2"')}
+${col('be h',10.5,'<span class="hb on2">V3</span>',['gone / been','seen','bought','met','been','had','written','won'],'id="c3"')}
+${col('h',17,'<span class="small">русский · o‘zbekcha</span>',['идти · bormoq','видеть · ko‘rmoq','покупать · sotib olmoq','встречать · uchrashmoq','быть · bo‘lmoq','иметь · ega bo‘lmoq','писать · yozmoq','выигрывать · yutmoq'].map(t=>`<span class="small">${t}</span>`),'id="c4"')}</div>
+<p class="center small h" id="f">past simple (ago, yesterday) → <b class="o">V2</b> · present perfect (for, since, ever) → have / has + <b class="o">V3</b></p>`,
+[[['#c2','on']],[['#c3','on']],[['#c4','on']],[['#f','on']]]],
+
+[P(0)+`<h2>Grammar basics: the 3 time words</h2>
+<div class="band g"><span class="lab">for + a period</span>have / has + V3 + <b class="o">for</b> three days / ten years / a long time &nbsp; <span class="small">I've lived here for ten years.</span></div>
+<div class="band q h" id="a"><span class="lab">since + the start</span>have / has + V3 + <b class="o">since</b> Monday / 2016 / I was ten &nbsp; <span class="small">I've lived here since 2016.</span></div>
+<div class="band k h" id="b"><span class="lab">ago = before now</span>V2 (past simple) + time + <b class="o">ago</b> &nbsp; <span class="small">I moved here ten years ago.</span></div>
+<div class="done h" id="d">✓ Form: done. Let's practise.</div>`,[[['#a','on']],[['#b','on']],[['#d','on']]]],
+
+[P(0)+`<h2>Mini practice 1 · for or since? the first one together</h2>
+<div class="band g">1. three days</div><div class="band q h" id="a">→ <b class="o">for</b> three days &nbsp;<span class="small">(a period: how long?)</span></div><div class="band q h" id="b">I've been in Tashkent <b class="o">for</b> three days.</div>
+<div class="try h" id="c">2. Monday · 3. 2015 · 4. a long time · 5. 9 o'clock · 6. six months · 7. I was ten · 8. an hour</div>
+<p class="small center h" id="d">⏸ Your turn: for or since? Say a sentence: "I've lived here…" / "I've known him…"</p>`,[[['#a','on']],[['#b','on']],[['#c','on']],[['#d','on']]]],
+
+[P(0)+`<h2>Answers · let's read them together</h2><div style="columns:2;font-size:1.1em;line-height:1.8">
+${[['since','Monday'],['since','2015'],['for','a long time'],['since','9 o\'clock'],['for','six months'],['since','I was ten'],['for','an hour']].map((w,i)=>`<div class="h" id="a${i+1}">${i+2}. <b class="o">${w[0]}</b> ${w[1]}</div>`).join('')}</div>
+<p class="center small h" id="a8">Tip: a number + days / years / minutes → <b class="o">for</b> · a day, a month, a year, a time → <b class="o">since</b></p>`,seq('a',8)],
+
+[P(1)+N(5)+`<h2>How to use</h2><div class="use">#1 for + a period: how long, until now</div>
+${TL([[0,'● start'],[30,'— — for ten years — —'],[92,'now']])}<div class="ex">
+<div class="h" id="e1"><span class="ic">🏙️</span>We<b class="o">'ve lived</b> in Tashkent for 12 years.</div><div class="h" id="e2"><span class="ic">💍</span>They<b class="o">'ve been</b> married for 25 years.</div>
+<div class="h" id="e3"><span class="ic">📱</span>I<b class="o">'ve had</b> this phone for six months.</div><div class="h" id="e4"><span class="ic">🤒</span>Aziz <b class="o">has been</b> ill for three days.</div>
+<div class="h" id="e5"><span class="ic">🚌</span>We<b class="o">'ve been waiting</b> for 20 minutes.</div><div class="h" id="e6"><span class="ic">🎹</span>Lola <b class="o">has played</b> the piano for years.</div></div>
+<p class="center small h" id="e7">for + a period: three days, two weeks, six months, a long time, ages</p>`,seq('e',7)],
+
+[P(1)+`<h2>How to use</h2><div class="use">#2 since + the start point: from then until now</div>
+${TL([[0,'2015 ●'],[30,'— — since 2015 — —'],[92,'now']])}<div class="ex">
+<div class="h" id="e1"><span class="ic">🤝</span>I<b class="o">'ve known</b> Aziz since we were six.</div><div class="h" id="e2"><span class="ic">🏥</span>Mum <b class="o">has worked</b> there since 2015.</div>
+<div class="h" id="e3"><span class="ic">☔</span>It<b class="o">'s been raining</b> since 7 o'clock.</div><div class="h" id="e4"><span class="ic">🏠</span>We<b class="o">'ve lived</b> in this flat since 2019.</div>
+<div class="h" id="e5"><span class="ic">⚽</span>I<b class="o">'ve liked</b> football since I was a child.</div><div class="h" id="e6"><span class="ic">📚</span>I<b class="o">'ve been learning</b> English since May.</div></div>
+<p class="center small h" id="e7">since + a day / a year / a time · or a past sentence: since <b>I was five</b>, since <b>we moved here</b></p>`,seq('e',7)],
+
+[P(1)+`<h2>How to use</h2><div class="use">#3 ago = before now → past simple (V2)</div>
+${TL([[0,'past'],[38,'✕ two weeks ago'],[92,'now']])}<div class="ex">
+<div class="h" id="e1"><span class="ic">✈️</span>My uncle <b class="o">came</b> back two weeks ago.</div><div class="h" id="e2"><span class="ic">📱</span>I <b class="o">bought</b> this phone a year ago.</div>
+<div class="h" id="e3"><span class="ic">🎂</span>My sister <b class="o">was</b> born ten years ago.</div><div class="h" id="e4"><span class="ic">🍽️</span>We <b class="o">had</b> plov an hour ago.</div>
+<div class="h" id="e5"><span class="ic">⚽</span>We <b class="o">watched</b> the match two days ago.</div><div class="h" id="e6"><span class="ic">📞</span>Grandma <b class="o">called</b> me ten minutes ago.</div></div>
+<p class="center small h" id="e7">⚠ ago → past simple: <span class="okw">He came two days ago.</span> <span class="x">He has come two days ago.</span></p>`,seq('e',7)],
+
+[P(1)+`<h2>How to use</h2><div class="use">#4 How long…? or When…? one story, two questions</div>
+<p class="center" style="margin:.1em 0">📅 Aziz arrived in Tashkent on Monday. Today is Thursday.</p><div style="font-size:.92em">
+<div class="band k h" id="e1">When <b class="o">did</b> Aziz <b class="o">arrive</b>? – Three days <b class="o">ago</b>. <span class="small">(past simple)</span></div>
+<div class="band g h" id="e2">How long <b class="o">has</b> he <b class="o">been</b> here? – <b class="o">For</b> three days. / <b class="o">Since</b> Monday. <span class="small">(present perfect)</span></div>
+<div class="band k h" id="e3">When <b class="o">did</b> you <b class="o">buy</b> your phone? – A year <b class="o">ago</b>.</div>
+<div class="band g h" id="e4">How long <b class="o">have</b> you <b class="o">had</b> it? – <b class="o">For</b> a year.</div>
+<div class="band k h" id="e5">When <b class="o">did</b> you <b class="o">start</b> English? – In September.</div>
+<div class="band g h" id="e6">How long <b class="o">have</b> you <b class="o">been learning</b> it? – <b class="o">Since</b> September.</div></div>`,seq('e',6)],
+
+[P(1)+`<h2>Mini review · how to use</h2><div class="formula">have / has + V3 + <b>for / since</b> &nbsp;·&nbsp; V2 + time + <b>ago</b></div>
+<div style="margin-top:.4em;line-height:1.6"><div class="h" id="a"><span class="o u">#1 for + a period</span> · I've lived here for ten years.</div>
+<div class="h" id="b"><span class="o u">#2 since + the start</span> · I've lived here since 2016.</div>
+<div class="h" id="c"><span class="o u">#3 ago = before now</span> · I moved here ten years ago.</div>
+<div class="h" id="d"><span class="o u">#4 How long…? / When…?</span> · How long have you lived here? / When did you move here?</div></div>
+<div class="done h" id="e">✓ How to use: done. Let's practise.</div>`,[['#a'],['#b'],['#c'],['#d'],['#e']].map(x=>[[x[0],'on']])],
+
+[P(1)+`<h2>Mini practice 2 · for, since or ago?</h2><div class="rv" style="columns:2;font-size:1em;line-height:1.75">
+${['I\'ve lived here '+gp('g1','for')+' ten years.','She called me an hour '+gp('g2','ago')+'.','We\'ve been friends '+gp('g3','since')+' 2019.','He moved to Samarkand three years '+gp('g4','ago')+'.','I haven\'t eaten '+gp('g5','since')+' breakfast.','They\'ve been waiting '+gp('g6','for')+' 30 minutes.','My cousin has worked in Russia '+gp('g7','since')+' May.','I saw that film a long time '+gp('g8','ago')+'.'].map((x,i)=>`<div>${i+1}. ${x}</div>`).join('')}</div>
+<p class="small center">⏸ Say the answers first. Tap to check.</p>`,seq('g',8)],
+
+[P(2)+N(6)+`<h2>Finished time or until now?</h2><div class="mt" style="height:${7*1.45}em;width:28em">
+${col('h',0,'<span class="hb on2">past simple</span> · finished time',['yesterday','last week / last year','in 2020','two days ago','when I was ten','When…? What time…?'],'id="c1"')}
+${col('h',14.5,'<span class="hb on2">present perfect</span> · until now',['ever / never','just / already / yet','for … (still true)','since …','today / this week','How long…?'],'id="c2"')}</div>
+<p class="center small h" id="f">Russian and Uzbek use one past tense here. English asks: <b>is the time finished?</b><br>Я видел его вчера = I <b class="o">saw</b> him yesterday · Я никогда не видел море = I<b class="o">'ve</b> never <b class="o">seen</b> the sea</p>`,
+[[['#c1','on']],[['#c2','on']],[['#f','on']]]],
+
+[P(2)+N(7)+`<h2>Compare: same verb, different meaning</h2><div class="pair">
+<div class="hd">present perfect · until now</div><div class="hd">past simple · finished time</div>
+${[['I<b class="o">\'ve lost</b> my key. <span class="small">(I can\'t find it now)</span>','I <b class="o">lost</b> my key yesterday.'],['Ben <b class="o">has gone</b> home. <span class="small">(he isn\'t here now)</span>','Ben <b class="o">went</b> home ten minutes ago.'],['<b class="o">Have</b> you ever <b class="o">been</b> to Bukhara? <span class="small">(in your life)</span>','<b class="o">Did</b> you <b class="o">go</b> to Bukhara last summer?'],['We<b class="o">\'ve lived</b> here for six years. <span class="small">(we still live here)</span>','We <b class="o">lived</b> in Fergana for six years. <span class="small">(not now)</span>'],['<b class="o">Have</b> you <b class="o">seen</b> Lola today? <span class="small">(today isn\'t finished)</span>','<b class="o">Did</b> you <b class="o">see</b> Lola yesterday?'],['Sam <b class="o">hasn\'t called</b> me yet.','Sam <b class="o">didn\'t call</b> me yesterday.']].map((p,i)=>`<div class="h" id="l${i+1}">${p[0]}</div><div class="h" id="r${i+1}">${p[1]}</div>`).join('')}</div>`,
+[1,2,3,4,5,6].flatMap(n=>[[['#l'+n,'on']],[['#r'+n,'on']]])],
+
+[P(2)+N(8)+`<h2>How we talk: start with present perfect → details in past simple</h2><div style="line-height:1.55;font-size:1em">
+<div class="h" id="d1">A: <b class="o">Have</b> you ever <b class="o">been</b> to Samarkand? <span class="small p">present perfect: your life</span></div>
+<div class="h" id="d2">B: Yes, I have. I<b class="o">'ve been</b> there twice.</div>
+<div class="h" id="d3">A: When <b class="o">did</b> you <b class="o">go</b> there last? <span class="small p">past simple: details</span></div>
+<div class="h" id="d4">B: I <b class="o">went</b> there last spring.</div>
+<div class="h" id="d5">A: What <b class="o">did</b> you <b class="o">see</b>?</div>
+<div class="h" id="d6">B: I <b class="o">saw</b> the Registan. It <b class="o">was</b> amazing!</div></div>
+<p class="center small h" id="d7">the first question = present perfect (ever, in your life) · when, where, what = past simple</p>`,seq('d',7)],
+
+[P(2)+`<h2>Mini practice 3 · present perfect or past?</h2><div style="font-size:.95em;line-height:1.55">
+${[['I (saw / have seen) Aziz yesterday.','saw'],['(Did you ever eat / Have you ever eaten) sushi?','Have you ever eaten'],['We (lived / have lived) here since 2018.','have lived'],['My uncle (moved / has moved) to Moscow two years ago.','moved'],['When (did you buy / have you bought) your bike?','did you buy'],['I (didn\'t see / haven\'t seen) Lola since Monday.','haven\'t seen'],['She (has been / was) ill last week.','was'],['I can\'t find my phone. I (lost / have lost) it.','have lost']].map((x,i)=>`<div>${i+1}. ${x[0]} → <b class="o h" id="g${i+1}">${x[1]}</b></div>`).join('')}</div>`,seq('g',8)],
+
+[P(2)+`<h2>Mini practice 3 · about you</h2><div style="font-size:1.05em;line-height:1.65">
+${['Have you ever been to Samarkand? → When did you go?','Have you ever won a prize? → What did you win?','How long have you lived in your home? → When did you move there?','How long have you known your best friend? → When did you meet?','Have you done your homework today? → When did you do it?','What did you do yesterday evening?'].map((q,i)=>`<div class="h" id="q${i+1}">${i+1}. ${q}</div>`).join('')}</div>
+<p class="small center">Answer in full: <b>Yes, I have. I went there last year.</b> / <b>For five years. We moved there in 2021.</b> Then ask me.</p>`,seq('q',6)],
+
+[P(3)+N(9)+`<h2>🚨 Common mistakes</h2><div style="font-size:1.05em;line-height:1.45">
+${[['I have seen Aziz yesterday.','I saw Aziz yesterday.'],['I live here since 2018.','I\'ve lived here since 2018.'],['We\'ve been friends since three years.','We\'ve been friends for three years.'],['She came ago two days.','She came two days ago.'],['When have you bought your phone?','When did you buy your phone?'],['He has moved to Moscow a year ago.','He moved to Moscow a year ago.']].map((m,i)=>`<div class="h" id="m${i+1}"><span class="x">${m[0]}</span> → <span class="okw h" id="k${i+1}">${m[1]}</span></div>`).join('')}</div>`,
+[1,2,3,4,5,6].flatMap(n=>[[['#m'+n,'on']],[['#k'+n,'on']]])],
+
+[P(3)+N(10)+`<h2>MINI REVIEW · copy this into your notes</h2><div class="cols" style="font-size:.88em;line-height:1.5">
+<div><b>FORM</b><br>have / has + V3 + <b class="o">for</b> + a period<br>have / has + V3 + <b class="o">since</b> + the start<br>V2 + time + <b class="o">ago</b> (past simple)<br>How long have you + V3 …? → For… / Since…<br>When did you + V1 …? → … ago</div>
+<div><b>HOW TO USE</b><br><b>past simple</b> = finished time: yesterday, last…, in 2020, … ago, When…?<br><b>present perfect</b> = until now: ever, never, yet, for, since, How long…?<br>Start with "Have you ever…?" → details in past simple.</div></div>`,[]]],
+
+"Day 1 · mini grammar: on / under / behind (Murphy 96)":[
+[N(11)+`<h2>Mini grammar · where is the cat?</h2><div class="cards">
+${[['next','next to','рядом с · yonida'],['between','between','между · orasida'],['front','in front of','перед · oldida'],['behind','behind','за, позади · orqasida'],['on','on','на · ustida'],['under','under','под · tagida'],['above','above / below','над / под · tepasida / pastida'],['opp','opposite','напротив · qarshisida']].map((c,i)=>`<div class="h" id="c${i+1}"><div class="pic">${PIC[c[0]]}</div><b>${c[1]}</b><span class="small">${c[2]}</span></div>`).join('')}</div>
+<p class="center small h" id="c9">In Uzbek the word comes after: <i>stol tagida</i>. In English it comes before: <b class="o">under</b> the table.</p>`,seq('c',9)],
+[`<h2>Examples</h2><div class="ex">
+<div class="h" id="e1"><span class="ic">🏦</span>The bank is <b class="o">opposite</b> our school.</div><div class="h" id="e2"><span class="ic">📱</span>My phone is <b class="o">under</b> the bed.</div>
+<div class="h" id="e3"><span class="ic">🪟</span>I sit <b class="o">next to</b> the window.</div><div class="h" id="e4"><span class="ic">👨‍👩‍👧</span>In the photo I'm <b class="o">between</b> Mum and Dad.</div>
+<div class="h" id="e5"><span class="ic">🚗</span>Dad's car is <b class="o">in front of</b> the house.</div><div class="h" id="e6"><span class="ic">🌳</span>There's a garden <b class="o">behind</b> our house.</div></div>
+<p class="center small h" id="e7">also: <b class="o">on the left</b> · <b class="o">on the right</b> · <b class="o">in the middle</b></p>`,seq('e',7)],
+[`<h2>Mini practice · where is the cat?</h2><div class="cards" style="grid-template-columns:repeat(3,1fr)">
+${[['between','between the boxes'],['on','on the box'],['under','under the table'],['behind','behind the box'],['next','next to the box'],['front','in front of the box']].map((c,i)=>`<div><div class="pic">${PIC[c[0]]}</div>${i+1}. The cat is… <b class="h" id="g${i+1}">${c[1]}</b></div>`).join('')}</div>`,seq('g',6)]],
+
+"Day 2 · Quick quiz · Have you ever…? + How long have you…?":[
+[`<h2>Quick quiz 1/2 · say it, then tap</h2><div style="font-size:1.05em;line-height:1.7">
+<div>1. ___ you ever ___ (be) to Samarkand?<br>→ <b class="o h" id="a1">Have you ever been to Samarkand?</b></div>
+<div>2. My mum has never ___ (fly) in a plane.<br>→ <b class="o h" id="a2">flown</b></div>
+<div>3. "Have you ever eaten sushi?" "No, I ___."<br>→ <b class="o h" id="a3">haven't</b></div></div>`,seq('a',3)],
+[`<h2>Quick quiz 2/2 · say it, then tap</h2><div style="font-size:1.05em;line-height:1.7">
+<div>4. How long ___ you ___ (know) your best friend?<br>→ <b class="o h" id="a1">How long have you known your best friend?</b></div>
+<div>5. been or gone? Dad isn't here. He's ___ to the market.<br>→ <b class="o h" id="a2">gone</b></div>
+<div>6. Correct it: I live in Tashkent for ten years.<br>→ <b class="o h" id="a3">I've lived in Tashkent for ten years.</b></div></div>`,seq('a',3)]],
+
+"Day 2 · mini grammar: afraid of, on holiday (Murphy 99)":[
+[N(12)+`<h2>Mini grammar · adjective + preposition</h2><div class="mt" style="height:${8*1.45}em;width:24em;font-size:.95em">
+${col('be',0,'<span class="hb on2">word + preposition</span>',['afraid of','good at','interested in','married to','angry with','different from','full of'])}
+${col('h',8.7,'example',['Are you afraid of dogs?','I\'m good at maths.','She\'s interested in art.','He\'s married to a doctor.','Why are you angry with me?','Tea is different from coffee.','The bus was full of people.'],'id="c2"')}
+${col('h',8.7,'<span class="small">русский · o‘zbekcha</span>',['боится · …dan qo‘rqadi','хорошо умеет · …ni yaxshi biladi','интересуется · …ga qiziqadi','женат на · …ga uylangan','злится на · …dan jahli chiqqan','отличается от · …dan farq qiladi','полный · …ga to‘la'].map(t=>`<span class="small">${t}</span>`),'id="c3"')}</div>
+<p class="center small h" id="f">After a preposition a verb takes <b class="o">-ing</b>: I'm good at draw<b class="o">ing</b>.</p>`,[[['#c2','on']],[['#c2','fade'],['#c3','on']],[['#f','on']]]],
+[`<h2>Fixed phrases: on holiday, by bus…</h2><div class="mt" style="height:${7*1.45}em;width:29em">
+${col('be',0,'<span class="hb on2">phrase</span>',['on holiday','on TV','on the phone','on time','by car / by bus','on foot'])}
+${col('h',8,'example',['Dad isn\'t at work. He\'s on holiday.','We watched the match on TV.','She\'s on the phone to Grandma.','The train was on time.','We went to Samarkand by train.','I go to school on foot.'],'id="c2"')}
+${col('h',8,'<span class="small">русский · o‘zbekcha</span>',['в отпуске · ta’tilda','по телевизору · televizorda','по телефону · telefonda','вовремя · o‘z vaqtida','на машине, на автобусе · mashinada, avtobusda','пешком · piyoda'].map(t=>`<span class="small">${t}</span>`),'id="c3"')}</div>`,
+[[['#c2','on']],[['#c2','fade'],['#c3','on']]]],
+[`<h2>Mini practice · which word?</h2><div class="rv" style="columns:2;font-size:1em;line-height:1.75">
+${['My little sister is afraid '+gp('g1','of')+' the dark.','Are you good '+gp('g2','at')+' football?','I\'m interested '+gp('g3','in')+' history.','Our teacher is never late. She\'s always '+gp('g4','on')+' time.','We went to Samarkand '+gp('g5','by')+' train.','I\'m not at work. I\'m '+gp('g6','on')+' holiday.','I watched the match '+gp('g7','on')+' TV.','My school is near, so I go '+gp('g8','on')+' foot.'].map((x,i)=>`<div>${i+1}. ${x}</div>`).join('')}</div>`,seq('g',8)]]};
+for(const k of Object.keys(DECKS))if(!k.startsWith('Day 1'))delete DECKS[k];
+let dk=Object.keys(DECKS)[0],i=0,step=0;
+const bar=document.getElementById('bar');bar.innerHTML=Object.keys(DECKS).map(k=>`<button>${k}</button>`).join('');
+[...bar.children].forEach((b,n)=>b.onclick=e=>{e.stopPropagation();dk=Object.keys(DECKS)[n];i=0;show()});
+const q=new URLSearchParams(location.search).get('d');if(q!==null&&Object.keys(DECKS)[q])dk=Object.keys(DECKS)[q];
+function apply(n){const st=DECKS[dk][i][1][n];st.forEach(([sel,c])=>document.querySelectorAll('#s '+sel).forEach(e=>e.classList.add(c)))}
+function show(){step=0;const L=DECKS[dk];document.getElementById('s').innerHTML=L[i][0]+`<div class="num">${i+1}/${L.length}</div>`;document.getElementById('pos').textContent=`${i+1} / ${L.length}`;[...bar.children].forEach((b,n)=>b.classList.toggle('on',Object.keys(DECKS)[n]==dk))}
+function go(d){const S=DECKS[dk][i][1];if(d>0&&step<S.length){apply(step++);return}const ni=Math.max(0,Math.min(DECKS[dk].length-1,i+d));if(ni==i)return;i=ni;show();if(d<0){while(step<DECKS[dk][i][1].length)apply(step++)}}
+document.onkeydown=e=>{if(e.key=='ArrowRight'||e.key==' ')go(1);if(e.key=='ArrowLeft')go(-1)};show();
+</script><script id="autofit">(function(){const o=show;
+function space(s){s.querySelectorAll('.mt').forEach(mt=>{const fs=parseFloat(getComputedStyle(mt).fontSize);const cols=[...mt.querySelectorAll(':scope>.col')].sort((a,b)=>a.offsetLeft-b.offsetLeft);let shift=0;
+for(let k=1;k<cols.length;k++){const p=cols[k-1],c=cols[k];if(c.offsetLeft===p.offsetLeft)continue;const need=p.offsetLeft+p.scrollWidth+fs*0.7;const cur=c.offsetLeft+shift;if(cur<need)shift+=need-cur;if(shift>0)c.style.left=(c.offsetLeft+shift)/fs+'em'}
+const last=cols[cols.length-1];if(last){const w=(last.offsetLeft+last.scrollWidth)/fs+0.5;if(w*fs>mt.offsetWidth)mt.style.width=w+'em'}})}
+show=function(){o();const s=document.getElementById("s");s.style.fontSize="";let mv=false;try{mv=DECKS[dk][i][1].some(st=>st.some(x=>!/^(on|on2|on3|showq)$/.test(x[1])))}catch(e){}if(!mv)space(s);let f=parseFloat(getComputedStyle(s).fontSize),n=0;while((s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)&&n++<16){f*=0.94;s.style.fontSize=f+"px"}};show()})()</script><style>@media (max-height:520px){#bar{padding:4px 6px 2px}#bar button{padding:5px 12px}.nav{padding:3px}.slide{aspect-ratio:auto!important;width:98vw!important;height:calc(100dvh - 82px)!important}}@media (orientation:portrait) and (max-width:700px){.slide{aspect-ratio:4/3!important;width:97vw!important}}#s>*,#s .mt{flex-shrink:0}#s .done{position:static!important;margin-top:auto;padding-top:.3em}#s:has(.note) h2{padding-right:6.2em}.tl2:not(:has(.ln)){margin-bottom:2.2em!important}.tl2:not(:has(.ln)) .lb{bottom:-2.5em!important}.tl2:has(.ln) .nw{height:1.35em!important}.tl2:has(.ln){height:3.8em!important}.tl2:has(.ln) .pt{top:2.75em!important}.tl .now{bottom:-1.9em!important}.tl:has(.now){margin-bottom:2em!important}.tlx{margin-bottom:2.3em!important}.tlx span{bottom:-2.15em!important}.tlx i{z-index:2}</style><div class="turn">Turn the phone sideways for a bigger slide</div><script>(function(){const o2=show;show=function(){o2();const s=document.getElementById('s');let ch=false;s.querySelectorAll('.mt').forEach(m=>{const h=Math.max(0,...[...m.querySelectorAll(':scope>.col')].map(c=>c.offsetTop+c.scrollHeight));if(h&&m.offsetHeight<h-1){m.style.height=h+'px';ch=true}});if(ch){let f=parseFloat(getComputedStyle(s).fontSize),n=0;while((s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)&&n++<16){f*=0.94;s.style.fontSize=f+'px';s.querySelectorAll('.mt').forEach(m=>{m.style.height='';const h=Math.max(0,...[...m.querySelectorAll(':scope>.col')].map(c=>c.offsetTop+c.scrollHeight));m.style.height=h+'px'})}}};show();const b=document.getElementById('bar'),K=Object.keys(DECKS);[...b.children].forEach((x,i)=>{const k=K[i];x.title=k;x.textContent=/mini grammar/i.test(k)?'Mini grammar':/quick quiz/i.test(k)?'Quick quiz':/review/i.test(k)?'Review':'Grammar'});if(b.children.length<2)b.classList.add('one');const t=(K[0]||'').replace(/^Day \d · /,'');document.title=t})()</script></body></html>

@@ -380,10 +380,8 @@ function home2Click(b, d) {
     const s = T.sheet, ym = payState().ym, amt = numVal('f-payamt'), k = sid + '|' + ym, date = s.date && s.date <= iso(TODAY) ? s.date : iso(TODAY), by = byValue(s);
     if (document.getElementById('f-paydisc')) { const dsc = numVal('f-paydisc'); if (dsc) S.pay.sdisc[k] = dsc; else delete S.pay.sdisc[k]; }
     if (amt) {
-      const pid = uid(); S.pay.pays.push({ id: pid, sid, date, amount: amt, by });
-      let box = []; try { box = JSON.parse(localStorage.getItem('teacher-to-budget') || '[]'); if (!Array.isArray(box)) box = []; } catch (e) { box = []; }
-      box.push({ id: uid(), pay: pid, amount: amt, person: st.name, group: g.name, ym, date, by });
-      try { localStorage.setItem('teacher-to-budget', JSON.stringify(box)); } catch (e) { /* full */ }
+      const pid = uid(), p = { id: pid, sid, date, amount: amt, by }; S.pay.pays.push(p);
+      tbSend('add', { ...p, m: ym }); // 21 Dec: this old path wrote entries without "op", so Budget never showed them
     }
     save(); closeSheetNow(); toast(amt ? `Saved · ${dDate(date)} · by ${by.toLowerCase()}` : 'Saved'); draw();
     return true;

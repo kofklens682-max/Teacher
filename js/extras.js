@@ -27,9 +27,21 @@
     } catch (e) { /* page stays as it was */ }
     return h;
   };
+  // 21 Dec (user: "who cares who paid? it just paid"): no "Who paid?" choice; only the date
+  SHEETS.xpay = function (sh) { const t = document.createElement('template'); t.innerHTML = sheetXPay(sh);
+    t.content.querySelectorAll('.tp-f').forEach((f) => { const sp = f.querySelector(':scope>span'); if (sp && /Who paid/i.test(sp.textContent)) f.remove(); }); return t.innerHTML; };
+  // 21 Dec (user: "I said someone paid, but it wasn't in Budget"): a paid extra charge now goes to Budget's "From Teacher" list too,
+  // marked as an extra (what), so Budget books it as plain income, not as a month's fee
+  const toBudget = (op, x, sid, date) => { const g = gById(x.gid), st = g && stuOf(g, sid); let l = tbRead(); const id = 'x-' + x.id + '-' + sid;
+    if (op === 'del' && l.some((y) => y.op === 'add' && y.id === id)) l = l.filter((y) => y.id !== id);
+    else l.push({ op, id, what: x.name, person: st ? st.name : '', group: g ? g.name : '', gid: g ? g.id : '', sid, m: (date || iso(TODAY)).slice(0, 7), amount: +x.amount, date: date || iso(TODAY), at: Date.now() });
+    try { if (l.length) localStorage.setItem(TB_KEY, JSON.stringify(l)); else localStorage.removeItem(TB_KEY); } catch (e) { toast('Could not tell Budget. Add it there by hand.'); } };
   const _hc = home2Click;
   home2Click = function (b, d) {
-    const isSave = d.xsave !== undefined, before = S.pay.extras.length, r = _hc.apply(this, arguments);
+    const isSave = d.xsave !== undefined, before = S.pay.extras.length, sh = T.sheet;
+    const x = sh && (d.xpgo !== undefined || d.xpundo !== undefined) ? S.pay.extras.find((e) => e.id === sh.key) : null, k = x && x.id + '|' + sh.sid, had = k && !!S.pay.xpaid[k];
+    const r = _hc.apply(this, arguments);
+    if (x) { const now = S.pay.xpaid[k]; if (!had && now) toBudget('add', x, sh.sid, now.date); else if (had && !now) toBudget('del', x, sh.sid); }
     if (isSave && S.pay.extras.length > before) setTimeout(() => toast('Saved · see it in Payments and on the student’s page'), 60);
     return r;
   };
