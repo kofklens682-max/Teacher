@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pre-Intermediate W6 slides · He said that… / I told you to…</title><style>@import url("https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap");
+:root{--o:#e8833a;--pu:#a855c7;--g:#dff3e2;--pk:#fbe1e6;--bl:#e1ecfb;--t:#1c1c1e;--red:#d33;--ok:#1f8a3b}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#e9e9ee;font-family:Andika,"Comic Sans MS",system-ui,sans-serif;color:var(--t)}
+.bar{display:flex;gap:6px;padding:8px;justify-content:center;flex-wrap:wrap;font-family:system-ui;font-size:14px}
+.bar button{border:0;background:#fff;padding:7px 12px;border-radius:16px;font:inherit;cursor:pointer}.bar button.on{background:#0a84ff;color:#fff}
+.stage{display:flex;align-items:center;justify-content:center;height:calc(100% - 100px)}
+.slide{background:#fff;width:min(96vw,calc((100vh - 116px)*16/9));aspect-ratio:16/9;border-radius:10px;box-shadow:0 4px 20px #0002;padding:3% 5%;position:relative;overflow:hidden;font-size:clamp(13px,2.15vw,28px);display:flex;flex-direction:column;cursor:pointer}
+.slide h2{margin:0 0 .45em;font-size:1.45em;color:var(--o);font-weight:700}
+.o{color:var(--o)}.p{color:var(--pu)}.b{font-weight:700}.u{text-decoration:underline;text-decoration-color:var(--o);text-underline-offset:4px}
+.big{font-size:2.3em;text-align:center;margin:auto;line-height:1.2}.small{font-size:.72em;color:#666}.center{text-align:center}
+table.f{border-collapse:collapse;margin:0 auto}table.f td{padding:.12em .7em}table.f td.s{color:var(--o);font-weight:700}
+.box{outline:3px solid var(--o);border-radius:4px;padding:0 .15em}
+.band{border-radius:6px;padding:.25em .7em;margin:.2em 0}.band.g{background:var(--g)}.band.k{background:var(--pk)}.band.q{background:var(--bl)}
+.band .lab{font-size:.8em;font-weight:700;color:#555;display:block;margin-bottom:.1em}
+.w{display:inline-flex;flex-direction:column;align-items:center;margin-right:.35em;vertical-align:bottom}.w i{font-style:normal;font-size:.5em;color:var(--o);font-weight:700;line-height:1}
+.x{color:var(--red);text-decoration:line-through}.okw{color:var(--ok);font-weight:700}
+.mist{display:grid;grid-template-columns:1fr 1fr;gap:.4em 1.2em;margin-top:.3em}.mist div:nth-child(odd){color:var(--red);text-decoration:line-through}.mist div:nth-child(even){color:var(--ok);font-weight:700}
+.tl{position:relative;height:2.6em;margin:.5em 0 1.4em;border-bottom:3px solid #333}.tl span{position:absolute;bottom:-1.5em;font-size:.65em;color:var(--o);font-weight:700}
+.chk{list-style:none;padding:0;margin:.2em 0;columns:2}.chk li:before{content:"✓ ";color:var(--ok);font-weight:700}
+.note{position:absolute;right:3%;top:3%;background:#fff3cd;border:2px dashed #e0a800;border-radius:10px;padding:.1em .5em;font-size:.7em;font-weight:700}
+.try{background:#f4f4f6;border-radius:8px;padding:.15em .6em;margin:.15em 0;min-height:1.5em}
+.f{visibility:hidden}.f.on{visibility:visible;animation:fi .35s}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+table.f{visibility:visible}
+.num{position:absolute;right:2%;bottom:2%;font-size:.5em;color:#aaa;font-family:system-ui}
+.nav{display:flex;justify-content:center;gap:10px;padding:6px;font-family:system-ui;font-size:14px}.nav button{border:0;background:#fff;border-radius:16px;padding:7px 16px;font:inherit;cursor:pointer}
+.row{display:flex;gap:1.1em;align-items:flex-start;justify-content:center;flex-wrap:wrap}.row>div{text-align:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+</style>
+<style>
+.h{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}.h.on{opacity:1;transform:none}
+.parts{display:flex;gap:.4em;font-size:.6em;font-family:system-ui;margin-bottom:.6em}.parts span{padding:.15em .6em;border-radius:1em;background:#f0f0f3;color:#999}.parts span.cur{background:#e8833a;color:#fff}
+.mt{position:relative;margin:.2em auto 0;font-size:1.05em}.mt .col{position:absolute;top:0;transition:transform .7s ease,opacity .6s}
+.mt .col div{height:1.45em;line-height:1.45em;white-space:nowrap}.mt .hd{font-weight:700;font-size:.85em;color:#333}
+.mt .be div:not(.hd){color:var(--o);font-weight:700}.mt .nt div:not(.hd){color:var(--red);font-weight:700}.mt .pu div:not(.hd){color:var(--pu);font-weight:700}
+.hb{display:inline-block;padding:0 .3em;border:2.5px solid transparent;border-radius:6px;transition:border-color .5s}.hb.ring{border-radius:50%}.hb.on2{border-color:var(--o)}
+.mt .col.mr{transform:translateX(1.9em)}
+.formula{text-align:center;font-size:.95em;margin-top:.3em}.formula b{color:var(--o)}
+.done{position:absolute;left:5%;bottom:5%;color:var(--ok);font-weight:700;font-size:.8em}
+.ex{display:grid;grid-template-columns:repeat(2,1fr);gap:.35em 1.4em;margin-top:.3em;font-size:.92em}.ex div{display:flex;gap:.45em;align-items:center}.ex .ic{font-size:1.25em}
+.use{font-size:1.25em;color:var(--o);text-decoration:underline;text-underline-offset:4px;margin:0 0 .3em}
+.gap{display:inline-block;min-width:2.6em;border-bottom:2px solid #333;text-align:center}.gap .h{color:var(--o);font-weight:700}
+.rv{line-height:1.5}.rv .h{display:inline}
+.tr{font-size:.68em;color:#777}.ans{color:var(--o);font-weight:700}
+</style></head><body>
+<div class="bar" id="bar"></div>
+<div class="stage"><div class="slide" id="s" onclick="go(1)"></div></div>
+<div class="nav"><button onclick="go(-1)">◀</button><span id="pos" style="padding-top:7px"></span><button onclick="go(1)">▶</button></div>
+<script>
+const P=n=>`<div class="parts">${['1 HE SAID THAT…','2 HOW TO USE','3 WANT / TELL YOU TO…','4 CHECK'].map((p,i)=>`<span class="${i==n?'cur':''}">${p}</span>`).join('')}</div>`;
+const N=n=>`<div class="note">✍ Notes box ${n}</div>`;
+const col=(cls,left,head,cells,extra='')=>`<div class="col ${cls}" style="left:${left}em" ${extra}><div class="hd">${head}</div>${cells.map(c=>`<div>${c}</div>`).join('')}</div>`;
+const EX=list=>`<div class="ex">${list.map((x,i)=>`<div class="h" id="e${i+1}"><span class="ic">${x[0]}</span><span>${x[1]}</span></div>`).join('')}</div>`;
+const ST=(pre,n)=>Array.from({length:n},(_,k)=>[['#'+pre+(k+1),'on']]);
+const O=s=>`<b class="o">${s}</b>`;
+const DECKS={
+"Day 1 · He said that… + I want you to… (Murphy 49 + 48)":[
+[`<div class="big">He <span class="o">said</span> that…<br><span class="o" style="font-size:.8em">I told you to…</span><div class="small">Murphy units 49 + 48 · Pre-Intermediate · Week 6 · Day 1</div><div class="small" style="margin-top:.6em">how to tell someone what another person said</div><div class="small" style="margin-top:.6em">1 He said that… → 2 How to use → 3 Want / tell you to… → 4 Check</div></div>`,[]],
+
+[P(0)+N(1)+`<h2>Grammar basics: what did he say?</h2>
+<div class="band g" style="font-size:1.1em">🗣️ Monday · Aziz: "<b>I</b> ${O('am')} hungry."</div>
+<div class="band q h" id="a" style="font-size:1.1em">📱 Tuesday · you tell me: Aziz said (that) <span class="hb" id="p">he</span> <span class="hb ring" id="v">was</span> hungry.</div>
+<div class="h" id="b" style="line-height:1.55;margin-top:.3em">We tell it <b>later</b> → the verb goes <b class="o">one step back</b>: am → <b class="o">was</b>.<br>And <b>I</b> → <b>he</b>: Aziz is not me!</div>
+<p class="center tr h" id="c">RU: Азиз сказал, что он голоден. · UZ: Aziz och ekanini aytdi.</p>
+<p class="center small h" id="d">In Russian and Uzbek the verb stays the same. In English it goes back: <span class="x">Aziz said he is hungry.</span> → <span class="okw">Aziz said he was hungry.</span></p>`,
+[[['#a','on']],[['#p','on2']],[['#v','on2']],[['#b','on']],[['#c','on']],[['#d','on']]]],
+
+[P(0)+N(2)+`<h2>One step back: the table</h2><div class="mt" style="height:${8*1.45}em;width:30em">
+${col('sb',0,'<span class="hb on2">he says</span>',['am / is','are','have / has','can','will','work / works','don\'t / doesn\'t'])}
+${col('h',7.8,'',['→','→','→','→','→','→','→'],'id="c2"')}
+${col('be h',9,'<span class="hb ring on2">he said</span>',['was','were','had','could','would','worked','didn\'t'],'id="c3"')}
+${col('h',13,'example',[`"I am hungry." → He said he was hungry.`,`"We are late." → They said they were late.`,`"I have a car." → She said she had a car.`,`"I can swim." → He said he could swim.`,`"I will call you." → She said she would call me.`,`"I work in a bank." → He said he worked in a bank.`,`"I don't like tea." → She said she didn't like tea.`].map(t=>`<span class="small">${t}</span>`),'id="c4"')}</div>
+<div class="formula h" id="f">said (that) + <b>one step back</b> · <span class="tr">that is not necessary: He said he was tired.</span></div>`,
+[[['#c2','on']],[['#c3','on']],[['#c4','on']],[['#f','on']]]],
+
+[P(0)+N(3)+`<h2>The people words change too</h2><div class="mt" style="height:${5*1.45}em;width:32em;font-size:.95em">
+${col('',0,'<span class="hb on2">they said</span>',[`Lola: "I love my job."`,`Timur: "We are from Andijan."`,`Malika: "My phone is broken."`,`Aziz: "Our team is the best."`])}
+${col('h',14.6,'',['→','→','→','→'],'id="c2"')}
+${col('h',15.8,'<span class="hb ring on2">you say</span>',[`Lola said ${O('she')} loved ${O('her')} job.`,`Timur said ${O('they')} were from Andijan.`,`Malika said ${O('her')} phone was broken.`,`Aziz said ${O('their')} team was the best.`],'id="c3"')}</div>
+<div class="formula h" id="f">I → <b>he / she</b> · my → <b>his / her</b> · we → <b>they</b> · our → <b>their</b></div>`,
+[[['#c2','on']],[['#c3','on']],[['#f','on']]]],
+
+[P(0)+N(4)+`<h2>say or tell?</h2><div class="mt" style="height:${6*1.45}em;width:22em">
+${col('sb',0,'verb',['He said','He told','She told','They said','I told'])}
+${col('be h',5.2,'<span class="hb ring on2">person</span>',['—','me','her mum','—','you'],'id="c2"')}
+${col('h',10,'',['(that)','(that)','(that)','(that)','(that)'].map(t=>`<span class="small">${t}</span>`),'id="c3"')}
+${col('h',12.6,'',['he was busy.','he was busy.','she was hungry.','it was cold.','I was tired!'],'id="c4"')}</div>
+<div class="formula h" id="f"><b>say</b> + no person · <b>tell</b> + PERSON (me, him, her, us, them = object!)</div>
+<p class="center small h" id="g"><span class="x">He said me</span> <span class="x">He told that</span> → <span class="okw">He told me that…</span> · <span class="tr">say = сказать · aytmoq · tell somebody = сказать кому-то · kimgadir aytmoq</span></p>`,
+[[['#c2','on']],[['#c3','on']],[['#c4','on']],[['#f','on']],[['#g','on']]]],
+
+[P(0)+`<h2>Grammar basics: the 2 patterns</h2>
+<div class="band g"><span class="lab">say</span>subject + <b class="o">said (that)</b> + one step back &nbsp; <span class="small">She said she was tired.</span></div>
+<div class="band q h" id="a"><span class="lab">tell + person</span>subject + <b class="o">told</b> + me / him / her… + <b class="o">(that)</b> + one step back &nbsp; <span class="small">She told me she was tired.</span></div>
+<div class="band k h" id="b"><span class="lab">one step back</span>am / is → was · are → were · have → had · can → could · will → would · work → worked · don't → didn't</div>
+<div class="done h" id="d">✓ Form: done. Let's practise.</div>`,[[['#a','on']],[['#b','on']],[['#d','on']]]],
+
+[P(0)+`<h2>Mini practice 1 · the first one together</h2>
+<div class="band g">1. Lola: "I'm hungry."</div><div class="band q h" id="a">→ Lola said (that) she was hungry.</div>
+<div class="try h" id="c">2. Timur: "I live in Chilonzor." &nbsp; 3. My parents: "We are busy." &nbsp; 4. Anvar: "I can't come." &nbsp; 5. Malika: "I will call you."</div>
+<p class="small center h" id="d">⏸ Your turn: report 2–5. Start with "… said…".</p>`,[[['#a','on']],[['#c','on']],[['#d','on']]]],
+
+[P(0)+`<h2>Answers · let's read them together</h2>
+<div class="band g">2. Timur said he <b class="o">lived</b> in Chilonzor.</div>
+<div class="band g h" id="a1">3. My parents said they <b class="o">were</b> busy.</div>
+<div class="band g h" id="a2">4. Anvar said he <b class="o">couldn't</b> come.</div>
+<div class="band g h" id="a3">5. Malika said she <b class="o">would</b> call me.</div>
+<p class="center small h" id="a4">Now say 2 and 4 with <b>told me</b>: <i>Timur told me he lived in Chilonzor.</i></p>`,ST('a',4)],
+
+[P(1)+N(5)+`<h2>How to use it</h2><div class="use">#1 you pass on what someone said</div>`+EX([
+['📞',`Mum ${O('said')} she ${O('was')} at the bazaar.`],['👨‍🏫',`The teacher ${O('said')} the lesson ${O('was')} at 3.`],
+['🤒',`Anvar ${O('said')} he ${O('didn\'t feel')} well.`],['🌧️',`The man on TV ${O('said')} it ${O('would')} rain.`],
+['🍽️',`Grandma ${O('said')} dinner ${O('was')} ready.`],['⚽',`Bobur ${O('said')} he ${O('liked')} Pakhtakor.`]]),ST('e',6)],
+
+[P(1)+`<h2>How to use it</h2><div class="use">#2 tell + person: who heard it</div>`+EX([
+['🤧',`Anvar ${O('told me')} he ${O('was')} ill.`],['💵',`I ${O('told my dad')} I ${O('needed')} money.`],
+['📱',`Lola ${O('told us')} she ${O('had')} a new phone.`],['👩‍⚕️',`The doctor ${O('told Mum')} I ${O('was')} OK.`],
+['🚗',`You ${O('told me')} you ${O('could')} drive!`],['🙏',`They ${O('told the teacher')} they ${O('were')} sorry.`]]),ST('e',6)],
+
+[P(1)+`<h2>How to use it</h2><div class="use">#3 promises and plans: will → would, can → could</div>`+EX([
+['⏰',`Kamola ${O('said')} she ${O('would')} come at 7.`],['🚲',`Dad ${O('told me')} he ${O('would')} buy me a new bike.`],
+['🎉',`He ${O('said')} he ${O('couldn\'t')} come to the party.`],['🕌',`They ${O('said')} they ${O('were going')} to Bukhara.`],
+['🤝',`You ${O('said')} you ${O('would')} help me!`],['🇰🇷',`My friend ${O('told me')} she ${O('could')} speak Korean.`]]),ST('e',6)],
+
+[P(1)+`<h2>Mini review · how to use it</h2><div class="formula"><b>said</b> (that) … · <b>told</b> + person (that) … · one step back</div>
+<div style="margin-top:.4em;line-height:1.6"><div class="h" id="a"><span class="o u">#1 pass on what someone said</span> · Mum said she was at the bazaar.</div>
+<div class="h" id="b"><span class="o u">#2 tell + person</span> · Anvar told me he was ill.</div>
+<div class="h" id="c"><span class="o u">#3 promises and plans</span> · Kamola said she would come at 7.</div></div>
+<div class="done h" id="d">✓ How to use: done. Let's practise.</div>`,[[['#a','on']],[['#b','on']],[['#c','on']],[['#d','on']]]],
+
+[P(1)+`<h2>Mini practice 2 · said or told?</h2><div class="rv" style="columns:2;font-size:1.02em">
+${[['She','told','me she was busy.'],['He','said','he was hungry.'],['I','told','my mum I was tired.'],['They','said','that the film was good.'],['What did you','say','?'],['','Tell','me the truth!'],['Aziz','told','us he was from Fergana.'],['The teacher','said','it was easy.']].map((x,i)=>`<div>${i+1}. ${x[0]} <span class="gap"><span class="h" id="g${i+1}">${x[1]}</span></span> ${x[2]}</div>`).join('')}</div>
+<p class="small center">⏸ Is there a person after the verb? → told. Tap to check.</p>`,ST('g',8)],
+
+[P(2)+N(6)+`<h2>want / ask / tell + person + to …</h2><div class="mt" style="height:${7*1.45}em;width:23em">
+${col('sb',0,'subject + verb',['I want','Mum wants','I\'d like','The teacher asked','Dad told','The doctor told'])}
+${col('be h',9.4,'<span class="hb ring on2">object</span>',['you','me','you','us','me','him'],'id="c2"')}
+${col('pu h',12,'',['to','to','to','to','to','to'],'id="c3"')}
+${col('h',13.6,'verb …',['help me.','clean my room.','meet my friend.','read the text.','come home early.','stay in bed.'],'id="c4"')}</div>
+<div class="formula h" id="f">want / would like / ask / tell + <b>me, you, him, her, us, them</b> + <b style="color:var(--pu)">to</b> + verb</div>
+<div class="band k h" id="g" style="font-size:.85em">RU: Я хочу, чтобы ты мне помог. · UZ: Menga yordam berishingni xohlayman.<br>English: <span class="okw">I want you to help me.</span> <span class="x">I want that you help me.</span> <span class="x">I want you help me.</span></div>`,
+[[['#c2','on']],[['#c3','on']],[['#c4','on']],[['#f','on']],[['#g','on']]]],
+
+[P(2)+N(7)+`<h2>Negative: <span style="color:var(--red)">not</span> to</h2><div class="mt" style="height:${5*1.45}em;width:26em">
+${col('sb',0,'subject + verb',['Mum told','The doctor told','I asked','The teacher told'])}
+${col('be',9.4,'object',['me','him','them','us'])}
+${col('nt h',12,'',['not','not','not','not'],'id="cn"')}
+${col('pu',12,'',['to','to','to','to'],'id="c3"')}
+${col('',13.6,'verb …',['be late.','eat sugar.','shout.','use phones in class.'],'id="c4"')}</div>
+<div class="formula h" id="f">told / asked + person + <b style="color:var(--red)">not</b> + to + verb</div>
+<p class="center small h" id="g"><span class="x">Mum told me don't be late.</span> → <span class="okw">Mum told me not to be late.</span></p>`,
+[[['#c3','mr'],['#c4','mr']],[['#cn','on']],[['#f','on']],[['#g','on']]]],
+
+[P(2)+N(8)+`<h2>Orders and requests → told / asked me to</h2>
+${[['🧹 Mum: "Clean your room!"','Mum told me to clean my room.'],['⏰ Mum: "Don\'t be late!"','She told me not to be late.'],['🙏 Aziz: "Can you help me, please?"','Aziz asked me to help him.'],['🪑 Teacher: "Please sit down."','The teacher asked us to sit down.']].map((x,i)=>`<div class="band g h" id="a${i+1}">${x[0]}</div><div class="band q h" id="b${i+1}" style="margin-left:1.5em">→ ${x[1]}</div>`).join('')}`,
+[1,2,3,4].flatMap(n=>[[['#a'+n,'on']],[['#b'+n,'on']]])],
+
+[P(2)+`<h2>How to use: want / would like you to</h2>`+EX([
+['👂',`I ${O('want you to')} listen.`],['👩‍⚕️',`My mum ${O('wants me to')} be a doctor.`],
+['🎂',`I${O('\'d like you to')} come to my birthday party.`],['📚',`The teacher ${O('wants us to')} read more.`],
+['🚗',`Dad ${O('doesn\'t want me to')} drive his car.`],['☎️',`${O('Do you want me to')} call you?`]]),ST('e',6)],
+
+[P(2)+N(9)+`<h2>⚠ make and let: NO to</h2><div class="mt" style="height:${5*1.45}em;width:21em">
+${col('sb',0,'subject',['He','Our teacher','Sue','My parents'])}
+${col('be',6.4,'<span class="hb ring on2">make / let</span>',['makes','made','let','let'])}
+${col('h',10.8,'object',['me','us','me','me'],'id="c2"')}
+${col('h',13.4,'verb (no to!)',['laugh.','work hard.','use her phone.','stay up late.'],'id="c3"')}</div>
+<p class="center h" id="f" style="font-size:.9em"><span class="okw">He makes me laugh.</span> <span class="x">He makes me to laugh.</span> · <b class="o">Let's</b> go! = let us go</p>
+<p class="center tr h" id="g">make = заставлять / смешить · majbur qilmoq · let = разрешать · ruxsat bermoq</p>`,
+[[['#c2','on']],[['#c3','on']],[['#f','on']],[['#g','on']]]],
+
+[P(2)+`<h2>Mini practice 3 · about you</h2><div style="font-size:1.05em;line-height:1.65">
+${['What does your mum always tell you to do?','What do your teachers ask you to do?','What do you want your friends to do this weekend?','What did your parents tell you not to do when you were little?','Do your parents let you stay up late?','What would you like me to explain again?'].map((q,i)=>`<div class="h" id="q${i+1}">${i+1}. ${q}</div>`).join('')}</div>
+<p class="small center">Answer in full sentences: <b>She tells me to…</b> / <b>They told me not to…</b> Then ask me.</p>`,ST('q',6)],
+
+[P(3)+N(10)+`<h2>🚨 Common mistakes</h2><div style="font-size:1.05em;line-height:1.45">
+${[['He said me that he was tired.','He told me (that) he was tired.'],['She told that she was busy.','She said (that) she was busy.'],['I want that you help me.','I want you to help me.'],['Mum told me don\'t be late.','Mum told me not to be late.'],['Aziz said he can swim.','Aziz said he could swim.'],['The teacher said us to read.','The teacher told us to read.']].map((m,i)=>`<div class="h" id="m${i+1}"><span class="x">${m[0]}</span> → <span class="okw h" id="k${i+1}">${m[1]}</span></div>`).join('')}</div>`,
+[1,2,3,4,5,6].flatMap(n=>[[['#m'+n,'on']],[['#k'+n,'on']]])],
+
+[P(3)+N(11)+`<h2>MINI REVIEW · copy this into your notes</h2><div class="cols" style="font-size:.92em;line-height:1.5">
+<div><b>HE SAID THAT…</b><br>said (that) + one step back<br>am/is → was · are → were · have → had<br>can → could · will → would · work → worked<br>I → he/she · my → his/her<br>say + no person · <b class="o">tell + person</b></div>
+<div><b>WANT / TELL YOU TO…</b><br>want / ask / tell + me, him… + <b class="o">to</b> + verb<br>told me <b style="color:var(--red)">not</b> to …<br>"Clean your room!" → She told me to clean my room.<br>make / let + me + verb (no to)<br><span class="x">I want that you…</span></div></div>`,[]]],
+
+"Day 1 · mini grammar: all / most / some / no (Murphy 75)":[
+[N(12)+`<h2>Mini grammar · all, most, some, no / none</h2><div class="mt" style="height:${5*1.45}em;width:31em">
+${col('sb',0,'',['<b>all</b> 100%','<b>most</b> 70%','<b>some</b> 30%','<b>no</b> 0%'])}
+${col('h',5,'<span class="hb on2">+ noun</span>',['all students','most students','some students','no students'],'id="c2"')}
+${col('h',12,'<span class="hb on2">+ of + the / my / them</span>',['all of the students','most of them','some of my friends','none of them'],'id="c3"')}
+${col('h',22,'<span class="small">русский · o‘zbekcha</span>',['все · hammasi','большинство · ko‘pchiligi','некоторые · ba’zilari','никто · hech biri'].map(t=>`<span class="small">${t}</span>`),'id="c4"')}</div>
+<p class="center h" id="f" style="font-size:.9em">people in general: <span class="okw">Most people like holidays.</span> <span class="x">Most of people</span> · "of" only before the / my / these / them</p>`,
+[[['#c2','on']],[['#c3','on']],[['#c4','on']],[['#f','on']]]],
+[`<h2>Examples</h2><div style="font-size:1.05em;line-height:1.65">
+${[`<b class="o">All</b> my friends like football.`,`<b class="o">Most</b> students in my class have a phone.`,`<b class="o">Some of</b> my friends live in Chilonzor.`,`<b class="o">None of</b> my friends smoke.`,`<b class="o">All of</b> us were tired after the trip.`,`<b class="o">Most of</b> the shops close at 9.`].map((x,i)=>`<div class="h" id="e${i+1}">${x}</div>`).join('')}</div>`,ST('e',6)],
+[`<h2>Mini practice · choose</h2><div style="font-size:1.05em;line-height:1.7">
+${[[`(Most / Most of) people like holidays.`,`Most`],[`(Some / Some of) my friends are from Bukhara.`,`Some of`],[`"How many of your friends smoke?" "___ of them."`,`None`],[`___ the students came to the lesson. 100%!`,`All`],[`(No / None) of the shops were open.`,`None`],[`___ of the food was delicious. (Most / None)`,`Most`]].map((x,i)=>`<div>${i+1}. ${x[0]} → <b class="o h" id="g${i+1}">${x[1]}</b></div>`).join('')}</div>`,ST('g',6)]],
+
+"Day 2 · quick quiz: passive (is done / was done)":[
+[`<h2>Quick quiz · passive (week 5)</h2><div style="font-size:1.02em;line-height:1.65">
+${[[`Plov ___ (cook) in a big kazan.`,`is cooked`],[`The Kalyan Minaret ___ (build) in 1127.`,`was built`],[`My phone ___ (steal) yesterday.`,`was stolen`],[`English ___ (speak) all over the world.`,`is spoken`],[`___ these T-shirts made in Tashkent?`,`Are`],[`When ___ you ___ (born)?`,`were … born`]].map((x,i)=>`<div>${i+1}. ${x[0]} → <span class="ans h" id="g${i+1}">${x[1]}</span></div>`).join('')}</div>
+<p class="small center">⏸ Say the answer, then tap. is / are / was / were + 3rd form.</p>`,ST('g',6)]],
+
+"Day 2 · mini grammar: both / either / neither (Murphy 76)":[
+[N(13)+`<h2>Mini grammar · both, either, neither (for TWO)</h2><div class="mt" style="height:${4*1.45}em;width:31em">
+${col('sb',0,'',['<b>both</b>','<b>either</b>','<b>neither</b>'])}
+${col('h',4.2,'<span class="hb on2">meaning</span>',['👍👍 the two','👍 or 👍 one, any one','👎👎 not one, not the other'].map(t=>`<span class="small">${t}</span>`),'id="c2"')}
+${col('h',14.4,'<span class="hb on2">+ of + the / my / them</span>',['both of my parents','either of them','neither of us'],'id="c3"')}
+${col('h',23.6,'<span class="small">русский · o‘zbekcha</span>',['оба · ikkalasi ham','один из двух · biri','ни один · hech biri'].map(t=>`<span class="small">${t}</span>`),'id="c4"')}</div>
+<p class="center h" id="f" style="font-size:.9em"><b class="o">both</b> … and … · <b class="o">either</b> … or … · <b class="o">neither</b> … nor …</p>
+<p class="center small h" id="g">neither = already negative: <span class="okw">Neither of us can swim.</span> <span class="x">Neither of us can't swim.</span></p>`,
+[[['#c2','on']],[['#c3','on']],[['#c4','on']],[['#f','on']],[['#g','on']]]],
+[`<h2>Examples</h2><div style="font-size:1.05em;line-height:1.65">
+${[`<b class="o">Both</b> my parents are teachers.`,`"Tea or coffee?" "<b class="o">Either</b>. I don't mind."`,`<b class="o">Neither of</b> us can swim.`,`I like <b class="o">both</b> plov <b class="o">and</b> manti.`,`We can go <b class="o">either</b> on Saturday <b class="o">or</b> on Sunday.`,`<b class="o">Neither</b> Aziz <b class="o">nor</b> Bobur came to the party.`].map((x,i)=>`<div class="h" id="e${i+1}">${x}</div>`).join('')}</div>`,ST('e',6)],
+[`<h2>Mini practice · both, either or neither?</h2><div style="font-size:1.05em;line-height:1.7">
+${[[`I've got two sisters. ___ of them are students.`,`Both`],[`"Monday or Tuesday?" "___ is OK for me."`,`Either`],[`___ of my parents speaks English. (0 of 2)`,`Neither`],[`You can take ___ bus. They both go to Chorsu.`,`either`],[`___ Lola and Malika like music.`,`Both`],[`The film was ___ funny nor interesting.`,`neither`]].map((x,i)=>`<div>${i+1}. ${x[0]} → <b class="o h" id="g${i+1}">${x[1]}</b></div>`).join('')}</div>`,ST('g',6)]]};
+const css=document.createElement('style');css.textContent='.mvq{transform:translateX(-6em)}.mvq2{transform:translateX(3.4em)}.mvq3{transform:translateX(-2em)}';document.head.appendChild(css);
+for(const k of Object.keys(DECKS))if(!k.startsWith('Day 2'))delete DECKS[k];
+let dk=Object.keys(DECKS)[0],i=0,step=0;
+const bar=document.getElementById('bar');bar.innerHTML=Object.keys(DECKS).map(k=>`<button>${k}</button>`).join('');
+[...bar.children].forEach((b,n)=>b.onclick=e=>{e.stopPropagation();dk=Object.keys(DECKS)[n];i=0;show()});
+const q=new URLSearchParams(location.search).get('d');if(q!==null&&Object.keys(DECKS)[q])dk=Object.keys(DECKS)[q];
+function apply(n){const st=DECKS[dk][i][1][n];st.forEach(([sel,c])=>document.querySelectorAll('#s '+sel).forEach(e=>e.classList.add(c)))}
+function show(){step=0;const L=DECKS[dk];document.getElementById('s').innerHTML=L[i][0]+`<div class="num">${i+1}/${L.length}</div>`;document.getElementById('pos').textContent=`${i+1} / ${L.length}`;[...bar.children].forEach((b,n)=>b.classList.toggle('on',Object.keys(DECKS)[n]==dk))}
+function go(d){const S=DECKS[dk][i][1];if(d>0&&step<S.length){apply(step++);return}const ni=Math.max(0,Math.min(DECKS[dk].length-1,i+d));if(ni==i)return;i=ni;show();if(d<0){while(step<DECKS[dk][i][1].length)apply(step++)}}
+document.onkeydown=e=>{if(e.key=='ArrowRight'||e.key==' ')go(1);if(e.key=='ArrowLeft')go(-1)};show();
+</script><script id="autofit">(function(){const o=show;
+function space(s){s.querySelectorAll('.mt').forEach(mt=>{const fs=parseFloat(getComputedStyle(mt).fontSize);const cols=[...mt.querySelectorAll(':scope>.col')].sort((a,b)=>a.offsetLeft-b.offsetLeft);let shift=0;
+for(let k=1;k<cols.length;k++){const p=cols[k-1],c=cols[k];if(c.offsetLeft===p.offsetLeft)continue;const need=p.offsetLeft+p.scrollWidth+fs*0.7;const cur=c.offsetLeft+shift;if(cur<need)shift+=need-cur;if(shift>0)c.style.left=(c.offsetLeft+shift)/fs+'em'}
+const last=cols[cols.length-1];if(last){const w=(last.offsetLeft+last.scrollWidth)/fs+0.5;if(w*fs>mt.offsetWidth)mt.style.width=w+'em'}})}
+show=function(){o();const s=document.getElementById("s");s.style.fontSize="";let mv=false;try{mv=DECKS[dk][i][1].some(st=>st.some(x=>!/^(on|on2|on3|showq)$/.test(x[1])))}catch(e){}if(!mv)space(s);let f=parseFloat(getComputedStyle(s).fontSize),n=0;while((s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)&&n++<16){f*=0.94;s.style.fontSize=f+"px"}};show()})()</script></body></html>

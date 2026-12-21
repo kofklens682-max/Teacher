@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elementary W9 slides · will / shall</title><style>@import url("https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap");
+:root{--o:#e8833a;--pu:#a855c7;--g:#dff3e2;--pk:#fbe1e6;--bl:#e1ecfb;--t:#1c1c1e;--red:#d33;--ok:#1f8a3b}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#e9e9ee;font-family:Andika,"Comic Sans MS",system-ui,sans-serif;color:var(--t)}
+.bar{display:flex;gap:6px;padding:8px;justify-content:center;flex-wrap:wrap;font-family:system-ui;font-size:14px}
+.bar button{border:0;background:#fff;padding:7px 12px;border-radius:16px;font:inherit;cursor:pointer}.bar button.on{background:#0a84ff;color:#fff}
+.stage{display:flex;align-items:center;justify-content:center;height:calc(100% - 100px)}
+.slide{background:#fff;width:min(96vw,calc((100vh - 116px)*16/9));aspect-ratio:16/9;border-radius:10px;box-shadow:0 4px 20px #0002;padding:3% 5%;position:relative;overflow:hidden;font-size:clamp(13px,2.15vw,28px);display:flex;flex-direction:column;cursor:pointer}
+.slide h2{margin:0 0 .45em;font-size:1.45em;color:var(--o);font-weight:700}
+.o{color:var(--o)}.p{color:var(--pu)}.b{font-weight:700}.u{text-decoration:underline;text-decoration-color:var(--o);text-underline-offset:4px}
+.big{font-size:2.3em;text-align:center;margin:auto;line-height:1.2}.small{font-size:.72em;color:#666}.center{text-align:center}
+table.f{border-collapse:collapse;margin:0 auto}table.f td{padding:.12em .7em}table.f td.s{color:var(--o);font-weight:700}
+.box{outline:3px solid var(--o);border-radius:4px;padding:0 .15em}
+.band{border-radius:6px;padding:.25em .7em;margin:.2em 0}.band.g{background:var(--g)}.band.k{background:var(--pk)}.band.q{background:var(--bl)}
+.band .lab{font-size:.8em;font-weight:700;color:#555;display:block;margin-bottom:.1em}
+.w{display:inline-flex;flex-direction:column;align-items:center;margin-right:.35em;vertical-align:bottom}.w i{font-style:normal;font-size:.5em;color:var(--o);font-weight:700;line-height:1}
+.x{color:var(--red);text-decoration:line-through}.okw{color:var(--ok);font-weight:700}
+.mist{display:grid;grid-template-columns:1fr 1fr;gap:.4em 1.2em;margin-top:.3em}.mist div:nth-child(odd){color:var(--red);text-decoration:line-through}.mist div:nth-child(even){color:var(--ok);font-weight:700}
+.tl{position:relative;height:2.6em;margin:.5em 0 1.4em;border-bottom:3px solid #333}.tl span{position:absolute;bottom:-1.5em;font-size:.65em;color:var(--o);font-weight:700}
+.chk{list-style:none;padding:0;margin:.2em 0;columns:2}.chk li:before{content:"✓ ";color:var(--ok);font-weight:700}
+.note{position:absolute;right:3%;top:3%;background:#fff3cd;border:2px dashed #e0a800;border-radius:10px;padding:.1em .5em;font-size:.7em;font-weight:700}
+.try{background:#f4f4f6;border-radius:8px;padding:.15em .6em;margin:.15em 0;min-height:1.5em}
+.f{visibility:hidden}.f.on{visibility:visible;animation:fi .35s}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+table.f{visibility:visible}
+.num{position:absolute;right:2%;bottom:2%;font-size:.5em;color:#aaa;font-family:system-ui}
+.nav{display:flex;justify-content:center;gap:10px;padding:6px;font-family:system-ui;font-size:14px}.nav button{border:0;background:#fff;border-radius:16px;padding:7px 16px;font:inherit;cursor:pointer}
+.row{display:flex;gap:1.1em;align-items:flex-start;justify-content:center;flex-wrap:wrap}.row>div{text-align:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+</style>
+<style>
+.h{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}.h.on{opacity:1;transform:none}
+.parts{display:flex;gap:.4em;font-size:.6em;font-family:system-ui;margin-bottom:.6em}.parts span{padding:.15em .6em;border-radius:1em;background:#f0f0f3;color:#999}.parts span.cur{background:#e8833a;color:#fff}
+.mt{position:relative;margin:.2em auto 0;font-size:1.05em}.mt .col{position:absolute;top:0;transition:transform .7s ease,opacity .6s}
+.mt .col div{height:1.45em;line-height:1.45em;white-space:nowrap}.mt .hd{font-weight:700;font-size:.85em;color:#333}
+.mt .be div:not(.hd){color:var(--o);font-weight:700}.mt .nt div:not(.hd){color:var(--red);font-weight:700}
+.hb{display:inline-block;padding:0 .3em;border:2.5px solid transparent;border-radius:6px;transition:border-color .5s}.hb.ring{border-radius:50%}.hb.on2{border-color:var(--o)}
+.ct{color:var(--o);font-weight:700;opacity:0;transition:opacity .6s .3s}.on3 .ct{opacity:1}
+.mv-l{transform:translateX(-3.6em)}.mv-r{transform:translateX(3.6em)}.fade{opacity:0}
+.qm{opacity:0;transition:opacity .5s}.showq .qm{opacity:1}.showq .dot{display:none}
+.formula{text-align:center;font-size:.95em;margin-top:.3em}.formula b{color:var(--o)}
+.done{position:absolute;left:5%;bottom:5%;color:var(--ok);font-weight:700;font-size:.8em}
+.ex{display:grid;grid-template-columns:repeat(2,1fr);gap:.35em 1.4em;margin-top:.3em}.ex div{display:flex;gap:.45em;align-items:center}.ex .ic{font-size:1.25em}
+.use{font-size:1.25em;color:var(--o);text-decoration:underline;text-underline-offset:4px;margin:0 0 .3em}
+.gap{display:inline-block;min-width:2.6em;border-bottom:2px solid #333;text-align:center}.gap .h{color:var(--o);font-weight:700}
+.rv{line-height:1.5}.rv .h{display:inline}
+table.f{visibility:visible}
+.tr{font-size:.62em;color:#777;font-weight:400}
+/* week 9 table moves */ .q28{transform:translateX(2.8em)}
+.l24{transform:translateX(-2.4em)}.r24{transform:translateX(2.4em)}
+.qbe{transform:translateX(-4.8em)}.qsb{transform:translateX(3em)}.qrs{transform:translateX(-1em)}
+.tl .dot2{position:absolute;bottom:-.45em;width:.8em;height:.8em;border-radius:50%;background:var(--o)}
+</style></head><body>
+<div class="bar" id="bar"></div>
+<div class="stage"><div class="slide" id="s" onclick="go(1)"></div></div>
+<div class="nav"><button onclick="go(-1)">◀</button><span id="pos" style="padding-top:7px"></span><button onclick="go(1)">▶</button></div>
+<script>
+const P=n=>`<div class="parts">${['1 FORM','2 HOW TO USE','3 QUESTIONS & COMPARE','4 CHECK'].map((p,i)=>`<span class="${i==n?'cur':''}">${p}</span>`).join('')}</div>`;
+const N=n=>`<div class="note">✍ Notes box ${n}</div>`;
+const col=(cls,left,head,cells,extra='')=>`<div class="col ${cls}" style="left:${left}em" ${extra}><div class="hd">${head}</div>${cells.map(c=>`<div>${c}</div>`).join('')}</div>`;
+const ST=(p,n)=>Array.from({length:n},(_,k)=>[['#'+p+(k+1),'on']]);
+// example slide: icon + sentence, one by one
+const EX=(part,note,title,use,items,top='',tail='')=>[P(part)+(note?N(note):'')+`<h2>${title}</h2><div class="use">${use}</div>${top}<div class="ex">${items.map((x,k)=>`<div class="h" id="e${k+1}"><span class="ic">${x[0]}</span><span>${x[1]}</span></div>`).join('')}</div>${tail?`<p class="center small h" id="e${items.length+1}">${tail}</p>`:''}`,ST('e',items.length+(tail?1:0))];
+// gap line: [before, answer, after]
+const GL=(x,i)=>`<div>${i+1}. ${x[0]} <span class="gap"><span class="h" id="g${i+1}">${x[1]}</span></span> ${x[2]}</div>`;
+const MIS=list=>`<div style="font-size:1.05em;line-height:1.5">${list.map((m,i)=>`<div class="h" id="m${i+1}"><span class="x">${m[0]}</span> → <span class="okw h" id="k${i+1}">${m[1]}</span></div>`).join('')}</div>`;
+const MS=n=>Array.from({length:n},(_,k)=>k+1).flatMap(n=>[[['#m'+n,'on']],[['#k'+n,'on']]]);
+const SUB=['I','You','He','She','It','We','They'],QS=['I','you','he','she','it','we','they'],
+WL=Array(7).fill('will'),VB=['be','need','call','be','rain','win','come'],
+REST=['at home tonight.','a coat.','you tomorrow.','late.','this evening.','the match.','to the party.'];
+const H8=8*1.45;
+const DECKS={
+"Day 1 · will / shall (Murphy 23–24)":[
+[`<div class="big">the future with<br><span class="o">will · won't · shall</span><div class="small">Murphy units 23–24 · Elementary · Week 9 · Day 1</div><div class="small" style="margin-top:1em">1 Form → 2 How to use → 3 Questions & compare → 4 Check</div></div>`,[]],
+// 1 FORM
+[P(0)+N(1)+`<h2>will: the table</h2><div class="mt" style="height:${H8}em;width:20em">
+${col('sb',0,'<span class="hb" id="h1">subject</span>',SUB)}
+${col('be h',4.8,'<span class="hb ring" id="h2">will</span>',WL,'id="c2"')}
+${col('h',7.6,'<span class="hb" id="h3">verb</span>',VB,'id="c3"')}
+${col('h',11,'',REST,'id="c4"')}</div>
+<div class="formula h" id="f">subject + <b>will</b> + verb · the same for everybody: <span class="x">he wills</span> <span class="x">will to call</span><br><span class="tr">I will call you. = Я позвоню тебе. · Senga qo‘ng‘iroq qilaman.</span></div>`,
+[[['#c2','on']],[['#c3','on']],[['#c4','on']],[['#h1','on2'],['#h2','on2'],['#h3','on2'],['#f','on']]]],
+[P(0)+N(2)+`<h2>Sound natural! will → 'll</h2><div class="mt" id="mt" style="height:${H8}em;width:20em">
+${col('sb',0,'subject',SUB.map(s=>s+`<span class="ct">'ll</span>`))}
+${col('be',4.8,'will',WL,'id="c2"')}
+${col('',7.6,'verb',VB,'id="c3"')}
+${col('',11,'',REST,'id="c4"')}</div>
+<div class="formula h" id="f">Say it 3 times: <b>I'll, I'll, I'll</b> be at home tonight.</div>`,
+[[['#c2','fade'],['#mt','on3']],[['#c3','l24'],['#c4','l24']],[['#f','on']]]],
+[P(0)+N(3)+`<h2>Negative: will + <span style="color:var(--red)">not</span> = won't</h2><div class="mt" style="height:${H8}em;width:22.5em">
+${col('sb',0,'subject',SUB)}${col('be',4.8,'will',WL)}
+${col('nt h',7.6,'',SUB.map(()=>'not'),'id="c6"')}
+${col('',7.6,'verb',VB,'id="c3"')}
+${col('',11,'',REST,'id="c4"')}</div>
+<div class="formula h" id="f">will <b style="color:var(--red)">not</b> = <b style="color:var(--red)">won't</b> /wəʊnt/ · I won't be late. <span class="small">(won't ≠ want!)</span></div>`,
+[[['#c3','r24'],['#c4','r24']],[['#c6','on']],[['#f','on']]]],
+[P(0)+N(4)+`<h2>Question: will goes first</h2><div class="mt" id="mt" style="height:${H8}em;width:20em">
+${col('sb',0,'subject',QS,'id="c1"')}${col('be',4.8,'will',Array(7).fill('Will'),'id="c2"')}
+${col('',7.6,'verb',VB,'id="c3"')}
+${col('',11,'',REST.map(r=>r.slice(0,-1)+'<span class="dot">.</span><span class="qm">?</span>'),'id="c4"')}</div>
+<div class="formula h" id="f"><b>Will</b> + subject + verb … <b>?</b> · Will you be at home tonight?</div>`,
+[[['#c2','qbe'],['#c1','q28'],['#c3','qrs'],['#c4','qrs']],[['#mt','showq']],[['#f','on']]]],
+[P(0)+N(5)+`<h2>Shall I …? Shall we …? <span class="small">(only I and we)</span></h2><div class="mt" style="height:${5*1.45}em;width:28.5em;font-size:.95em">
+${col('be',0,'<span class="hb ring on2">Shall</span>',Array(4).fill('Shall'))}
+${col('h',3.4,'I/we',['I','I','we','we'],'id="c2"')}
+${col('h',5.6,'verb',['open','help','go','meet'],'id="c3"')}
+${col('h',8.6,'',['the window?','you?','for a walk?','at 6?'],'id="c4"')}
+${col('h',15,'<span class="small">русский · o‘zbekcha</span>',['Мне открыть окно? · Derazani ochaymi?','Тебе помочь? · Yordam beraymi?','Пойдём погуляем? · Sayrga chiqaylikmi?','Встретимся в 6? · Soat 6 da uchrashaylikmi?'].map(t=>`<span class="tr">${t}</span>`),'id="c5"')}</div>
+<div class="formula h" id="f"><b>Shall I</b> …? = I can do it for you. Do you want it? · <b>Shall we</b> …? = Let's … — OK?<br><span class="small">What <b>shall</b> we do tonight? · Where <b>shall</b> we go?</span></div>`,
+[[['#c2','on']],[['#c3','on']],[['#c4','on']],[['#c5','on']],[['#f','on']]]],
+[P(0)+`<h2>Grammar basics: the forms</h2>
+<div class="band g"><span class="lab">+ positive</span>subject + <b class="o">will ('ll)</b> + verb &nbsp; <span class="small">It'll be sunny tomorrow.</span></div>
+<div class="band k h" id="a"><span class="lab">− negative</span>subject + <b style="color:var(--red)">won't</b> + verb &nbsp; <span class="small">It won't be sunny tomorrow.</span></div>
+<div class="band q h" id="b"><span class="lab">? question</span><b class="o">Will</b> + subject + verb … ? &nbsp; <span class="small">Will it be sunny tomorrow?</span></div>
+<div class="band q h" id="c"><span class="lab">? offer / idea</span><b class="o">Shall I / Shall we</b> + verb … ? &nbsp; <span class="small">Shall I close the window?</span></div>
+<div class="done h" id="d">✓ Form: done. Let's practise.</div>`,[[['#a','on']],[['#b','on']],[['#c','on']],[['#d','on']]]],
+[P(0)+`<h2>Mini practice 1 · the first one together</h2>
+<div class="band g">1. It'll be sunny tomorrow.</div><div class="band k h" id="a">It won't be sunny tomorrow.</div><div class="band q h" id="b">Will it be sunny tomorrow?</div>
+<div class="try h" id="c">2. You'll need a coat. &nbsp; 3. They'll come to the party. &nbsp; 4. Dad will be late.</div>
+<p class="small center h" id="d">⏸ Your turn: make − and ? for 2, 3 and 4.</p>`,[[['#a','on']],[['#b','on']],[['#c','on']],[['#d','on']]]],
+[P(0)+`<h2>Answers · let's read them together</h2>
+<div class="band g">2. You'll need a coat.</div><div class="band k h" id="a1">You won't need a coat.</div><div class="band q h" id="a2">Will you need a coat?</div>
+<div class="band g h" id="a3">3. They'll come to the party.</div><div class="band k h" id="a4">They won't come to the party.</div><div class="band q h" id="a5">Will they come to the party?</div>
+<div class="band g h" id="a6">4. Dad will be late.</div><div class="band k h" id="a7">Dad won't be late.</div><div class="band q h" id="a8">Will Dad be late?</div>`,ST('a',8)],
+// 2 HOW TO USE
+EX(1,6,'How to use will','#1 the future: facts and what I think',[['🎂',"I<b class='o'>'ll be</b> 14 next month."],['☀️',"It<b class='o'>'ll be</b> hot in Tashkent tomorrow."],['🏆',"I think Uzbekistan <b class='o'>will win</b>."],['📝',"I'm sure you<b class='o'>'ll pass</b> the exam."],['🌂',"I don't think it <b class='o'>will rain</b>."],['🤖',"In 2050 robots <b class='o'>will do</b> our homework."]],
+'',"We often say: I think … will · I'm sure … will · I don't think … will · probably"),
+EX(1,0,'How to use will','#2 I decide NOW (at the moment I speak)',[['🥤',"\"I'm thirsty.\" — \"I<b class='o'>'ll get</b> you some water.\""],['📱',"\"Your phone is ringing!\" — \"OK, I<b class='o'>'ll answer</b> it.\""],['🥶',"It's cold. I think I<b class='o'>'ll wear</b> my jacket."],['🍽️',"\"What would you like?\" — \"I<b class='o'>'ll have</b> plov, please.\""],['😴',"I'm tired. I think I<b class='o'>'ll go</b> to bed."],['🌧️',"It's raining. I don't think I<b class='o'>'ll go</b> out."]],
+`<div class="tl"><span style="left:0">before: no plan</span><span style="left:42%">💡 now: I decide → I'll …</span></div>`,"No plan before → the idea comes NOW → I'll …"),
+EX(1,0,'How to use will','#3 offers and promises',[['🎒',"Your bag looks heavy. I<b class='o'>'ll carry</b> it."],['📞',"I<b class='o'>'ll call</b> you tomorrow, OK?"],['🤐',"I <b class='o'>won't tell</b> anybody. I promise."],['📚',"I<b class='o'>'ll help</b> you with your homework."],['💸',"I<b class='o'>'ll pay</b> you back on Monday."],['🚗',"Don't worry, I<b class='o'>'ll take</b> you to the station."]],
+'',"<span class='tr'>Я помогу тебе. · Senga yordam beraman.</span>"),
+EX(1,0,'How to use shall','#4 Shall I …? (offer) · Shall we …? (idea)',[['🪟',"It's hot. <b class='o'>Shall I open</b> the window?"],['🚶',"It's a nice day. <b class='o'>Shall we go</b> for a walk?"],['🍵',"<b class='o'>Shall I make</b> some tea?"],['🕕',"What time <b class='o'>shall we meet</b>?"],['🍕',"What <b class='o'>shall we eat</b> tonight?"],['⚽',"<b class='o'>Shall we play</b> football after school?"]],
+'',"Answers: Yes, please. · No, thanks. · Good idea! · OK, let's."),
+[P(1)+`<h2>Mini review · how to use</h2>
+<div style="margin-top:.2em;line-height:1.6"><div class="h" id="a"><span class="o u">#1 facts / what I think</span> · I'll be 14 next month. I think it will rain.</div>
+<div class="h" id="b"><span class="o u">#2 I decide now</span> · "The phone's ringing." "I'll answer it."</div>
+<div class="h" id="c"><span class="o u">#3 offers and promises</span> · I'll help you. I won't tell anybody.</div>
+<div class="h" id="d"><span class="o u">#4 Shall I / Shall we …?</span> · Shall I open the window?</div></div>
+<div class="done h" id="e">✓ How to use: done. Let's practise.</div>`,[['#a'],['#b'],['#c'],['#d'],['#e']].map(x=>[[x[0],'on']])],
+[P(1)+`<h2>Mini practice 2 · 'll, won't or shall?</h2><div class="rv" style="font-size:.95em;line-height:1.42">
+${[['"The phone is ringing." "I',"'ll",'answer it."'],["It's dark.",'Shall','I turn on the light?'],["Don't worry. I","won't",'tell anybody.'],['I think it','will','be sunny tomorrow.'],['','Shall','we go to the cinema tonight?'],['"I\'ve got no money." "I',"'ll",'lend you some."'],["I'm tired. I don't think I","'ll",'go out tonight.'],['Bobur','will','be 15 next week.']].map(GL).join('')}</div>
+<p class="small center">⏸ Say the answers first. Tap to check.</p>`,ST('g',8)],
+// 3 QUESTIONS & COMPARE
+[P(2)+N(7)+`<h2>Short answers</h2><table class="f" style="font-size:1em">
+<tr><td>Will you be at home tonight?</td><td class="h okw" id="a1">Yes, I will.</td><td class="h" id="a2" style="color:var(--red);font-weight:700">No, I won't.</td></tr>
+<tr><td>Will it be cold tomorrow?</td><td class="h okw" id="a3">Yes, it will.</td><td class="h" id="a4" style="color:var(--red);font-weight:700">No, it won't.</td></tr>
+<tr><td>Shall I help you?</td><td class="h okw" id="a5">Yes, please.</td><td class="h" id="a6" style="color:var(--red);font-weight:700">No, thanks. I'm OK.</td></tr>
+<tr><td>Do you think he'll come?</td><td class="h okw" id="a7">Yes, I think so.</td><td class="h" id="a8" style="color:var(--red);font-weight:700">No, I don't think so.</td></tr></table>
+<p class="center h" id="a9">⚠ <span class="okw">Yes, I will.</span> <span class="x">Yes, I'll.</span></p>`,ST('a',9)],
+[P(2)+N(8)+`<h2>Compare: will · going to · -ing</h2>
+<div class="band g h" id="a"><span class="lab">will ('ll) + verb = I decide NOW / offer / I think</span>"There's no bread." — "OK, I<b class="o">'ll buy</b> some."</div>
+<div class="band k h" id="b"><span class="lab">going to + verb = I decided BEFORE (my plan)</span>"Why are you going out?" — "I<b class="o">'m going to buy</b> some bread."</div>
+<div class="band q h" id="c"><span class="lab">am / is / are + -ing + time = arranged (in the diary)</span>I<b class="o">'m meeting</b> Aziz at 6. We<b class="o">'re playing</b> football on Sunday.</div>
+<p class="center h" id="d"><span class="x">I'll meet Aziz at 6 (we arranged it).</span> → <span class="okw">I'm meeting Aziz at 6.</span></p>`,ST('',0).concat([[['#a','on']],[['#b','on']],[['#c','on']],[['#d','on']]])],
+[P(2)+`<h2>Same idea · two moments</h2><div style="font-size:1.05em;line-height:1.6">
+<div class="h" id="a">🧑 Mum: "We haven't got any milk."</div>
+<div class="h" id="b">👦 Timur: "Oh! I<b class="o">'ll get</b> some." <span class="small">(he decides now → will)</span></div>
+<div class="h" id="c" style="margin-top:.4em">⏳ 10 minutes later…</div>
+<div class="h" id="d">👧 Sister: "Timur, where are you going?"</div>
+<div class="h" id="e">👦 Timur: "I<b class="o">'m going to get</b> some milk." <span class="small">(decided before → going to)</span></div></div>`,ST('',0).concat([['#a'],['#b'],['#c'],['#d'],['#e']].map(x=>[[x[0],'on']]))],
+[P(2)+`<h2>Mini practice 3 · will or going to?</h2><div class="rv" style="font-size:.95em;line-height:1.42">
+${[['"We need bread." "OK, I','\'ll get','some."'],['I','\'m going to visit','my grandma on Sunday. I decided yesterday.'],['Look at those clouds! It','\'s going to','rain.'],['"I can\'t open this." "I','\'ll help','you."'],['I\'ve got tickets. We','\'re watching','the match on Saturday.'],['I think Pakhtakor','will win','the cup.']].map(GL).join('')}</div>`,ST('g',6)],
+[P(2)+`<h2>Mini practice 3 · about you</h2><div style="font-size:1.05em;line-height:1.65">
+${['Where do you think you\'ll be in ten years?','Will you go to university?','What will the weather be like tomorrow?','What are you going to do this weekend?','Do you think robots will teach English one day?','It\'s hot in here. Shall I open the window?'].map((q,i)=>`<div class="h" id="q${i+1}">${i+1}. ${q}</div>`).join('')}</div>
+<p class="small center">Answer in full sentences: <b>I think I'll…</b> / <b>I'm going to…</b> / <b>Yes, please.</b> Then ask me.</p>`,ST('q',6)],
+// 4 CHECK
+[P(3)+N(9)+`<h2>🚨 Common mistakes</h2>`+MIS([['I will to call you.',"I'll call you."],['She wills come.','She will come.'],['I will see the dentist at 4. (arranged)',"I'm seeing the dentist at 4."],['Will I open the window?','Shall I open the window?'],["I think it won't rain.","I don't think it will rain."],["Yes, I'll.",'Yes, I will.']]),MS(6)],
+[P(3)+N(10)+`<h2>MINI REVIEW · copy this into your notes</h2><div class="cols" style="font-size:.92em;line-height:1.5">
+<div><b>FORM</b><br>+ I / he / they <b class="o">will ('ll)</b> + verb<br>− <b style="color:var(--red)">won't</b> + verb<br>? <b class="o">Will</b> you …? Yes, I will. / No, I won't.<br><b class="o">Shall I</b> …? (offer) · <b class="o">Shall we</b> …? (idea)</div>
+<div><b>HOW TO USE</b><br>#1 facts / I think it will …<br>#2 I decide now → I'll …<br>#3 offers + promises<br>#4 Shall I / Shall we …?<br><b>COMPARE</b><br>now → will · before → going to<br>arranged → am / is / are + -ing</div></div>`,[]]],
+
+"Day 1 · mini grammar: a / an and the (Murphy 63)":[
+[N(11)+`<h2>Mini grammar · a / an or the?</h2><div class="mt" style="height:${3*1.45}em;width:31em;font-size:.92em">
+${col('be',0,'<span class="hb on2">word</span>',['a / an','the'])}
+${col('h',3.8,'<span class="hb on2">meaning</span>',['one of many · the first time','we know WHICH one · the 2nd time'],'id="c2"')}
+${col('h',20.5,'<span class="small">русский · o‘zbekcha</span>',['≈ один, какой-то · bitta, bir','≈ этот, тот самый · o‘sha, bu'].map(t=>`<span class="tr" style="font-size:.7em">${t}</span>`),'id="c3"')}</div>
+<div class="band g h" id="a">I've got <b class="o">a</b> cat and <b class="o">a</b> dog. <b class="o">The</b> cat is black and <b class="o">the</b> dog is white.</div>
+<div class="band q h" id="b">In this room: Close <b class="o">the</b> door. · Where's <b class="o">the</b> teacher? <span class="small">(only one here → the)</span></div>`,[[['#c2','on']],[['#c3','on']],[['#a','on']],[['#b','on']]]],
+[`<h2>Examples · a / an and the</h2><div class="ex">
+${[['🏦',"There's <b class='o'>a</b> bank in our street. <b class='o'>The</b> bank opens at 9."],['💡',"Can you turn off <b class='o'>the</b> light?"],['🍌',"I'd like <b class='o'>a</b> banana, please."],['🚗',"Dad bought <b class='o'>a</b> car. <b class='o'>The</b> car is blue."],['✏️',"Have you got <b class='o'>a</b> pen?"],['🚪',"Somebody is at <b class='o'>the</b> door."]].map((x,k)=>`<div class="h" id="e${k+1}"><span class="ic">${x[0]}</span><span>${x[1]}</span></div>`).join('')}</div>`,ST('e',6)],
+[`<h2>Mini practice · a, an or the?</h2><div style="font-size:1.05em;line-height:1.7">
+${[['I saw','a','film yesterday.'],['','The','film was about a dog.'],['Can you open','the','window, please?'],['My sister is','an','engineer.'],['Where is','the','bathroom?'],["We've got",'a','new teacher.']].map(GL).join('')}</div>`,ST('g',6)]],
+
+"Day 2 · mini grammar: the (Murphy 64)":[
+[N(12)+`<h2>Mini grammar · when do we say the?</h2><div class="mt" style="height:${6*1.45}em;width:29em;font-size:.95em">
+${col('be',0,'<span class="hb on2">the …</span>',['only one','the same','places in a town','position','but NO the'])}
+${col('h',9.6,'examples',['<b class="o">the</b> sun · <b class="o">the</b> moon · <b class="o">the</b> sky · <b class="o">the</b> world','We live in <b class="o">the</b> same street.','<b class="o">the</b> cinema · <b class="o">the</b> city centre · <b class="o">the</b> radio','at <b class="o">the</b> top · at <b class="o">the</b> end · on <b class="o">the</b> left','watch TV · have breakfast · next week'],'id="c2"')}</div>
+<p class="center h" id="f"><span class="x">I watch the TV.</span> <span class="okw">I watch TV.</span> · <span class="x">the next week</span> <span class="okw">next week</span></p>`,[[['#c2','on']],[['#f','on']]]],
+[`<h2>Mini practice · the or nothing (—)?</h2><div style="font-size:1.05em;line-height:1.7">
+${[['Look at','the','moon! It\'s beautiful.'],['What did you have for','—','breakfast?'],['My house is at','the','end of the street.'],["We're going to",'the','cinema tonight.'],['I don\'t watch','—','TV much.'],['Are you free','—','next week?']].map(GL).join('')}</div>`,ST('g',6)]],
+
+"Day 1 · quick quiz: present for the future + going to (Week 8)":[
+[`<h2>Quick quiz · Week 8 grammar</h2><div style="font-size:1.08em;line-height:1.75">
+${[['Look at the clouds! It',"'s going to",'rain.'],['I',"'m meeting",'(meet) Aziz at 6 tomorrow.'],['The train','leaves','(leave) at 8.15.'],['What','are','you going to do at the weekend?'],['She',"isn't going",'(not / go) to the party on Friday.'],['','Are','you doing anything tonight?']].map(GL).join('')}</div>
+<p class="small center">⏸ Answer fast, then tap to check. 1 point each.</p>`,ST('g',6)]]};
+const css=document.createElement('style');css.textContent='.mvq{transform:translateX(-6em)}.mvq2{transform:translateX(3.4em)}.mvq3{transform:translateX(-2em)}';document.head.appendChild(css);
+for(const k of Object.keys(DECKS))if(!k.startsWith('Day 2'))delete DECKS[k];
+let dk=Object.keys(DECKS)[0],i=0,step=0;
+const bar=document.getElementById('bar');bar.innerHTML=Object.keys(DECKS).map(k=>`<button>${k}</button>`).join('');
+[...bar.children].forEach((b,n)=>b.onclick=e=>{e.stopPropagation();dk=Object.keys(DECKS)[n];i=0;show()});
+const q=new URLSearchParams(location.search).get('d');if(q!==null&&Object.keys(DECKS)[q])dk=Object.keys(DECKS)[q];
+function apply(n){const st=DECKS[dk][i][1][n];st.forEach(([sel,c])=>document.querySelectorAll('#s '+sel).forEach(e=>e.classList.add(c)))}
+function show(){step=0;const L=DECKS[dk];document.getElementById('s').innerHTML=L[i][0]+`<div class="num">${i+1}/${L.length}</div>`;document.getElementById('pos').textContent=`${i+1} / ${L.length}`;[...bar.children].forEach((b,n)=>b.classList.toggle('on',Object.keys(DECKS)[n]==dk))}
+function go(d){const S=DECKS[dk][i][1];if(d>0&&step<S.length){apply(step++);return}const ni=Math.max(0,Math.min(DECKS[dk].length-1,i+d));if(ni==i)return;i=ni;show();if(d<0){while(step<DECKS[dk][i][1].length)apply(step++)}}
+document.onkeydown=e=>{if(e.key=='ArrowRight'||e.key==' ')go(1);if(e.key=='ArrowLeft')go(-1)};show();
+</script><script id="autofit">(function(){const o=show;
+function space(s){s.querySelectorAll('.mt').forEach(mt=>{const fs=parseFloat(getComputedStyle(mt).fontSize);const cols=[...mt.querySelectorAll(':scope>.col')].sort((a,b)=>a.offsetLeft-b.offsetLeft);let shift=0;
+for(let k=1;k<cols.length;k++){const p=cols[k-1],c=cols[k];if(c.offsetLeft===p.offsetLeft)continue;const need=p.offsetLeft+p.scrollWidth+fs*0.7;const cur=c.offsetLeft+shift;if(cur<need)shift+=need-cur;if(shift>0)c.style.left=(c.offsetLeft+shift)/fs+'em'}
+const last=cols[cols.length-1];if(last){const w=(last.offsetLeft+last.scrollWidth)/fs+0.5;if(w*fs>mt.offsetWidth)mt.style.width=w+'em'}})}
+show=function(){o();const s=document.getElementById("s");s.style.fontSize="";let mv=false;try{mv=DECKS[dk][i][1].some(st=>st.some(x=>!/^(on|on2|on3|showq)$/.test(x[1])))}catch(e){}if(!mv)space(s);let f=parseFloat(getComputedStyle(s).fontSize),n=0;while((s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)&&n++<16){f*=0.94;s.style.fontSize=f+"px"}};show()})()</script></body></html>

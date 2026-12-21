@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pre-Int W7 slides · If… + first conditional</title><style>@import url("https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap");
+:root{--o:#e8833a;--pu:#a855c7;--g:#dff3e2;--pk:#fbe1e6;--bl:#e1ecfb;--t:#1c1c1e;--red:#d33;--ok:#1f8a3b}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#e9e9ee;font-family:Andika,"Comic Sans MS",system-ui,sans-serif;color:var(--t)}
+.bar{display:flex;gap:6px;padding:8px;justify-content:center;flex-wrap:wrap;font-family:system-ui;font-size:14px}
+.bar button{border:0;background:#fff;padding:7px 12px;border-radius:16px;font:inherit;cursor:pointer}.bar button.on{background:#0a84ff;color:#fff}
+.stage{display:flex;align-items:center;justify-content:center;height:calc(100% - 100px)}
+.slide{background:#fff;width:min(96vw,calc((100vh - 116px)*16/9));aspect-ratio:16/9;border-radius:10px;box-shadow:0 4px 20px #0002;padding:3% 5%;position:relative;overflow:hidden;font-size:clamp(13px,2.15vw,28px);display:flex;flex-direction:column;cursor:pointer}
+.slide h2{margin:0 0 .45em;font-size:1.45em;color:var(--o);font-weight:700}
+.o{color:var(--o)}.p{color:var(--pu)}.b{font-weight:700}.u{text-decoration:underline;text-decoration-color:var(--o);text-underline-offset:4px}
+.big{font-size:2.3em;text-align:center;margin:auto;line-height:1.2}.small{font-size:.72em;color:#666}.center{text-align:center}
+table.f{border-collapse:collapse;margin:0 auto}table.f td{padding:.12em .7em}table.f td.s{color:var(--o);font-weight:700}
+.box{outline:3px solid var(--o);border-radius:4px;padding:0 .15em}
+.band{border-radius:6px;padding:.25em .7em;margin:.2em 0}.band.g{background:var(--g)}.band.k{background:var(--pk)}.band.q{background:var(--bl)}
+.band .lab{font-size:.8em;font-weight:700;color:#555;display:block;margin-bottom:.1em}
+.w{display:inline-flex;flex-direction:column;align-items:center;margin-right:.35em;vertical-align:bottom}.w i{font-style:normal;font-size:.5em;color:var(--o);font-weight:700;line-height:1}
+.x{color:var(--red);text-decoration:line-through}.okw{color:var(--ok);font-weight:700}
+.mist{display:grid;grid-template-columns:1fr 1fr;gap:.4em 1.2em;margin-top:.3em}.mist div:nth-child(odd){color:var(--red);text-decoration:line-through}.mist div:nth-child(even){color:var(--ok);font-weight:700}
+.tl{position:relative;height:2.6em;margin:.5em 0 1.4em;border-bottom:3px solid #333}.tl span{position:absolute;bottom:-1.5em;font-size:.65em;color:var(--o);font-weight:700}
+.chk{list-style:none;padding:0;margin:.2em 0;columns:2}.chk li:before{content:"✓ ";color:var(--ok);font-weight:700}
+.note{position:absolute;right:3%;top:3%;background:#fff3cd;border:2px dashed #e0a800;border-radius:10px;padding:.1em .5em;font-size:.7em;font-weight:700}
+.try{background:#f4f4f6;border-radius:8px;padding:.15em .6em;margin:.15em 0;min-height:1.5em}
+.f{visibility:hidden}.f.on{visibility:visible;animation:fi .35s}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+table.f{visibility:visible}
+.num{position:absolute;right:2%;bottom:2%;font-size:.5em;color:#aaa;font-family:system-ui}
+.nav{display:flex;justify-content:center;gap:10px;padding:6px;font-family:system-ui;font-size:14px}.nav button{border:0;background:#fff;border-radius:16px;padding:7px 16px;font:inherit;cursor:pointer}
+.row{display:flex;gap:1.1em;align-items:flex-start;justify-content:center;flex-wrap:wrap}.row>div{text-align:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+</style>
+<style>
+.h{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}.h.on{opacity:1;transform:none}
+.parts{display:flex;gap:.4em;font-size:.6em;font-family:system-ui;margin-bottom:.6em}.parts span{padding:.15em .6em;border-radius:1em;background:#f0f0f3;color:#999}.parts span.cur{background:#e8833a;color:#fff}
+.mt{position:relative;margin:.2em auto 0;font-size:1.05em}.mt .col{position:absolute;top:0;transition:transform .7s ease,opacity .6s}
+.mt .col div{height:1.45em;line-height:1.45em;white-space:nowrap}.mt .hd{font-weight:700;font-size:.85em;color:#333}
+.mt .be div:not(.hd){color:var(--o);font-weight:700}.mt .nt div:not(.hd){color:var(--red);font-weight:700}
+.hb{display:inline-block;padding:0 .3em;border:2.5px solid transparent;border-radius:6px;transition:border-color .5s}.hb.ring{border-radius:50%}.hb.on2{border-color:var(--o)}
+.mv-l{transform:translateX(-3.6em)}.mv-r{transform:translateX(3.6em)}.fade{opacity:0}
+.qm{opacity:0;transition:opacity .5s}.showq .qm{opacity:1}.showq .dot{display:none}
+.formula{text-align:center;font-size:.95em;margin-top:.3em}.formula b{color:var(--o)}
+.done{position:absolute;left:5%;bottom:5%;color:var(--ok);font-weight:700;font-size:.8em}
+.ex{display:grid;grid-template-columns:repeat(2,1fr);gap:.35em 1.4em;margin-top:.3em}.ex div{display:flex;gap:.45em;align-items:center}.ex .ic{font-size:1.25em}
+.ex1{display:grid;grid-template-columns:1fr;gap:.18em;margin-top:.2em}.ex1 div{display:flex;gap:.5em;align-items:center}.ex1 .ic{font-size:1.15em;width:1.4em;text-align:center}
+.use{font-size:1.25em;color:var(--o);text-decoration:underline;text-underline-offset:4px;margin:0 0 .3em}
+.gap{display:inline-block;min-width:2.6em;border-bottom:2px solid #333;text-align:center}.gap .h{color:var(--o);font-weight:700}
+.rv{line-height:1.5}.rv .h{display:inline}
+.tr{font-size:.62em;color:#888;font-weight:400}
+.qb{display:none}.cap .qa{display:none}.cap .qb{display:inline}.cm{transition:opacity .4s}.cap .cm{opacity:0}
+.tb{border-collapse:collapse;margin:0 auto}.tb td{padding:.12em .6em}
+.tl{margin:.3em 0 1.3em}
+/* moves (3-class selectors so they win over .h.on) */
+.mt .col.mr44{transform:translateX(4.4em)}
+.mt .col.q5a{transform:translateX(-2.6em)}.mt .col.q5b{transform:translateX(2.9em)}
+.mt .col.swA{transform:translateX(9.4em)}.mt .col.swB{transform:translateX(-6.6em)}
+/* overlap fixes 20 Dec */ .mt .col.fx57{transform:translateX(5.7em)}.mt .col.fxm37{transform:translateX(-3.7em)}.mt .col.fx26{transform:translateX(2.6em)}
+</style></head><body>
+<div class="bar" id="bar"></div>
+<div class="stage"><div class="slide" id="s" onclick="go(1)"></div></div>
+<div class="nav"><button onclick="go(-1)">◀</button><span id="pos" style="padding-top:7px"></span><button onclick="go(1)">▶</button></div>
+<script>
+const P=n=>`<div class="parts">${['1 FORM','2 HOW TO USE','3 IF or WHEN?','4 CHECK'].map((p,i)=>`<span class="${i==n?'cur':''}">${p}</span>`).join('')}</div>`;
+const N=n=>`<div class="note">✍ Notes box ${n}</div>`;
+const col=(cls,left,head,cells,extra='')=>`<div class="col ${cls}" style="left:${left}em" ${extra}><div class="hd">${head}</div>${cells.map(c=>`<div>${c}</div>`).join('')}</div>`;
+const O=s=>`<b class="o">${s}</b>`,RD=s=>`<b style="color:var(--red)">${s}</b>`;
+const seq=(p,n)=>Array.from({length:n},(_,k)=>[['#'+p+(k+1),'on']]);
+const R=1.45;
+// each slide: [html, steps]; a step = list of [selector, class] to add
+const DECKS={
+"Day 1 · If… + first conditional (Murphy 105 + our sheet)":[
+[`<div class="big">IF + <span class="o">will</span><br><span class="o">the first conditional</span><div class="small">Murphy unit 105 + our sheet · Pre-Intermediate · Week 7 · Day 1</div><div class="small" style="margin-top:1em">1 Form → 2 How to use → 3 If or when? → 4 Check</div></div>`,[]],
+
+// ---------- 1 FORM ----------
+[P(0)+N(1)+`<h2>What does it mean?</h2>
+<div class="band g" style="font-size:1.15em;text-align:center"><span class="w"><small>if-part = maybe</small>If it ${O('rains')},</span> <span class="w"><small>result = in the future</small>I${O("'ll stay")} at home.</span></div>
+<div class="h" id="a" style="line-height:1.55;margin-top:.3em">🌦️ Will it rain tomorrow? Maybe yes, maybe no. We don't know.<br>But it is <b>possible</b> and <b>real</b> → we use <b class="o">if + present</b>, then <b class="o">will</b>.</div>
+<div class="h small" id="b" style="margin-top:.3em">русский: Если пойдёт дождь, я останусь дома. &nbsp;·&nbsp; o‘zbekcha: Agar yomg‘ir yog‘sa, uyda qolaman.</div>
+<p class="center h" id="c">⚠ Russian uses the future here (пойдёт), English uses the <b class="o">PRESENT</b> after if:<br><span class="okw">If it rains</span> &nbsp; <span class="x">If it will rain</span></p>`,
+[[['#a','on']],[['#b','on']],[['#c','on']]]],
+
+[P(0)+N(2)+`<h2>Grammar basics: build the sentence</h2><div class="mt" style="height:${7*R}em;width:25em">
+${col('sb',0,'<span class="hb">if</span>',['If','If','If','If','If','If'])}
+${col('h',1.7,'<span class="hb" id="h2">+ present</span>',[`it ${O('rains')},`,`you ${O('study')},`,`she call${O('s')},`,`we ${O('hurry')},`,`you${O("'re")} hungry,`,`they ${O('visit')} us,`],'id="c2"')}
+${col('be h',9.3,'<span class="hb ring" id="h3">will</span>',["I'll","you'll","I'll","we'll","I'll","we'll"],'id="c3"')}
+${col('h',12.6,'verb + …',['stay at home.','pass the exam.','tell her.','catch the bus.','make plov.','go to Chorsu Bazaar.'],'id="c4"')}</div>
+<div class="formula h" id="f">If + <b>present</b> , + <b>will</b> ('ll) + verb &nbsp;<span class="tr">if = если · agar (…-sa) &nbsp; will = будущее · kelasi zamon</span></div>
+<p class="center small h" id="w">he / she / it → don't forget <b class="o">-s</b>: If she call<b class="o">s</b> ✓ &nbsp; <span class="x">If she call</span></p>`,
+[[['#c2','on']],[['#c3','on']],[['#c4','on']],[['#h2','on2'],['#h3','on2'],['#f','on']],[['#w','on']]]],
+
+[P(0)+N(3)+`<h2>Negative 1: <span style="color:var(--red)">don't / doesn't</span> in the if-part</h2><div class="mt" style="height:${7*R}em;width:26.5em">
+${col('sb',0,'',['If','If','If','If','If','If'])}
+${col('sb',1.7,'subject',['you','it','I','she','we','he'])}
+${col('nt h',5.4,'',["don't","doesn't","don't","doesn't","don't","doesn't"],'id="c3"')}
+${col('',4,'verb',['hurry,','rain,','sleep,','study,','leave now,','eat,'],'id="c4"')}
+${col('h',15.9,'result',["you'll miss the bus.","we'll play football.","I'll be tired tomorrow.","she'll fail the exam.","we'll be late.","he'll be hungry."],'id="c5"')}</div>
+<div class="formula h" id="f">If + subject + <b style="color:var(--red)">don't / doesn't</b> + verb, … &nbsp; <span class="small">If it doesn't <b>rain</b> ✓ <span class="x">doesn't rains</span></span></div>`,
+[[['#c4','fx57']],[['#c3','on']],[['#c5','on']],[['#f','on']]]],
+
+[P(0)+N(4)+`<h2>Negative 2: <span style="color:var(--red)">won't</span> = will not</h2><div class="mt" style="height:${7*R}em;width:26em">
+${col('',0,'if + present',['If it rains,',"If you're late,","If I'm busy,","If it's cold,","If you don't help me,","If they don't call,"])}
+${col('',11.2,'subject',['we','Mum','I','we','I','we'])}
+${col('be',14.9,'<span class="hb ring" id="h3">will</span>',['will','will','will','will','will','will'],'id="w1"')}
+${col('nt h',14.9,'',["won't","won't","won't","won't","won't","won't"],'id="w2"')}
+${col('h',18.2,'verb + …',['go to the park.','be happy.','come.','swim.','finish.','wait.'],'id="c4"')}</div>
+<div class="formula h" id="f">will + <b style="color:var(--red)">not</b> = <b style="color:var(--red)">won't</b> &nbsp; <span class="tr">не будет · …-maydi / -mayman</span></div>`,
+[[['#w1','fade'],['#w2','on'],['#h3','on2']],[['#c4','on']],[['#f','on']]]],
+
+[P(0)+N(5)+`<h2>Question: <span class="o">will</span> goes first</h2><div class="mt" id="mt" style="height:${6*R}em;width:19.5em">
+${col('sb',0,'subject',[`<span class="qa">You</span><span class="qb">you</span>`,`<span class="qa">She</span><span class="qb">she</span>`,`<span class="qa">We</span><span class="qb">we</span>`,`<span class="qa">They</span><span class="qb">they</span>`,'Ali'],'id="c1"')}
+${col('be',3.7,'will',[1,2,3,4,5].map(()=>`<span class="qa">will</span><span class="qb">Will</span>`),'id="c2"')}
+${col('',6.3,'verb',['pass','help us','be late','come','win'],'id="c3"')}
+${col('',10.3,'if + present',['if you study','if we ask her','if we walk','if we invite them','if he trains'].map(r=>r+'<span class="dot">.</span><span class="qm">?</span>'),'id="c4"')}</div>
+<div class="formula h" id="f"><b>Will</b> + subject + verb … if + present <b>?</b></div>
+<div class="formula h" id="g">❓ What <b>will</b> you do if it rains? &nbsp; Where <b>will</b> you go if you have time?</div>`,
+[[['#c2','fxm37'],['#c1','fx26'],['#mt','cap']],[['#mt','showq']],[['#f','on']],[['#g','on']]]],
+
+[P(0)+N(6)+`<h2>If first or in the middle?</h2><div class="mt" id="mt" style="height:${2*R}em;width:17em">
+${col('',0,'',[`<span class="qa">If</span><span class="qb">if</span> it ${O('rains')}<span class="cm"><b class="o">,</b></span><span class="qb">.</span>`],'id="pa"')}
+${col('',6.6,'',[`I${O("'ll stay")} at home<span class="qa">.</span>`],'id="pb"')}</div>
+<div class="h" id="r" style="line-height:1.6;margin-top:.2em"><b class="o">if</b> first → comma ( <b class="o">,</b> ) &nbsp;&nbsp; <b class="o">if</b> in the middle → no comma<br>
+<span class="small">If you don't hurry, you'll miss the bus. = You'll miss the bus if you don't hurry.</span></div>
+<p class="small center h" id="t">In conversation the if-part can be alone: "Are you coming to the match?" — "Yes, <b class="o">if</b> I finish my homework."</p>`,
+[[['#pa','swA'],['#pb','swB'],['#mt','cap']],[['#r','on']],[['#t','on']]]],
+
+[P(0)+`<h2>Grammar basics: the 3 forms</h2>
+<div class="band g"><span class="lab">+ positive</span>If + <b class="o">present</b>, … <b class="o">will</b> + verb &nbsp; <span class="small">If you study, you'll pass.</span></div>
+<div class="band k h" id="a"><span class="lab">− negative</span>If + <b style="color:var(--red)">don't / doesn't</b> … &nbsp;·&nbsp; <b style="color:var(--red)">won't</b> + verb &nbsp; <span class="small">If you don't study, you won't pass.</span></div>
+<div class="band q h" id="b"><span class="lab">? question</span><b class="o">Will</b> + subject + verb … if + present ? &nbsp; <span class="small">Will you pass if you study?</span></div>
+<div class="done h" id="d">✓ Form: done. Let's practise.</div>`,[[['#a','on']],[['#b','on']],[['#d','on']]]],
+
+[P(0)+`<h2>Mini practice 1 · the first one together</h2>
+<div class="band g">1. (it / rain) &nbsp;→&nbsp; (we / stay at home)</div><div class="band q h" id="a">If it rains, we'll stay at home.</div>
+<div class="try h" id="b">2. (you / be tired) → (I / make tea)</div><div class="try h" id="c">3. (she / not come) → (we / not wait)</div><div class="try h" id="d">4. (the bus / be late) → (we / take a taxi)</div>
+<p class="small center h" id="e">⏸ Your turn: make sentences 2, 3 and 4 with <b>If…, … will…</b></p>`,[[['#a','on']],[['#b','on'],['#c','on'],['#d','on']],[['#e','on']]]],
+
+[P(0)+`<h2>Answers · let's read them together</h2>
+<div class="band g">2. (you / be tired) → (I / make tea)</div><div class="band q h" id="a1">If you're tired, I'll make tea.</div>
+<div class="band g h" id="a2">3. (she / not come) → (we / not wait)</div><div class="band q h" id="a3">If she doesn't come, we won't wait.</div>
+<div class="band g h" id="a4">4. (the bus / be late) → (we / take a taxi)</div><div class="band q h" id="a5">If the bus is late, we'll take a taxi.</div>`,seq('a',5)],
+
+[P(0)+`<h2>Mini practice 2 · put the verbs in the right form</h2><div class="rv" style="font-size:.95em;line-height:1.75">
+${[['If it',`is`,'(be) sunny tomorrow, we',`'ll go`,'(go) to Chimgan.'],
+['I',`'ll call`,'(call) you if I',`have`,'(have) time.'],
+['If you',`don't hurry`,'(not / hurry), you',`'ll miss`,'(miss) the bus.'],
+['If Mum',`cooks`,'(cook) plov, I',`'ll eat`,'(eat) two plates!'],
+['We',`won't play`,'(not / play) football if it',`rains`,'(rain).'],
+['If he',`loses`,'(lose) his phone, his dad',`will be`,'(be) angry.']].map((r,k)=>`<div>${k+1}. ${r[0]} <span class="gap"><span class="h g${k+1}">${r[1]}</span></span> ${r[2]} <span class="gap"><span class="h g${k+1}">${r[3]}</span></span> ${r[4]}</div>`).join('')}</div>
+<p class="small center">⏸ Say the answers first. Tap to check.</p>`,[1,2,3,4,5,6].map(n=>[['.g'+n,'on']])],
+
+// ---------- 2 HOW TO USE ----------
+[P(1)+N(7)+`<h2>How to use it</h2><div class="use">#1 possible plans</div>
+<div class="tl"><span style="left:0">now</span><span style="left:38%">🤔 if… (maybe)</span><span style="left:78%">→ will (result)</span></div><div class="ex1">
+<div class="h" id="e1"><span class="ic">🌞</span>If it${O("'s")} sunny on Saturday, we${O("'ll go")} to Chimgan.</div>
+<div class="h" id="e2"><span class="ic">📚</span>If I ${O('finish')} my homework, I${O("'ll play")} football.</div>
+<div class="h" id="e3"><span class="ic">✈️</span>If we ${O('have')} enough money, we${O("'ll visit")} Istanbul in summer.</div>
+<div class="h" id="e4"><span class="ic">🎓</span>If Aziz pass${O('es')} his exams, he${O("'ll go")} to university.</div>
+<div class="h" id="e5"><span class="ic">🌧️</span>If it ${O('rains')}, we${O("'ll watch")} a film at home.</div>
+<div class="h" id="e6"><span class="ic">🍉</span>If the melons ${O('are')} cheap, Mum ${O('will buy')} three.</div></div>`,seq('e',6)],
+
+[P(1)+`<h2>How to use it</h2><div class="use">#2 promises and offers 🤝</div><div class="ex1">
+<div class="h" id="e1"><span class="ic">🍦</span>If you ${O('help')} me, I${O("'ll buy")} you an ice cream.</div>
+<div class="h" id="e2"><span class="ic">🥶</span>If you${O("'re")} cold, I${O("'ll close")} the window.</div>
+<div class="h" id="e3"><span class="ic">🖊️</span>If you ${O('need')} a pen, I${O("'ll give")} you one.</div>
+<div class="h" id="e4"><span class="ic">🎡</span>If you ${O('pass')} the test, I${O("'ll take")} you to Magic City.</div>
+<div class="h" id="e5"><span class="ic">🍲</span>If you${O("'re")} hungry, I${O("'ll make")} some plov.</div>
+<div class="h" id="e6"><span class="ic">📞</span>If you ${O('call')} me, I${O("'ll come")} at once.</div></div>
+<p class="center small h" id="e7">A promise = обещание · va’da: "If you…, I'll…"</p>`,seq('e',7)],
+
+[P(1)+`<h2>How to use it</h2><div class="use">#3 warnings ⚠️</div><div class="ex1">
+<div class="h" id="e1"><span class="ic">🔥</span>If you ${O('touch')} the cooker, you${O("'ll burn")} your hand.</div>
+<div class="h" id="e2"><span class="ic">🧥</span>If you ${O("don't wear")} a coat, you${O("'ll catch")} a cold.</div>
+<div class="h" id="e3"><span class="ic">🍬</span>If you ${O('eat')} all those sweets, you${O("'ll feel")} sick.</div>
+<div class="h" id="e4"><span class="ic">📱</span>If you ${O('play')} on your phone all night, you${O("'ll be")} tired.</div>
+<div class="h" id="e5"><span class="ic">🚌</span>If you ${O("don't hurry")}, you${O("'ll miss")} the bus.</div>
+<div class="h" id="e6"><span class="ic">🚓</span>If you ${O('drive')} so fast, the police ${O('will stop')} you.</div></div>
+<p class="center small h" id="e7">Parents and teachers say these every day! 😄</p>`,seq('e',7)],
+
+[P(1)+`<h2>How to use it</h2><div class="use">#4 if + present → an order or a request</div><div class="ex1">
+<div class="h" id="e1"><span class="ic">👋</span>If you ${O('see')} Dilnoza, ${O('tell')} her to call me.</div>
+<div class="h" id="e2"><span class="ic">🍞</span>If you${O("'re")} hungry, ${O('have')} something to eat.</div>
+<div class="h" id="e3"><span class="ic">⏰</span>If I${O("'m")} late, ${O("don't wait")} for me.</div>
+<div class="h" id="e4"><span class="ic">☎️</span>If the phone ${O('rings')}, ${O('can')} you answer it, please?</div>
+<div class="h" id="e5"><span class="ic">🙋</span>If you ${O('have')} any questions, ${O('ask')} me.</div>
+<div class="h" id="e6"><span class="ic">😴</span>If you${O("'re")} tired, ${O('go')} to bed.</div></div>
+<p class="center small h" id="e7">No <b>will</b> in the result here, but after <b class="o">if</b> it is still the present.</p>`,seq('e',7)],
+
+[P(1)+`<h2>Mini review · how to use it</h2><div class="formula">If + <b>present</b>, … <b>will</b> + verb</div>
+<div style="margin-top:.4em;line-height:1.6"><div class="h" id="a"><span class="o u">#1 possible plans</span> · If it's sunny, we'll go to Chimgan.</div>
+<div class="h" id="b"><span class="o u">#2 promises and offers</span> · If you help me, I'll buy you an ice cream.</div>
+<div class="h" id="c"><span class="o u">#3 warnings</span> · If you don't hurry, you'll miss the bus.</div>
+<div class="h" id="d"><span class="o u">#4 order or request</span> · If you're tired, go to bed.</div></div>
+<div class="done h" id="e">✓ How to use: done. Let's practise.</div>`,[['#a'],['#b'],['#c'],['#d'],['#e']].map(x=>[[x[0],'on']])],
+
+[P(1)+`<h2>Mini practice 3 · finish my sentences</h2><div style="font-size:1em;line-height:1.65">
+${[['If it snows tomorrow,',"we'll make a snowman."],['If you lend me your bike,',"I'll give it back tomorrow."],["If you don't do your homework,","the teacher will be angry."],["If I'm late,","don't wait for me."],['If we go to Samarkand,',"we'll visit the Registan."],['If my phone rings,','can you answer it, please?']].map((m,k)=>`<div>${k+1}. ${m[0]} <b class="o h" id="a${k+1}">${m[1]}</b></div>`).join('')}</div>
+<p class="small center">⏸ Finish each one your way first. Tap for one possible answer.</p>`,seq('a',6)],
+
+[P(1)+`<h2>Mini practice 4 · chain story ⛓️</h2><div style="font-size:1.05em;line-height:1.6">
+<div>If I get up late, I'll miss the bus.</div>
+<div class="h" id="a1">If I <b class="o">miss the bus</b>, I'll be late for school.</div>
+<div class="h" id="a2">If I <b class="o">'m late for school</b>, the teacher will be angry.</div>
+<div class="h" id="a3">If the teacher <b class="o">is angry</b>, she'll call my mum.</div>
+<div class="h" id="a4">If she <b class="o">calls my mum</b>, … 😱</div></div>
+<div class="try h" id="a5">⏸ Your turn: start a new chain. &nbsp; <b>If I win 100 dollars, …</b> &nbsp; / &nbsp; <b>If I go to Bukhara, …</b></div>
+<p class="small center h" id="a6">The end of one sentence = the start of the next one. Take turns with me!</p>`,seq('a',6)],
+
+// ---------- 3 IF or WHEN? ----------
+[P(2)+N(8)+`<h2>If or when?</h2>
+<div class="band q"><b class="o">If</b> I go out, I'll close the windows. &nbsp; = maybe I'll go out, I'm not sure 🤔 <span class="tr">если · agar</span></div>
+<div class="band g h" id="a"><b class="o">When</b> I go out, I'll close the windows. &nbsp; = I'm going out, it's sure ✅ <span class="tr">когда · …ganda</span></div>
+<div class="ex1" style="font-size:.95em">
+<div class="h" id="e1"><span class="ic">🏠</span><b class="o">When</b> I get home, I'll call you. <span class="small">(I'll get home for sure)</span></div>
+<div class="h" id="e2"><span class="ic">🤔</span><b class="o">If</b> I see Timur, I'll tell him. <span class="small">(maybe I'll see him)</span></div>
+<div class="h" id="e3"><span class="ic">🎬</span><b class="o">When</b> the film finishes, we'll have dinner.</div>
+<div class="h" id="e4"><span class="ic">🎾</span>We'll play tennis <b class="o">if</b> it doesn't rain. <span class="x">when it doesn't rain</span></div>
+<div class="h" id="e5"><span class="ic">🚗</span><b class="o">When</b> I'm 18, I'll learn to drive.</div>
+<div class="h" id="e6"><span class="ic">⏰</span><b class="o">If</b> I'm late, don't wait for me. <span class="x">When I'm late</span></div></div>
+<p class="center small h" id="e7">After <b class="o">when</b> → present too: When I <b class="o">get</b> home ✓ <span class="x">When I will get home</span></p>`,
+[[['#a','on']],...seq('e',7)]],
+
+[P(2)+N(9)+`<h2>Short answers · questions about the future</h2><table class="tb" style="font-size:1em">
+<tr><td>Will you come if I invite you?</td><td class="h okw" id="a1">Yes, I will.</td><td class="h" id="a2" style="color:var(--red);font-weight:700">No, I won't.</td></tr>
+<tr><td>Will she be angry if I'm late?</td><td class="h okw" id="a3">Yes, she will.</td><td class="h" id="a4" style="color:var(--red);font-weight:700">No, she won't.</td></tr>
+<tr><td>Will they win if it rains?</td><td class="h okw" id="a5">Yes, they will.</td><td class="h" id="a6" style="color:var(--red);font-weight:700">No, they won't.</td></tr></table>
+<div class="formula h" id="a7" style="margin-top:.5em">❓ <b>What will</b> you do if…? &nbsp; <b>Where will</b> you go if…? &nbsp; <b>What will</b> you buy when…?</div>
+<p class="center h" id="a8">⚠ "Yes" + no short form: <span class="okw">Yes, I will.</span> <span class="x">Yes, I'll.</span></p>`,seq('a',8)],
+
+[P(2)+`<h2>Mini practice 5 · if or when?</h2><div class="rv" style="columns:2;font-size:.95em;line-height:1.6">
+${[['','When',' I get home tonight, I\'ll have a shower.'],['','If',' it\'s cold tomorrow, I\'ll wear my new coat.'],['I\'ll phone you ','when',' I arrive in Samarkand.'],['','If',' you don\'t hurry, you\'ll be late.'],['We\'ll play football ','if',' it doesn\'t rain.'],['','When',' I\'m 18, I\'ll get a driving licence.'],['','If',' I see your brother, I\'ll say hello.'],['I\'ll buy a new phone ','if',' I have enough money.']].map((r,k)=>`<div>${k+1}. ${r[0]}<span class="gap"><span class="h" id="g${k+1}">${r[1]}</span></span>${r[2]}</div>`).join('')}</div>
+<p class="small center">⏸ Sure ✅ = when · maybe 🤔 = if. Say it, then tap.</p>`,seq('g',8)],
+
+[P(2)+`<h2>Mini practice 6 · about you</h2><div style="font-size:1.05em;line-height:1.65">
+${["What will you do if it's sunny this weekend?","What will you do if your phone breaks?","What will you buy if you get money for your birthday?","Where will you go when the holidays start?","What will your parents say if you get a bad mark?","Will you go to university when you finish school?"].map((q,k)=>`<div class="h" id="q${k+1}">${k+1}. ${q}</div>`).join('')}</div>
+<p class="small center">Answer in full sentences: <b>If…, I'll…</b> / <b>When…, I'll…</b> Then ask me the same questions.</p>`,seq('q',6)],
+
+// ---------- 4 CHECK ----------
+[P(3)+N(10)+`<h2>🚨 Common mistakes</h2><div style="font-size:1.05em;line-height:1.45">
+${[["If it will rain, I'll stay at home.","If it rains, I'll stay at home."],["If you will come, we'll cook plov.","If you come, we'll cook plov."],["If I don't hurry, I miss the bus.","If I don't hurry, I'll miss the bus."],["If she call me, I'll tell her.","If she calls me, I'll tell her."],["When I'm late, don't wait for me.","If I'm late, don't wait for me."],["Yes, I'll.","Yes, I will."]].map((m,k)=>`<div class="h" id="m${k+1}"><span class="x">${m[0]}</span> → <span class="okw h" id="k${k+1}">${m[1]}</span></div>`).join('')}</div>`,
+[1,2,3,4,5,6].flatMap(n=>[[['#m'+n,'on']],[['#k'+n,'on']]])],
+
+[P(3)+`<h2>Mini practice 7 · correct me!</h2><div style="font-size:1em;line-height:1.55">
+${[["If you will see Aziz, tell him to call me.","If you see Aziz, …"],["We'll go to the park if it will be sunny.","… if it is sunny."],["If he doesn't comes, we won't wait.","If he doesn't come, …"],["If I'll have time, I'll help you.","If I have time, …"],["You'll be tired, if you don't sleep.","no comma: You'll be tired if you don't sleep."],["When I fail the exam, I'll take it again.","If I fail the exam, … (not sure!)"]].map((m,k)=>`<div>${k+1}. ${m[0]} &nbsp;→ <span class="okw h" id="k${k+1}">${m[1]}</span></div>`).join('')}</div>
+<p class="small center">⏸ Find the mistake and say the correct sentence. Tap to check.</p>`,seq('k',6)],
+
+[P(3)+`<h2>Mini practice 8 · say it in English</h2><div style="font-size:.95em;line-height:1.4">
+${[["Если завтра будет холодно, я надену куртку.","Agar ertaga sovuq bo‘lsa, kurtka kiyaman.","If it's cold tomorrow, I'll wear a jacket."],["Если ты мне поможешь, я куплю тебе мороженое.","Agar menga yordam bersang, senga muzqaymoq olib beraman.","If you help me, I'll buy you an ice cream."],["Если мы не поторопимся, мы опоздаем.","Agar shoshilmasak, kechikamiz.","If we don't hurry, we'll be late."],["Что ты будешь делать, если пойдёт дождь?","Agar yomg‘ir yog‘sa, nima qilasan?","What will you do if it rains?"]].map((m,k)=>`<div style="margin-bottom:.35em">${k+1}. ${m[0]} <span class="small">· ${m[1]}</span><br>&nbsp;&nbsp;&nbsp;→ <b class="okw h" id="k${k+1}">${m[2]}</b></div>`).join('')}</div>
+<p class="small center">Remember: Russian future → English <b class="o">present</b> after if.</p>`,seq('k',4)],
+
+[P(3)+N(11)+`<h2>MINI REVIEW · copy this into your notes</h2><div class="cols" style="font-size:.9em;line-height:1.5">
+<div><b>FORM</b><br>+ If + <b class="o">present</b>, … <b class="o">will</b> + verb<br>− If + <b style="color:var(--red)">don't / doesn't</b> … · <b style="color:var(--red)">won't</b> + verb<br>? <b class="o">Will</b> + subject + verb … if …?<br>if first → comma · if in the middle → no comma<br><b>IF or WHEN</b><br>if = maybe 🤔 · when = sure ✅<br>after if / when → present (not will)</div>
+<div><b>HOW TO USE</b><br>#1 possible plans<br>#2 promises and offers<br>#3 warnings<br>#4 if + present → order / request<br><b>ANSWERS</b><br>Yes, I will. / No, I won't.<br>What will you do if…?</div></div>`,[]]],
+
+"Day 1 · mini grammar: (a) little / (a) few (Murphy 78)":[
+[N(12)+`<h2>Mini grammar · a few or a little?</h2><div class="mt" style="height:${5*R}em;width:27em">
+${col('sb',0,'',[`<b>a few</b>`,`<b>few</b>`,`<b>a little</b>`,`<b>little</b>`])}
+${col('h',3.6,'<span class="hb on2">+ noun</span>',['+ plural','+ plural','+ uncountable','+ uncountable'],'id="c2"')}
+${col('h',10.8,'<span class="hb on2">meaning</span>',['some, enough 🙂','not many 🙁','some, enough 🙂','not much 🙁'],'id="c3"')}
+${col('h',18.4,'<span class="small">русский · o‘zbekcha</span>',['несколько · bir nechta','мало · kam, oz','немного · ozgina','мало · juda oz'].map(t=>`<span class="small">${t}</span>`),'id="c4"')}</div>
+<p class="center small h" id="f">plural: days, people, friends · uncountable: time, money, water, sugar<br>From the Sami text: "Only <b class="o">a few</b> of them live a traditional life."</p>`,[[['#c2','on']],[['#c3','on']],[['#c4','on']],[['#f','on']]]],
+[`<h2>Examples</h2><div class="ex">
+<div class="h" id="e1"><span class="ic">🙂</span>I have <b class="o">a few</b> friends in Samarkand.</div><div class="h" id="e2"><span class="ic">🙁</span><b class="o">Few</b> people know this song.</div>
+<div class="h" id="e3"><span class="ic">☕</span>Can I have <b class="o">a little</b> sugar?</div><div class="h" id="e4"><span class="ic">🏜️</span>There's <b class="o">little</b> water in the river.</div>
+<div class="h" id="e5"><span class="ic">🫖</span>We have <b class="o">a little</b> time. Let's have tea.</div><div class="h" id="e6"><span class="ic">😔</span>He has <b class="o">few</b> friends, so he's often alone.</div></div>
+<p class="center small h" id="e7">In everyday speech we often say <b>not many / not much</b> instead of few / little.</p>`,seq('e',7)],
+[`<h2>Mini practice · a few, few, a little or little?</h2><div style="columns:2;font-size:1em;line-height:1.7">
+${[['Wait','a few','minutes, please.'],['I speak','a little','Russian.'],['The stadium was almost empty.','Few','people came.'],['Put','a little','salt in the soup.'],["I've got",'a few','questions.'],['We had very','little','rain this summer.']].map((w,k)=>`<div>${k+1}. ${w[0]} <span class="gap"><span class="h" id="g${k+1}">${w[1]}</span></span> ${w[2]}</div>`).join('')}</div>`,seq('g',6)]],
+
+"Day 2 · mini grammar: one / ones (Murphy 69)":[
+[N(13)+`<h2>Mini grammar · one / ones</h2>
+<div class="band g" style="font-size:1.1em">Which bag is yours? — The black <b class="o">one</b>. <span class="small">(one = bag)</span></div>
+<div class="h" id="a"><div class="mt" style="height:${4*R}em;width:28em">
+${col('sb',0,'',['singular','plural','a + adjective'])}
+${col('be h',7.2,'<span class="hb on2">use</span>',['one','ones','a … one'],'id="c2"')}
+${col('h',10.8,'example',['I want the big <b class="o">one</b>.','I like the red <b class="o">ones</b>.','My phone is old. I need a new <b class="o">one</b>.'],'id="c3"')}</div></div>
+<p class="center small h" id="b">We use one / ones so we don't say the noun again.<br>русский · o‘zbekcha: only the adjective (чёрную · qorasini) → English needs <b class="o">one</b>: the black one <span class="x">the black</span></p>`,
+[[['#a','on']],[['#c2','on']],[['#c3','on']],[['#b','on']]]],
+[`<h2>Examples</h2><div class="ex1">
+<div class="h" id="e1"><span class="ic">🍈</span>Which melon do you want? — The big <b class="o">one</b>.</div>
+<div class="h" id="e2"><span class="ic">🍏</span>These apples are green. Have you got red <b class="o">ones</b>?</div>
+<div class="h" id="e3"><span class="ic">👕</span>This T-shirt is too small. Can I try a bigger <b class="o">one</b>?</div>
+<div class="h" id="e4"><span class="ic">🖊️</span>I don't need a pen. I've got <b class="o">one</b>.</div>
+<div class="h" id="e5"><span class="ic">🏠</span>Which house is yours? — The <b class="o">one</b> with the blue gate.</div>
+<div class="h" id="e6"><span class="ic">👟</span>My shoes are old. I'm going to buy new <b class="o">ones</b>.</div></div>`,seq('e',6)],
+[`<h2>Mini practice · one or ones?</h2><div style="font-size:1.05em;line-height:1.7">
+${[['My bike is broken. I need a new','one','.'],['Which glasses are yours? — The','ones','on the table.'],['These jeans are too long. Have you got shorter','ones','?'],['Have you got a pencil? — Yes, I\'ve got','one','.'],['I don\'t like the green cakes. I\'ll take the chocolate','ones','.']].map((w,k)=>`<div>${k+1}. ${w[0]} <span class="gap"><span class="h" id="g${k+1}">${w[1]}</span></span>${w[2]}</div>`).join('')}</div>`,seq('g',5)]],
+
+"Day 1 · quick quiz: He said that… + I told you to… (Week 6)":[
+[`<h2>Quick quiz · reported speech (Week 6)</h2><div style="font-size:1em;line-height:1.55">
+${[['"I\'m tired," said Lola. → Lola said…','Lola said (that) she was tired.'],['"I can swim," said Timur. → Timur said…','Timur said (that) he could swim.'],['"I will call you," said Aziz. → Aziz said…','Aziz said (that) he would call me.'],['Mum: "Clean your room." → Mum told me…','Mum told me to clean my room.'],['Teacher: "Don\'t be late." → The teacher told us…','The teacher told us not to be late.'],['I / want / you / help me →','I want you to help me.']].map((m,k)=>`<div>${k+1}. ${m[0]} <b class="okw h" id="k${k+1}">${m[1]}</b></div>`).join('')}</div>
+<p class="small center">⏸ Say it first. Tap for the answer.</p>`,seq('k',6)]]};
+for(const k of Object.keys(DECKS))if(!k.startsWith('Day 2'))delete DECKS[k];
+let dk=Object.keys(DECKS)[0],i=0,step=0;
+const bar=document.getElementById('bar');bar.innerHTML=Object.keys(DECKS).map(k=>`<button>${k}</button>`).join('');
+[...bar.children].forEach((b,n)=>b.onclick=e=>{e.stopPropagation();dk=Object.keys(DECKS)[n];i=0;show()});
+const q=new URLSearchParams(location.search).get('d');if(q!==null&&Object.keys(DECKS)[q])dk=Object.keys(DECKS)[q];
+function apply(n){const st=DECKS[dk][i][1][n];st.forEach(([sel,c])=>document.querySelectorAll('#s '+sel).forEach(e=>e.classList.add(c)))}
+function show(){step=0;const L=DECKS[dk];document.getElementById('s').innerHTML=L[i][0]+`<div class="num">${i+1}/${L.length}</div>`;document.getElementById('pos').textContent=`${i+1} / ${L.length}`;[...bar.children].forEach((b,n)=>b.classList.toggle('on',Object.keys(DECKS)[n]==dk))}
+function go(d){const S=DECKS[dk][i][1];if(d>0&&step<S.length){apply(step++);return}const ni=Math.max(0,Math.min(DECKS[dk].length-1,i+d));if(ni==i)return;i=ni;show();if(d<0){while(step<DECKS[dk][i][1].length)apply(step++)}}
+document.onkeydown=e=>{if(e.key=='ArrowRight'||e.key==' ')go(1);if(e.key=='ArrowLeft')go(-1)};show();
+</script><script id="autofit">(function(){const o=show;
+function space(s){s.querySelectorAll('.mt').forEach(mt=>{const fs=parseFloat(getComputedStyle(mt).fontSize);const cols=[...mt.querySelectorAll(':scope>.col')].sort((a,b)=>a.offsetLeft-b.offsetLeft);let shift=0;
+for(let k=1;k<cols.length;k++){const p=cols[k-1],c=cols[k];if(c.offsetLeft===p.offsetLeft)continue;const need=p.offsetLeft+p.scrollWidth+fs*0.7;const cur=c.offsetLeft+shift;if(cur<need)shift+=need-cur;if(shift>0)c.style.left=(c.offsetLeft+shift)/fs+'em'}
+const last=cols[cols.length-1];if(last){const w=(last.offsetLeft+last.scrollWidth)/fs+0.5;if(w*fs>mt.offsetWidth)mt.style.width=w+'em'}})}
+show=function(){o();const s=document.getElementById("s");s.style.fontSize="";let mv=false;try{mv=DECKS[dk][i][1].some(st=>st.some(x=>!/^(on|on2|on3|showq)$/.test(x[1])))}catch(e){}if(!mv)space(s);let f=parseFloat(getComputedStyle(s).fontSize),n=0;while((s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)&&n++<16){f*=0.94;s.style.fontSize=f+"px"}};show()})()</script></body></html>

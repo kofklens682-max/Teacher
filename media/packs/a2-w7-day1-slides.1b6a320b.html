@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elementary W7 slides · past continuous and past simple + be / have / do</title><style>@import url("https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap");
+:root{--o:#e8833a;--pu:#a855c7;--g:#dff3e2;--pk:#fbe1e6;--bl:#e1ecfb;--t:#1c1c1e;--red:#d33;--ok:#1f8a3b}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#e9e9ee;font-family:Andika,"Comic Sans MS",system-ui,sans-serif;color:var(--t)}
+.bar{display:flex;gap:6px;padding:8px;justify-content:center;flex-wrap:wrap;font-family:system-ui;font-size:14px}
+.bar button{border:0;background:#fff;padding:7px 12px;border-radius:16px;font:inherit;cursor:pointer}.bar button.on{background:#0a84ff;color:#fff}
+.stage{display:flex;align-items:center;justify-content:center;height:calc(100% - 100px)}
+.slide{background:#fff;width:min(96vw,calc((100vh - 116px)*16/9));aspect-ratio:16/9;border-radius:10px;box-shadow:0 4px 20px #0002;padding:3% 5%;position:relative;overflow:hidden;font-size:clamp(13px,2.15vw,28px);display:flex;flex-direction:column;cursor:pointer}
+.slide h2{margin:0 0 .45em;font-size:1.45em;color:var(--o);font-weight:700}
+.o{color:var(--o)}.p{color:var(--pu)}.b{font-weight:700}.u{text-decoration:underline;text-decoration-color:var(--o);text-underline-offset:4px}
+.big{font-size:2.3em;text-align:center;margin:auto;line-height:1.2}.small{font-size:.72em;color:#666}.center{text-align:center}
+table.f{border-collapse:collapse;margin:0 auto}table.f td{padding:.12em .7em}table.f td.s{color:var(--o);font-weight:700}
+.box{outline:3px solid var(--o);border-radius:4px;padding:0 .15em}
+.band{border-radius:6px;padding:.25em .7em;margin:.2em 0}.band.g{background:var(--g)}.band.k{background:var(--pk)}.band.q{background:var(--bl)}
+.band .lab{font-size:.8em;font-weight:700;color:#555;display:block;margin-bottom:.1em}
+.w{display:inline-flex;flex-direction:column;align-items:center;margin-right:.35em;vertical-align:bottom}.w i{font-style:normal;font-size:.5em;color:var(--o);font-weight:700;line-height:1}
+.x{color:var(--red);text-decoration:line-through}.okw{color:var(--ok);font-weight:700}
+.mist{display:grid;grid-template-columns:1fr 1fr;gap:.4em 1.2em;margin-top:.3em}.mist div:nth-child(odd){color:var(--red);text-decoration:line-through}.mist div:nth-child(even){color:var(--ok);font-weight:700}
+.tl{position:relative;height:2.6em;margin:.5em 0 1.4em;border-bottom:3px solid #333}.tl span{position:absolute;bottom:-1.5em;font-size:.65em;color:var(--o);font-weight:700}
+.chk{list-style:none;padding:0;margin:.2em 0;columns:2}.chk li:before{content:"✓ ";color:var(--ok);font-weight:700}
+.note{position:absolute;right:3%;top:3%;background:#fff3cd;border:2px dashed #e0a800;border-radius:10px;padding:.1em .5em;font-size:.7em;font-weight:700}
+.try{background:#f4f4f6;border-radius:8px;padding:.15em .6em;margin:.15em 0;min-height:1.5em}
+.f{visibility:hidden}.f.on{visibility:visible;animation:fi .35s}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+table.f{visibility:visible}
+.num{position:absolute;right:2%;bottom:2%;font-size:.5em;color:#aaa;font-family:system-ui}
+.nav{display:flex;justify-content:center;gap:10px;padding:6px;font-family:system-ui;font-size:14px}.nav button{border:0;background:#fff;border-radius:16px;padding:7px 16px;font:inherit;cursor:pointer}
+.row{display:flex;gap:1.1em;align-items:flex-start;justify-content:center;flex-wrap:wrap}.row>div{text-align:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+</style>
+<style>
+.h{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}.h.on{opacity:1;transform:none}
+.parts{display:flex;gap:.4em;font-size:.6em;font-family:system-ui;margin-bottom:.6em}.parts span{padding:.15em .6em;border-radius:1em;background:#f0f0f3;color:#999}.parts span.cur{background:#e8833a;color:#fff}
+.mt{position:relative;margin:.2em auto 0;font-size:1.05em}.mt .col{position:absolute;top:0;transition:transform .7s ease,opacity .6s}
+.mt .col div{height:1.45em;line-height:1.45em;white-space:nowrap}.mt .hd{font-weight:700;font-size:.85em;color:#333}
+.mt .be div:not(.hd){color:var(--o);font-weight:700}.mt .nt div:not(.hd){color:var(--red);font-weight:700}.mt .gr div:not(.hd){color:#999;font-weight:700}
+.hb{display:inline-block;padding:0 .3em;border:2.5px solid transparent;border-radius:6px;transition:border-color .5s}.hb.ring{border-radius:50%}.hb.on2{border-color:var(--o)}
+.ct{color:var(--o);font-weight:700;opacity:0;transition:opacity .6s .3s}.on3 .ct{opacity:1}
+.mv-l{transform:translateX(-3.6em)}.mv-r{transform:translateX(3.6em)}.fade{opacity:0}
+.mt .col.fade2{opacity:0}.mt .col.q1{transform:translateX(-5em)}.mt .col.q2{transform:translateX(3.3em)}.mt .col.q3{transform:translateX(-1.4em)}
+.qm{opacity:0;transition:opacity .5s}.showq .qm{opacity:1}.showq .dot{display:none}
+.formula{text-align:center;font-size:.95em;margin-top:.3em}.formula b{color:var(--o)}
+.done{position:absolute;left:5%;bottom:5%;color:var(--ok);font-weight:700;font-size:.8em}
+.ex{display:grid;grid-template-columns:repeat(2,1fr);gap:.35em 1.4em;margin-top:.3em}.ex div{display:flex;gap:.45em;align-items:center}.ex .ic{font-size:1.25em}
+.use{font-size:1.25em;color:var(--o);text-decoration:underline;text-underline-offset:4px;margin:0 0 .3em}
+.gap{display:inline-block;min-width:2.6em;border-bottom:2px solid #333;text-align:center}.gap .h{color:var(--o);font-weight:700}
+.rv{line-height:1.5}.rv .h{display:inline}
+.tr{font-size:.62em;color:#777;text-align:center;margin-top:.35em}
+.tlx{position:relative;height:1.5em;margin:.2em 1.5em 1.5em;border-bottom:3px solid #333}
+.tlx span{position:absolute;bottom:-1.5em;font-size:.6em;color:#666;transform:translateX(-50%);white-space:nowrap}
+.tlx i{position:absolute;bottom:-.62em;font-style:normal;color:var(--o);font-weight:700;transform:translateX(-50%);font-size:1.1em}
+.tlx b.bar{position:absolute;bottom:.12em;height:.5em;background:var(--o);border-radius:.3em;opacity:.85}
+</style></head><body>
+<div class="bar" id="bar"></div>
+<div class="stage"><div class="slide" id="s" onclick="go(1)"></div></div>
+<div class="nav"><button onclick="go(-1)">◀</button><span id="pos" style="padding-top:7px"></span><button onclick="go(1)">▶</button></div>
+<script>
+const P=n=>`<div class="parts">${['1 FORM','2 HOW TO USE','3 HELPER VERBS','4 CHECK'].map((p,i)=>`<span class="${i==n?'cur':''}">${p}</span>`).join('')}</div>`;
+const N=n=>`<div class="note">✍ Notes box ${n}</div>`;
+const SUB=['I','You','He','She','It','We','They'],QS=['I','you','he','she','it','we','they'];
+const NOW=['am','are','is','is','is','are','are'],WAS=['was','were','was','was','was','were','were'];
+const col=(cls,left,head,cells,extra='')=>`<div class="col ${cls}" style="left:${left}em" ${extra}><div class="hd">${head}</div>${cells.map(c=>`<div>${c}</div>`).join('')}</div>`;
+const H8=8*1.45;
+const O=s=>`<b class="o">${s}</b>`,R=s=>`<b style="color:var(--red)">${s}</b>`;
+// steps helper: ids prefix p, 1..n
+const ST=(p,n)=>Array.from({length:n},(_,k)=>[['#'+p+(k+1),'on']]);
+// examples grid (6+ examples appear one by one)
+const EX=(L,one)=>`<div class="ex"${one?' style="grid-template-columns:1fr;gap:.2em"':''}>${L.map((x,i)=>`<div class="h" id="e${i+1}"><span class="ic">${x[0]}</span><span>${x[1]}</span></div>`).join('')}</div>`;
+// gap text: "I [was] at home." -> gaps that appear on tap
+const GT=(list,style='')=>{let k=0;const html=`<div class="rv" style="${style}">${list.map((x,i)=>`<div>${i+1}. ${x.replace(/\[([^\]]+)\]/g,(m,a)=>`<span class="gap"><span class="h" id="g${++k}">${a}</span></span>`)}</div>`).join('')}</div>`;return [html,ST('g',k)]};
+// question → answer list
+const QA=(list,style='')=>`<div style="font-size:1.05em;line-height:1.6;${style}">${list.map((x,i)=>`<div>${i+1}. ${x[0]} → <b class="o h" id="a${i+1}">${x[1]}</b></div>`).join('')}</div>`;
+const TL=(marks,bars=[])=>`<div class="tlx">${bars.map(b=>`<b class="bar" style="left:${b[0]}%;width:${b[1]}%"></b>`).join('')}${marks.map(x=>`<i style="left:${x[0]}%">${x[2]||''}</i><span style="left:${x[0]}%">${x[1]}</span>`).join('')}</div>`;
+
+const pr1b=GT(['I [was reading] when you [called]. (read, call)','While we [were walking] in the park, it [started] to rain. (walk, start)','She [was cooking] when the guests [arrived]. (cook, arrive)','When I [saw] him, he [was waiting] for the bus. (see, wait)','The kids [were sleeping] when Dad [came] home. (sleep, come)','I [cut] my finger while I [was making] salad. (cut, make)'],'font-size:.98em;line-height:1.55');
+const pr2=GT(['I saw a snake [while] I was walking.','[When] the bell rang, we left the classroom.','She was sleeping [when] I came in.','[While] I was waiting, I read a book.','We met Ali [while] we were shopping.','[When] I saw the dog, I ran.','The lights went out [while] I was reading.','What were you doing [when] I called you?'],'columns:2;font-size:1em;line-height:1.55');
+const pr3=GT(['[Did] you go out last night?','What [were] you doing at 8 pm yesterday?','Where [do] your parents live?','[Is] it raining now?','My brother [doesn\'t] like fish.','I [was] tired yesterday, so I went to bed early.','[Is] she working at the moment?','We [didn\'t] see the film. We were busy.'],'columns:2;font-size:1em;line-height:1.55');
+
+const DECKS={
+"Day 1 · past continuous and past simple + be / have / do (Murphy 13 + 35)":[
+[`<div class="big"><span class="o">I was walking</span> when <span class="o">it started</span> to rain<br><span style="font-size:.6em">+ helper verbs <span class="o">be / do / have</span></span><div class="small">past continuous and past simple · be / have / do in present and past · Murphy units 13 + 35 · Elementary · Week 7 · Day 1</div><div class="small" style="margin-top:1em">1 Form → 2 How to use → 3 Helper verbs → 4 Check</div></div>`,[]],
+// ---------- 1 FORM ----------
+[P(0)+N(1)+`<h2>Two actions in one sentence</h2>
+<p class="center small" style="margin:0 0 .1em">a <b class="o">LONG</b> action (was / were + -ing) + a <b class="o">SHORT</b> action (past simple) in the middle of it</p>`+TL([[52,'it started to rain','⚡'],[92,'now','●']],[[22,50]])+`
+<div class="mt" style="height:${6*1.45}em;width:32em;font-size:.95em">
+${col('sb',0,'subject',['I','We','Mum','The kids','It'])}
+${col('be',5,'BE',['was','were','was','were','was'])}
+${col('',8,'<span class="hb" id="h1">long action</span>',['walking home','having dinner','cooking plov','playing outside','raining'])}
+${col('h',17,'',['when','when','when','when','when'].map(w=>`<b style="color:var(--pu)">${w}</b>`),'id="c4"')}
+${col('h',20.5,'<span class="hb ring" id="h2">short action</span>',['it started to rain.','the phone rang.','I came home.','it got dark.','we left school.'],'id="c5"')}</div>
+<div class="formula h" id="f">was / were + <b>-ing</b> … <b style="color:var(--pu)">when</b> + past simple</div>
+<div class="tr h" id="t">when = когда · -ganda (kelganimda = when I came)</div>`,
+[[['#c4','on']],[['#c5','on']],[['#h1','on2'],['#h2','on2'],['#f','on']],[['#t','on']]]],
+[P(0)+N(2)+`<h2>when or while?</h2>
+<div class="band g h" id="a">I <b class="o">was walking</b> home <span class="hb" id="w1"><b style="color:var(--pu)">when</b></span> it <b class="o">started</b> to rain.</div>
+<div class="band q h" id="b">It <b class="o">started</b> to rain <span class="hb" id="w2"><b style="color:var(--pu)">while</b></span> I <b class="o">was walking</b> home.</div>
+<div class="band g h" id="c"><span class="hb" id="w3"><b style="color:var(--pu)">While</b></span> I <b class="o">was walking</b> home, it <b class="o">started</b> to rain. <span class="small">(comma!)</span></div>
+<div class="band q h" id="d"><span class="hb" id="w4"><b style="color:var(--pu)">When</b></span> it <b class="o">started</b> to rain, I <b class="o">was walking</b> home.</div>
+<div class="formula h" id="f"><b style="color:var(--pu)">when</b> + short action (past simple) · <b style="color:var(--pu)">while</b> + long action (was / were + -ing)</div>
+<div class="tr h" id="t">while = пока, в то время как · -ayotganda (ketayotganimda = while I was going)</div>`,
+[[['#a','on']],[['#b','on']],[['#w1','on2'],['#w2','on2']],[['#c','on']],[['#d','on']],[['#w3','on2'],['#w4','on2'],['#f','on']],[['#t','on']]]],
+[P(0)+N(3)+`<h2>− and ? in these sentences</h2>
+<div class="band g"><span class="lab">+ positive</span>I <span class="hb" id="x1"><b class="o">was</b></span> <b class="o">reading</b> when the lights went out.</div>
+<div class="band k h" id="a"><span class="lab">− negative</span>I <span class="hb" id="x2"><b class="o">wasn't</b></span> <b class="o">reading</b> when the lights went out. I was sleeping.</div>
+<div class="band q h" id="b"><span class="lab">? question</span><span class="hb" id="x3"><b class="o">Were</b></span> you <b class="o">reading</b> when the lights went out?</div>
+<div class="band q h" id="c"><span class="lab">? question word</span>What <span class="hb" id="x4"><b class="o">were</b></span> you <b class="o">doing</b> when the lights went out? – I was reading.</div>
+<p class="center small h" id="f">The short action stays past simple: when the lights <b>went</b> out <span class="x">when the lights were going out</span></p>`,
+[[['#a','on']],[['#b','on']],[['#c','on']],[['#x1','on2'],['#x2','on2'],['#x3','on2'],['#x4','on2']],[['#f','on']]]],
+[P(0)+`<h2>Grammar basics: the pattern</h2>
+<div class="band g"><span class="lab">long + short</span>I <b class="o">was having</b> a shower <b style="color:var(--pu)">when</b> the phone <b class="o">rang</b>.</div>
+<div class="band q h" id="a"><span class="lab">short + long</span>The phone <b class="o">rang</b> <b style="color:var(--pu)">while</b> I <b class="o">was having</b> a shower.</div>
+<div class="band k h" id="b"><span class="lab">− and ?</span>I <b class="o">wasn't sleeping</b> when you called. · What <b class="o">were</b> you <b class="o">doing</b> when I called?</div>
+<div class="done h" id="d">✓ Form: done. Let's practise.</div>`,[[['#a','on']],[['#b','on']],[['#d','on']]]],
+[P(0)+`<h2>Mini practice 1 · the first one together</h2>
+<div class="band g">1. I / have / a shower → the phone / ring</div><div class="band q h" id="a">I was having a shower when the phone rang.</div><div class="band q h" id="b">The phone rang while I was having a shower.</div>
+<div class="try h" id="c">2. we / watch / TV → the lights / go out<br>3. Ali / play / football → he / fall &nbsp; 4. it / snow → I / wake up</div>
+<p class="small center h" id="d">⏸ Your turn: make a when-sentence and a while-sentence for 2, 3 and 4.</p>`,[[['#a','on']],[['#b','on']],[['#c','on']],[['#d','on']]]],
+[P(0)+`<h2>Answers · let's read them together</h2>
+<div class="band g h" id="a1">2. We were watching TV when the lights went out.</div><div class="band q h" id="a2">The lights went out while we were watching TV.</div>
+<div class="band g h" id="a3">3. Ali was playing football when he fell.</div><div class="band q h" id="a4">Ali fell while he was playing football.</div>
+<div class="band g h" id="a5">4. It was snowing when I woke up.</div><div class="band q h" id="a6">I woke up while it was snowing.</div>`,ST('a',6)],
+[P(0)+`<h2>Mini practice 1 · past simple or past continuous?</h2>`+pr1b[0]+`<p class="small center">⏸ Say the answers first. Tap to check.</p>`,pr1b[1]],
+// ---------- 2 HOW TO USE ----------
+[P(1)+N(4)+`<h2>How to use</h2><div class="use">#1 a long action + a short action (when)</div>`+TL([[50,'⚡ short','⚡'],[92,'now','●']],[[20,55]])+EX([
+['📞',`I ${O('was sleeping')} when the phone ${O('rang')}.`],['🌧️',`We ${O('were playing')} football when it ${O('started')} to rain.`],
+['🚗',`Dad ${O('was driving')} to work when he ${O('saw')} the accident.`],['💡',`She ${O('was doing')} her homework when the lights ${O('went')} out.`],
+['👵',`They ${O('were having')} lunch when Grandma ${O('arrived')}.`],['🎒',`I ${O('was walking')} to school when I ${O('met')} Aziz.`]],1),ST('e',6)],
+[P(1)+`<h2>How to use</h2><div class="use">#2 while + the long action</div>`+EX([
+['🔪',`<b style="color:var(--pu)">While</b> I ${O('was cooking')}, I ${O('cut')} my finger.`],['🍽️',`The phone ${O('rang')} <b style="color:var(--pu)">while</b> we ${O('were having')} dinner.`],
+['🛒',`<b style="color:var(--pu)">While</b> Mum ${O('was shopping')}, she ${O('met')} an old friend.`],['😴',`I ${O('fell')} asleep <b style="color:var(--pu)">while</b> I ${O('was watching')} the film.`],
+['🚌',`<b style="color:var(--pu)">While</b> we ${O('were waiting')} for the bus, it ${O('started')} to snow.`],['👜',`Somebody ${O('took')} my bag <b style="color:var(--pu)">while</b> I ${O('was talking')} on the phone.`]],1)+
+`<p class="center small h" id="e7">While … at the start → comma: While I was cooking<b class="o">,</b> I cut my finger.</p>`,ST('e',7)],
+[P(1)+`<h2>How to use</h2><div class="use">#3 two long actions at the same time</div>`+TL([[92,'now','●']],[[15,50],[15,50]])+EX([
+['📖',`<b style="color:var(--pu)">While</b> I ${O('was reading')}, my brother ${O('was playing')} games.`],['🚿',`Dad ${O('was washing')} the car <b style="color:var(--pu)">while</b> Mum ${O('was cooking')}.`],
+['🧑‍🏫',`<b style="color:var(--pu)">While</b> the teacher ${O('was talking')}, we ${O('were listening')}.`],['🍞',`<b style="color:var(--pu)">While</b> Grandma ${O('was baking')} bread, Grandpa ${O('was working')} in the garden.`],
+['🎤',`<b style="color:var(--pu)">While</b> I ${O('was doing')} my homework, my sister ${O('was singing')}.`],['📺',`They ${O('were talking')} <b style="color:var(--pu)">while</b> we ${O('were watching')} TV.`]],1),ST('e',6)],
+[P(1)+`<h2>How to use</h2><div class="use">#4 compare: when + past simple = one after the other</div>`+EX([
+['1️⃣',`When the phone ${O('rang')}, I ${O('answered')} it. <span class="small">(first ring, then answer)</span>`],['⏸️',`When the phone ${O('rang')}, I ${O('was having')} a shower. <span class="small">(in the middle)</span>`],
+['1️⃣',`When Dad ${O('came')} in, we ${O('turned')} off the TV.`],['⏸️',`When Dad ${O('came')} in, we ${O('were watching')} TV.`],
+['1️⃣',`When it ${O('started')} to rain, we ${O('went')} inside.`],['⏸️',`When it ${O('started')} to rain, we ${O('were playing')} football.`]],1)+
+`<p class="center small h" id="e7">1️⃣ past simple + past simple = one after the other · ⏸️ past continuous = already in the middle</p>`,ST('e',7)],
+[P(1)+`<h2>Mini review · how to use</h2><div class="formula">was / were + <b>-ing</b> (long) · past simple (short)</div>
+<div style="margin-top:.4em;line-height:1.6"><div class="h" id="a"><span class="o u">#1 long + short (when)</span> · I was sleeping when the phone rang.</div>
+<div class="h" id="b"><span class="o u">#2 while + long</span> · While I was cooking, I cut my finger.</div>
+<div class="h" id="c"><span class="o u">#3 two long actions</span> · While I was reading, my brother was playing.</div>
+<div class="h" id="d"><span class="o u">#4 one after the other</span> · When the phone rang, I answered it.</div></div>
+<div class="done h" id="e">✓ How to use: done. Let's practise.</div>`,[['#a'],['#b'],['#c'],['#d'],['#e']].map(x=>[[x[0],'on']])],
+[P(1)+`<h2>Mini practice 2 · when or while?</h2>`+pr2[0]+`<p class="small center">⏸ Say the answers first. Tap to check.</p>`,pr2[1]],
+// ---------- 3 HELPER VERBS ----------
+[P(2)+N(5)+`<h2>Helper verbs: be, do, have</h2>
+<p class="center small" style="margin:0 0 .2em">Many tenses need a helper. The helper makes <b>−</b> and <b>?</b>. Russian and Uzbek have no helper here, English needs it!</p>
+<div class="mt" style="height:${6*1.45}em;width:31.5em;font-size:.95em">
+${col('',0,'helper',['<span class="hb" id="h1"><b>be</b></span> + -ing','','<span class="hb" id="h2"><b>do</b></span> + verb','','<span class="hb" id="h3"><b>have</b></span> + 3rd form'])}
+${col('h',9.2,'when',['present','past','present','past','present'],'id="c2"')}
+${col('be h',13.7,'the helper',['am / is / are','was / were','do / does','did','have / has'],'id="c3"')}
+${col('h',21.2,'example',['<b class="o">Are</b> you reading?','<b class="o">Was</b> she reading?','<b class="o">Do</b> you read?','<b class="o">Did</b> you read?','<b class="o">Have</b> you read it?'],'id="c4"')}</div>
+<div class="formula h" id="f">verb<b>-ing</b> → <b>be</b> · base verb in − and ? → <b>do / does / did</b> · 3rd form → <b>have</b> <span class="small">(present perfect: later)</span></div>`,
+[[['#c2','on'],['#c3','on']],[['#c4','on']],[['#h1','on2'],['#h2','on2'],['#h3','on2'],['#f','on']]]],
+[P(2)+N(6)+`<h2>Which helper? Look at the verb!</h2><div style="line-height:1.55;font-size:1.02em">
+<div class="h" id="a">🔸 verb + <b class="o">-ing</b> → <b>be</b>: Where <b class="o">are</b> you go<b class="o">ing</b>? · What <b class="o">were</b> you do<b class="o">ing</b>?</div>
+<div class="h" id="b">🔸 base verb in − / ? → <b>do</b>: Where <b class="o">do</b> you live? · I <b class="o">don't</b> know. · What time <b class="o">did</b> you get up?</div>
+<div class="h" id="c">🔸 3rd form → <b>have</b>: <b class="o">Have</b> you <b class="o">seen</b> it? <span class="small">(later in the course)</span></div>
+<div class="h" id="d">🔸 BE alone (no other verb): <b class="o">Is</b> she at home? · <b class="o">Were</b> you tired? <span class="x">Did you tired?</span></div></div>`,[['#a'],['#b'],['#c'],['#d']].map(x=>[[x[0],'on']])],
+[P(2)+N(7)+`<h2>Short answers: answer with the helper</h2><table style="border-collapse:collapse;margin:0 auto;font-size:1.02em">
+${[['Do you like tea?','Yes, I do.'],['Are you working?',"No, I'm not."],['Did you go out?','Yes, I did.'],['Was it raining?','Yes, it was.'],['Were you sleeping?',"No, I wasn't."],['Does she speak English?','Yes, she does.']].map((r,k)=>`<tr><td style="padding:.1em .7em">${r[0]}</td><td class="h ${r[1].startsWith('Yes')?'okw':''}" id="a${k+1}" ${r[1].startsWith('No')?'style="color:var(--red);font-weight:700"':''}>${r[1]}</td></tr>`).join('')}</table>
+<p class="center small h" id="a7">The question's helper = the answer's helper: <b class="o">Did</b> you…? → Yes, I <b class="o">did</b>.</p>`,ST('a',7)],
+[P(2)+`<h2>Mini practice 3 · which helper?</h2>`+pr3[0]+`<p class="small center">am / is / are · was / were · do / does / did (+ n't) · Say it first, then tap.</p>`,pr3[1]],
+[P(2)+`<h2>Mini practice 3 · about you</h2><div style="font-size:1.06em;line-height:1.6">
+${['What were you doing at 7 o\'clock this morning?','What did you do after school yesterday?','Do you usually walk to school?','Are you tired now?','Were you at home last Sunday?','What happened while you were coming here today?'].map((q,i)=>`<div class="h" id="q${i+1}">${i+1}. ${q}</div>`).join('')}</div>
+<p class="small center">Answer in full sentences. Which helper is in each question? Then ask me.</p>`,ST('q',6)],
+// ---------- 4 CHECK ----------
+[P(3)+N(8)+`<h2>🚨 Common mistakes</h2><div style="font-size:1.02em;line-height:1.45">
+${[['I was sleep when the phone rang.','I was sleeping when the phone rang.'],['While I walked home, it was starting to rain.','While I was walking home, it started to rain.'],['When the phone was ringing, I answered it.','When the phone rang, I answered it.'],['Did you tired?','Were you tired?'],['What you were doing?','What were you doing?'],["She don't like fish.","She doesn't like fish."]].map((m,i)=>`<div class="h" id="m${i+1}"><span class="x">${m[0]}</span> → <span class="okw h" id="k${i+1}">${m[1]}</span></div>`).join('')}</div>`,
+[1,2,3,4,5,6].flatMap(n=>[[['#m'+n,'on']],[['#k'+n,'on']]])],
+[P(3)+N(9)+`<h2>MINI REVIEW · copy this into your notes</h2><div class="cols" style="font-size:.9em;line-height:1.5">
+<div><b>FORM</b><br>long: was / were + <b class="o">-ing</b> · short: past simple<br>… <b>when</b> + short action<br>… <b>while</b> + long action (While…, comma)<br>What were you doing when…?<br><b>HELPERS</b><br>be + -ing · do / does / did + verb · have + 3rd form</div>
+<div><b>HOW TO USE</b><br>#1 long + short (when) · #2 while + long<br>#3 two long actions · #4 when + past simple = one after the other<br><b>ANSWERS</b><br>Did you…? Yes, I did. · Were you…? No, I wasn't.<br>BE alone: Were you tired? (not Did)</div></div>`,[]]],
+
+"Day 1 · mini grammar: countable / uncountable 1 (Murphy 61)":[
+[N(10)+`<h2>Mini grammar · can you count it?</h2><div class="mt" style="height:${4*1.45}em;width:30em;font-size:.95em">
+${col('',0,'<span class="hb on2">🍎 countable: 1, 2, 3…</span>',['a / an + one: <b class="o">an</b> apple','plural: apple<b class="o">s</b>, eggs, books','numbers: <b class="o">two</b> eggs'])}
+${col('h',15.5,'<span class="hb on2">🥛 uncountable</span>',['no a / an: water <span class="x">a water</span>','no plural: rice <span class="x">rices</span>','<b class="o">some</b> water · a glass of water'],'id="c2"')}</div>
+<p class="center small h" id="f">uncountable: water, milk, rice, sugar, bread, money, music, hair, salt, tea</p>
+<p class="tr h" id="t">⚠ money = деньги / pul → in English one thing: Money <b>is</b>… <span class="x">moneys</span> · hair = волосы / soch: My hair <b>is</b> long. <span class="x">My hairs are</span></p>`,[[['#c2','on']],[['#f','on']],[['#t','on']]]],
+[`<h2>Mini practice · a, an or — ?</h2>`+GT(['[an] egg','[—] milk','[a] banana','[—] rice','[—] money','[an] umbrella','[—] bread','[a] chair'],'columns:2;font-size:1.1em;line-height:1.7')[0]+`<p class="small center">— = nothing (uncountable)</p>`,ST('g',8)]],
+
+"Day 2 · mini grammar: countable / uncountable 2 (Murphy 62)":[
+[N(11)+`<h2>Mini grammar · a / an or some?</h2><div class="mt" style="height:${5*1.45}em;width:26em">
+${col('',0,'<span class="hb on2">a / an + one thing</span>',['<b class="o">a</b> banana','<b class="o">an</b> egg','<b class="o">a</b> sandwich','<b class="o">a</b> cup of tea'])}
+${col('h',10,'<span class="hb on2">some + plural or uncountable</span>',['<b class="o">some</b> bananas','<b class="o">some</b> eggs','<b class="o">some</b> bread · <b class="o">some</b> water','<b class="o">some</b> tea · <b class="o">some</b> money'],'id="c2"')}</div>
+<p class="center small h" id="f">a glass of water · a bottle of milk · a piece of cake · a loaf of bread · a bowl of rice</p>`,[[['#c2','on']],[['#f','on']]]],
+[`<h2>Careful! Uncountable in English</h2><div class="mt" style="height:${7*1.45}em;width:30em;font-size:.95em">
+${col('be',0,'word',['news','advice','information','homework','furniture','weather'])}
+${col('h',7,'<span class="small">русский · o‘zbekcha</span>',['новости · yangiliklar','совет(ы) · maslahat','информация · ma\'lumot','домашнее задание · uy vazifasi','мебель · mebel','погода · ob-havo'].map(t=>`<span class="small">${t}</span>`),'id="c2"')}
+${col('h',19.5,'say it like this',['The news <b class="o">is</b> good.','a piece of advice','some information','a lot of homework','some furniture','The weather <b class="o">is</b> nice.'],'id="c3"')}</div>
+<p class="center small h" id="f"><span class="x">an advice</span> <span class="x">homeworks</span> <span class="x">the news are</span> <span class="x">a good weather</span></p>`,[[['#c2','on']],[['#c3','on']],[['#f','on']]]],
+[`<h2>Mini practice · a, an or some?</h2>`+GT(['I\'d like [some] water.','Can I have [an] apple?','She gave me [some] good advice.','We need [some] bread.','I bought [a] new chair.','I have [some] homework tonight.','There\'s [a] letter for you.','Let\'s buy [some] flowers.'],'columns:2;font-size:1.02em;line-height:1.6')[0],ST('g',8)]],
+
+"Day 1 · quick quiz: past simple − and ? + past continuous (Week 6)":[
+[`<h2>Quick quiz · Week 6 grammar</h2>`+QA([['I ___ (not / go) to school yesterday.',"didn't go"],['___ you ___ (see) the match?','Did … see'],['At 9 pm we ___ (watch) a film.','were watching'],['Where ___ you ___ (go) last weekend?','did … go'],['She ___ (not / sleep) at midnight. She was reading.',"wasn't sleeping"],['Did you have breakfast? – No, I ___.',"didn't"]])+`<p class="small center">Say the answer first. Tap to check.</p>`,ST('a',6)]]};
+const css=document.createElement('style');css.textContent='.mvq{transform:translateX(-6em)}.mvq2{transform:translateX(3.4em)}.mvq3{transform:translateX(-2em)}';document.head.appendChild(css);
+for(const k of Object.keys(DECKS))if(!k.startsWith('Day 1'))delete DECKS[k];
+let dk=Object.keys(DECKS)[0],i=0,step=0;
+const bar=document.getElementById('bar');bar.innerHTML=Object.keys(DECKS).map(k=>`<button>${k}</button>`).join('');
+[...bar.children].forEach((b,n)=>b.onclick=e=>{e.stopPropagation();dk=Object.keys(DECKS)[n];i=0;show()});
+const q=new URLSearchParams(location.search).get('d');if(q!==null&&Object.keys(DECKS)[q])dk=Object.keys(DECKS)[q];
+function apply(n){const st=DECKS[dk][i][1][n];st.forEach(([sel,c])=>document.querySelectorAll('#s '+sel).forEach(e=>e.classList.add(c)))}
+function show(){step=0;const L=DECKS[dk];document.getElementById('s').innerHTML=L[i][0]+`<div class="num">${i+1}/${L.length}</div>`;document.getElementById('pos').textContent=`${i+1} / ${L.length}`;[...bar.children].forEach((b,n)=>b.classList.toggle('on',Object.keys(DECKS)[n]==dk))}
+function go(d){const S=DECKS[dk][i][1];if(d>0&&step<S.length){apply(step++);return}const ni=Math.max(0,Math.min(DECKS[dk].length-1,i+d));if(ni==i)return;i=ni;show();if(d<0){while(step<DECKS[dk][i][1].length)apply(step++)}}
+document.onkeydown=e=>{if(e.key=='ArrowRight'||e.key==' ')go(1);if(e.key=='ArrowLeft')go(-1)};show();
+</script><script id="autofit">(function(){const o=show;
+function space(s){s.querySelectorAll('.mt').forEach(mt=>{const fs=parseFloat(getComputedStyle(mt).fontSize);const cols=[...mt.querySelectorAll(':scope>.col')].sort((a,b)=>a.offsetLeft-b.offsetLeft);let shift=0;
+for(let k=1;k<cols.length;k++){const p=cols[k-1],c=cols[k];if(c.offsetLeft===p.offsetLeft)continue;const need=p.offsetLeft+p.scrollWidth+fs*0.7;const cur=c.offsetLeft+shift;if(cur<need)shift+=need-cur;if(shift>0)c.style.left=(c.offsetLeft+shift)/fs+'em'}
+const last=cols[cols.length-1];if(last){const w=(last.offsetLeft+last.scrollWidth)/fs+0.5;if(w*fs>mt.offsetWidth)mt.style.width=w+'em'}})}
+show=function(){o();const s=document.getElementById("s");s.style.fontSize="";let mv=false;try{mv=DECKS[dk][i][1].some(st=>st.some(x=>!/^(on|on2|on3|showq)$/.test(x[1])))}catch(e){}if(!mv)space(s);let f=parseFloat(getComputedStyle(s).fontSize),n=0;while((s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)&&n++<16){f*=0.94;s.style.fontSize=f+"px"}};show()})()</script></body></html>

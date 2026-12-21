@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elementary W12 slides · have to + Would you like…?</title><style>@import url("https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap");
+:root{--o:#e8833a;--pu:#a855c7;--g:#dff3e2;--pk:#fbe1e6;--bl:#e1ecfb;--t:#1c1c1e;--red:#d33;--ok:#1f8a3b}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#e9e9ee;font-family:Andika,"Comic Sans MS",system-ui,sans-serif;color:var(--t)}
+.bar{display:flex;gap:6px;padding:8px;justify-content:center;flex-wrap:wrap;font-family:system-ui;font-size:14px}
+.bar button{border:0;background:#fff;padding:7px 12px;border-radius:16px;font:inherit;cursor:pointer}.bar button.on{background:#0a84ff;color:#fff}
+.stage{display:flex;align-items:center;justify-content:center;height:calc(100% - 100px)}
+.slide{background:#fff;width:min(96vw,calc((100vh - 116px)*16/9));aspect-ratio:16/9;border-radius:10px;box-shadow:0 4px 20px #0002;padding:3% 5%;position:relative;overflow:hidden;font-size:clamp(13px,2.15vw,28px);display:flex;flex-direction:column;cursor:pointer}
+.slide h2{margin:0 0 .45em;font-size:1.45em;color:var(--o);font-weight:700}
+.o{color:var(--o)}.p{color:var(--pu)}.b{font-weight:700}.u{text-decoration:underline;text-decoration-color:var(--o);text-underline-offset:4px}
+.big{font-size:2.3em;text-align:center;margin:auto;line-height:1.2}.small{font-size:.72em;color:#666}.center{text-align:center}
+table.f{border-collapse:collapse;margin:0 auto}table.f td{padding:.12em .7em}table.f td.s{color:var(--o);font-weight:700}
+.box{outline:3px solid var(--o);border-radius:4px;padding:0 .15em}
+.band{border-radius:6px;padding:.25em .7em;margin:.2em 0}.band.g{background:var(--g)}.band.k{background:var(--pk)}.band.q{background:var(--bl)}
+.band .lab{font-size:.8em;font-weight:700;color:#555;display:block;margin-bottom:.1em}
+.w{display:inline-flex;flex-direction:column;align-items:center;margin-right:.35em;vertical-align:bottom}.w i{font-style:normal;font-size:.5em;color:var(--o);font-weight:700;line-height:1}
+.x{color:var(--red);text-decoration:line-through}.okw{color:var(--ok);font-weight:700}
+.mist{display:grid;grid-template-columns:1fr 1fr;gap:.4em 1.2em;margin-top:.3em}.mist div:nth-child(odd){color:var(--red);text-decoration:line-through}.mist div:nth-child(even){color:var(--ok);font-weight:700}
+.tl{position:relative;height:2.6em;margin:.5em 0 1.4em;border-bottom:3px solid #333}.tl span{position:absolute;bottom:-1.5em;font-size:.65em;color:var(--o);font-weight:700}
+.chk{list-style:none;padding:0;margin:.2em 0;columns:2}.chk li:before{content:"✓ ";color:var(--ok);font-weight:700}
+.note{position:absolute;right:3%;top:3%;background:#fff3cd;border:2px dashed #e0a800;border-radius:10px;padding:.1em .5em;font-size:.7em;font-weight:700}
+.try{background:#f4f4f6;border-radius:8px;padding:.15em .6em;margin:.15em 0;min-height:1.5em}
+.f{visibility:hidden}.f.on{visibility:visible;animation:fi .35s}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+table.f{visibility:visible}
+.num{position:absolute;right:2%;bottom:2%;font-size:.5em;color:#aaa;font-family:system-ui}
+.nav{display:flex;justify-content:center;gap:10px;padding:6px;font-family:system-ui;font-size:14px}.nav button{border:0;background:#fff;border-radius:16px;padding:7px 16px;font:inherit;cursor:pointer}
+.row{display:flex;gap:1.1em;align-items:flex-start;justify-content:center;flex-wrap:wrap}.row>div{text-align:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+</style>
+<style>
+.h{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}.h.on{opacity:1;transform:none}
+.parts{display:flex;gap:.4em;font-size:.6em;font-family:system-ui;margin-bottom:.6em}.parts span{padding:.15em .6em;border-radius:1em;background:#f0f0f3;color:#999}.parts span.cur{background:#e8833a;color:#fff}
+.mt{position:relative;margin:.2em auto 0;font-size:1.05em}.mt .col{position:absolute;top:0;transition:transform .7s ease,opacity .6s}
+.mt .col div{height:1.45em;line-height:1.45em;white-space:nowrap}.mt .hd{font-weight:700;font-size:.85em;color:#333}
+.mt .be div:not(.hd){color:var(--o);font-weight:700}.mt .nt div:not(.hd){color:var(--red);font-weight:700}
+.hb{display:inline-block;padding:0 .3em;border:2.5px solid transparent;border-radius:6px;transition:border-color .5s}.hb.ring{border-radius:50%}.hb.on2{border-color:var(--o)}
+.ct{color:var(--o);font-weight:700;opacity:0;transition:opacity .6s .3s}.on3 .ct{opacity:1}
+.mv-l{transform:translateX(-3.6em)}.mv-r{transform:translateX(3.6em)}.fade{opacity:0}
+.qm{opacity:0;transition:opacity .5s}.showq .qm{opacity:1}.showq .dot{display:none}
+.formula{text-align:center;font-size:.95em;margin-top:.3em}.formula b{color:var(--o)}
+.done{position:absolute;left:5%;bottom:5%;color:var(--ok);font-weight:700;font-size:.8em}
+.ex{display:grid;grid-template-columns:repeat(2,1fr);gap:.35em 1.4em;margin-top:.3em}.ex div{display:flex;gap:.45em;align-items:center}.ex .ic{font-size:1.25em}
+.use{font-size:1.25em;color:var(--o);text-decoration:underline;text-underline-offset:4px;margin:0 0 .3em}
+.gap{display:inline-block;min-width:2.6em;border-bottom:2px solid #333;text-align:center}.gap .h{color:var(--o);font-weight:700}
+.rv{line-height:1.5}.rv .h{display:inline}
+/* week 12 additions: moves use 3 classes so they beat .h.on */
+.mt .col.fade{opacity:0}.mt .col.r5{transform:translateX(5em)}.mt .col.sh{transform:translateX(3.2em)}
+.mt .col.ml3{transform:translateX(-3em)}.mt .col.w1{transform:translateX(-4.2em)}.mt .col.w2{transform:translateX(3.7em)}.mt .col.l15{transform:translateX(-1.5em)}
+.tb{border-collapse:collapse;margin:0 auto}.tb td{padding:.12em .7em}.red{color:var(--red);font-weight:700}
+</style></head><body>
+<div class="bar" id="bar"></div>
+<div class="stage"><div class="slide" id="s" onclick="go(1)"></div></div>
+<div class="nav"><button onclick="go(-1)">◀</button><span id="pos" style="padding-top:7px"></span><button onclick="go(1)">▶</button></div>
+<script>
+const P=n=>`<div class="parts">${['1 FORM','2 HOW TO USE','3 COMPARE','4 CHECK'].map((p,i)=>`<span class="${i==n?'cur':''}">${p}</span>`).join('')}</div>`;
+const N=n=>`<div class="note">✍ Notes box ${n}</div>`;
+const col=(cls,left,head,cells,extra='')=>`<div class="col ${cls}" style="left:${left}em" ${extra}><div class="hd">${head}</div>${cells.map(c=>`<div>${c}</div>`).join('')}</div>`;
+const o=w=>`<b class="o">${w}</b>`;
+const seq=(n,p='e')=>Array.from({length:n},(_,k)=>[['#'+p+(k+1),'on']]);
+const EX=items=>`<div class="ex">${items.map((x,k)=>`<div class="h" id="e${k+1}"><span class="ic">${x[0]}</span><span>${x[1]}</span></div>`).join('')}</div>`;
+const USE=(part,nb,title,use,items,note,extra='')=>[P(part)+(nb?N(nb):'')+`<h2>${title}</h2><div class="use">${use}</div>${extra}${EX(items)}${note?`<p class="center small h" id="e${items.length+1}">${note}</p>`:''}`,seq(items.length+(note?1:0))];
+const GAPS=(head,title,items,hint,cols=2,size='1.05em')=>[head+`<h2>${title}</h2><div class="rv" style="columns:${cols};font-size:${size}">${items.map((x,k)=>`<div>${k+1}. ${x[0]} <span class="gap"><span class="h" id="g${k+1}">${x[1]}</span></span> ${x[2]}</div>`).join('')}</div><p class="small center">${hint}</p>`,seq(items.length,'g')];
+const ARR=(head,title,items,hint='',size='1.05em')=>[head+`<h2>${title}</h2><div style="font-size:${size};line-height:1.65">${items.map((x,k)=>`<div>${k+1}. ${x[0]} → <b class="o h" id="g${k+1}">${x[1]}</b></div>`).join('')}</div>${hint?`<p class="small center">${hint}</p>`:''}`,seq(items.length,'g')];
+const MIST=(head,list)=>[head+`<h2>🚨 Common mistakes</h2><div style="font-size:1.05em;line-height:1.5">${list.map((m,k)=>`<div class="h" id="m${k+1}"><span class="x">${m[0]}</span> → <span class="okw h" id="k${k+1}">${m[1]}</span></div>`).join('')}</div>`,list.flatMap((_,k)=>[[['#m'+(k+1),'on']],[['#k'+(k+1),'on']]])];
+const to=r=>`<b class="o">to</b> ${r}`;
+const SUB6=['I','You','He','She','We','They'],HV=['have','have','<u>has</u>','<u>has</u>','have','have'];
+const R1=['get up at 7.','wear a uniform.','work on Saturdays.','take the bus.','do our homework.','wait.'];
+const UT='How to use have to / would like';
+// each slide: [html, steps]; a step = list of [selector, class] to add
+const DECKS={
+"Day 1 · have to + Would you like…? (Murphy 29–30)":[
+[`<div class="big"><span class="o">have to</span><br><span class="o">Would you like…?</span><div class="small">Murphy units 29–30 · Elementary · Week 12 · Day 1</div><div class="small" style="margin-top:1em">1 Form → 2 How to use → 3 Compare → 4 Check</div></div>`,[]],
+[P(0)+N(1)+`<h2>Grammar basics: have to</h2><div class="mt" style="height:${7*1.45}em;width:21em">
+${col('sb',0,'<span class="hb" id="h1">subject</span>',SUB6)}
+${col('be h',4.6,'<span class="hb ring" id="h2">have / has</span>',HV,'id="c2"')}
+${col('be h',7.4,'',SUB6.map(()=>'to'),'id="c3"')}
+${col('rs h',9.2,'<span class="hb" id="h3">verb</span>',R1,'id="c4"')}</div>
+<div class="formula h" id="f">subject + <b>have / has</b> + <b>to</b> + verb</div>
+<div class="formula h" id="f2">he / she / it → <b>has to</b> &nbsp; = it is necessary (a rule, a fact)</div>
+<div class="center small h" id="t">have to = приходится, нужно · …ishim kerak (majburman)</div>`,
+[[['#c2','on']],[['#c3','on']],[['#c4','on']],[['#h1','on2'],['#h2','on2'],['#h3','on2'],['#f','on']],[['#f2','on']],[['#t','on']]]],
+[P(0)+N(2)+`<h2>Negative: don't / doesn't have to</h2><div class="mt" style="height:${7*1.45}em;width:24em">
+${col('sb',0,'subject',SUB6)}
+${col('nt h',4.6,'',["don't","don't","doesn't","doesn't","don't","don't"],'id="c5"')}
+${col('be',4.6,'',HV,'id="c2"')}
+${col('be h',9.6,'',SUB6.map(()=>'have'),'id="c2b"')}
+${col('rs',7.6,'',['get up early.','pay.','work today.','cook.','hurry.','wear a uniform.'].map(to),'id="c3"')}</div>
+<div class="formula h" id="f">subject + <b style="color:var(--red)">don't / doesn't</b> + <b>have to</b> + verb</div>
+<div class="formula h" id="f2">= it is <b>not necessary</b> (you can if you want) &nbsp; <span class="x">He doesn't has to.</span></div>
+<div class="center small h" id="t">don't have to = не нужно, не обязательно · shart emas</div>`,
+[[['#c2','r5'],['#c3','r5']],[['#c5','on']],[['#c2','fade'],['#c2b','on']],[['#f','on']],[['#f2','on']],[['#t','on']]]],
+[P(0)+N(3)+`<h2>Questions: Do / Does goes first</h2><div class="mt" id="mt" style="height:${7*1.45}em;width:22em">
+${col('be h',0,'',['Do','Do','Does','Does','Do','Do'],'id="c5"')}
+${col('sb',0,'subject',['I','you','he','she','we','they'],'id="c1"')}
+${col('be',4.6,'',HV,'id="c2"')}
+${col('be h',7.8,'',SUB6.map(()=>'have'),'id="c2b"')}
+${col('rs',7.6,'',['go?','work tomorrow?','wear a uniform?','cook?','pay?','wait?'].map(r=>to(r).replace('?','<span class="dot">.</span><span class="qm">?</span>')),'id="c3"')}</div>
+<div class="formula h" id="f"><b>Do / Does</b> + subject + <b>have to</b> + verb … <b>?</b></div>
+<div class="formula h" id="f2"><span class="okw">Yes, I do.</span> / <span class="red">No, I don't.</span> &nbsp; <span class="okw">Yes, she does.</span> / <span class="red">No, she doesn't.</span></div>`,
+[[['#c1','sh'],['#c2','sh'],['#c3','sh'],['#c5','on']],[['#c2','fade'],['#c2b','on']],[['#mt','showq']],[['#f','on']],[['#f2','on']]]],
+[P(0)+N(4)+`<h2>Past: had to (for everybody)</h2><div class="mt" style="height:${7*1.45}em;width:21em">
+${col('sb',0,'subject',SUB6)}
+${col('be',4.6,'',HV,'id="c2"')}
+${col('be h',4.6,'',SUB6.map(()=>'had'),'id="c2b"')}
+${col('rs',7.6,'<span class="small">yesterday…</span>',R1.map(to))}</div>
+<div class="formula h" id="f">subject + <b>had to</b> + verb</div>
+<div class="formula h" id="f2">− I <b style="color:var(--red)">didn't have to</b> wait. &nbsp; ? <b>Did</b> you <b>have to</b> wait?</div>
+<p class="center small h" id="t">must has no past → <b>had to</b> · пришлось · …ishimga to‘g‘ri keldi</p>`,
+[[['#c2','fade'],['#c2b','on']],[['#f','on']],[['#f2','on']],[['#t','on']]]],
+[P(0)+N(5)+`<h2>Grammar basics: I would like = I'd like</h2><div class="mt" id="mt" style="height:${5*1.45}em;width:21em">
+${col('sb',0,'subject',['I','We','She','They'].map(s=>s+`<span class="ct">'d</span>`))}
+${col('be h',4.2,'<span class="hb ring on2">would</span>',['would','would','would','would'],'id="c2"')}
+${col('h',8,'like',['like','like','like','like'],'id="c3"')}
+${col('h',10.6,'a thing / to + verb',['a cup of tea.','<b class="o">to</b> go to the park.','a new phone.','<b class="o">to</b> see the film.'],'id="c4"')}</div>
+<div class="formula h" id="f">subject + <b>would like</b> + a thing / <b>to</b> + verb</div>
+<div class="formula h" id="f2"><b>I'd like</b> = I want (more polite)</div>
+<div class="center small h" id="t">I'd like = я бы хотел · …ni xohlardim</div>`,
+[[['#c2','on']],[['#c3','on']],[['#c4','on']],[['#f','on']],[['#c2','fade'],['#mt','on3'],['#c3','ml3'],['#c4','ml3']],[['#f2','on']],[['#t','on']]]],
+[P(0)+`<h2>Question: Would you like…?</h2><div class="mt" id="mt" style="height:${5*1.45}em;width:27em">
+${col('sb',0,'',['you','you','you','you'],'id="c1"')}
+${col('be',4.2,'',['Would','Would','Would','Would'],'id="c2"')}
+${col('',8,'',['like','like','like','like'],'id="c3"')}
+${col('',10.6,'',['some tea?','a sandwich?','<b class="o">to</b> come with us?','<b class="o">to</b> play football?'].map(r=>r.replace('?','<span class="dot">.</span><span class="qm">?</span>')),'id="c5"')}
+${col('h',20,'answer',['Yes, please.','No, thank you.',"Yes, I'd love to.","Sorry, I can't."].map(a=>`<span class="small okw">${a}</span>`),'id="c4"')}</div>
+<div class="formula h" id="f"><b>Would you like</b> + a thing? = an offer &nbsp;·&nbsp; <b>Would you like to</b> + verb? = an invitation</div>
+<div class="center small h" id="t">Would you like…? = Хотите…? · …xohlaysizmi?</div>`,
+[[['#c2','w1'],['#c1','w2'],['#c3','l15'],['#c5','l15']],[['#mt','showq']],[['#c4','on']],[['#f','on']],[['#t','on']]]],
+[P(0)+`<h2>Grammar basics: the forms</h2>
+<div class="band g"><span class="lab">+ positive</span>I <b class="o">have to</b> go. She <b class="o">has to</b> go. &nbsp;·&nbsp; I<b class="o">'d like</b> a tea. &nbsp; <span class="small">past: I had to go.</span></div>
+<div class="band k h" id="a"><span class="lab">− negative</span>I <b class="o">don't have to</b> go. She <b class="o">doesn't have to</b> go. &nbsp; <span class="small">past: I didn't have to go.</span></div>
+<div class="band q h" id="b"><span class="lab">? question</span><b class="o">Do</b> you <b class="o">have to</b> go? <b class="o">Does</b> she <b class="o">have to</b> go? &nbsp;·&nbsp; <b class="o">Would you like</b> a tea?</div>
+<div class="done h" id="d">✓ Form: done. Let's practise.</div>`,[[['#a','on']],[['#b','on']],[['#d','on']]]],
+[P(0)+`<h2>Mini practice 1 · the first one together</h2>
+<div class="band g">1. She has to work on Saturday.</div><div class="band k h" id="a">She doesn't have to work on Saturday.</div><div class="band q h" id="b">Does she have to work on Saturday?</div>
+<div class="try h" id="c">2. We have to wear a uniform. &nbsp; 3. Tom has to get up early. &nbsp; 4. You have to pay.</div>
+<p class="small center h" id="d">⏸ Your turn: make − and ? for 2, 3 and 4.</p>`,[[['#a','on']],[['#b','on']],[['#c','on']],[['#d','on']]]],
+[P(0)+`<h2>Answers · let's read them together</h2>
+<div class="band g">2. We have to wear a uniform.</div><div class="band k h" id="a1">We don't have to wear a uniform.</div><div class="band q h" id="a2">Do we have to wear a uniform?</div>
+<div class="band g h" id="a3">3. Tom has to get up early.</div><div class="band k h" id="a4">Tom doesn't have to get up early.</div><div class="band q h" id="a5">Does Tom have to get up early?</div>
+<div class="band g h" id="a6">4. You have to pay.</div><div class="band k h" id="a7">You don't have to pay.</div><div class="band q h" id="a8">Do you have to pay?</div>`,
+[1,2,3,4,5,6,7,8].map(n=>[['#a'+n,'on']])],
+USE(1,6,UT,'#1 have to = it is necessary (a rule, a fact)',[
+['🏫',`We ${o('have to')} wear a uniform at school.`],['⏰',`Dad starts work at 7, so he ${o('has to')} get up at 6.`],
+['🦷',`I can't come tomorrow. I ${o('have to')} go to the dentist.`],['🚗',`You ${o('have to')} pass a test to drive a car.`],
+['💊',`This is my medicine. I ${o('have to')} take it three times a day.`],['🕌',`You ${o('have to')} take off your shoes in the mosque.`]]),
+USE(1,0,UT,"#2 don't have to = it is not necessary",[
+['🛌',`It's Sunday. I ${o("don't have to")} get up early.`],['🆓',`The museum is free. You ${o("don't have to")} pay.`],
+['👂',`You ${o("don't have to")} shout. I can hear you.`],['🚶',`My school is near. I ${o("don't have to")} take the bus.`],
+['👔',`Ali ${o("doesn't have to")} wear a tie at work.`],['🍳',`Mum ${o("doesn't have to")} cook tonight. We're eating at Granny's.`]],
+`You can do it if you want, but it is not necessary.`),
+USE(1,0,UT,'#3 had to = it was necessary (past)',[
+['🌧️',`There were no buses, so we ${o('had to')} walk home.`],['🤒',`I was ill, so I ${o('had to')} stay in bed.`],
+['📚',`I ${o('had to')} study all weekend.`],['🚕',`She missed the bus, so she ${o('had to')} take a taxi.`],
+['⏳',`We ${o("didn't have to")} wait long. The bus came quickly.`],['❓',`Why ${o('did')} you ${o('have to')} leave early?`]]),
+USE(1,0,UT,'#4 Would you like…? = an offer',[
+['☕',`${o('Would you like')} some tea? — Yes, please.`],['🍪',`${o('Would you like')} a biscuit? — No, thank you.`],
+['🥤',`What ${o('would you like')}, tea or juice? — Juice, please.`],['🍚',`${o('Would you like')} some more plov?`],
+['🍰',`${o('Would you like')} a piece of cake?`],['🍉',`${o('Would you like')} some watermelon?`]],
+`Would you like…? = Do you want…? (polite)`),
+USE(1,0,UT,'#5 Would you like to…? = an invitation',[
+['🚶',`${o('Would you like to')} go for a walk?`],['🎬',`${o('Would you like to')} go to the cinema tonight? — Yes, I'd love to.`],
+['⚽',`${o('Would you like to')} play football with us? — Sorry, I can't.`],['🍽️',`${o('Would you like to')} have dinner with us on Sunday?`],
+['🏔️',`${o('Would you like to')} come to Chimgan with us?`],['❓',`What ${o('would you like to')} do this evening?`]]),
+USE(1,0,UT,"#6 I'd like… = I want (polite)",[
+['🧃',`I'm thirsty. ${o("I'd like")} a drink.`],['🏨',`${o("I'd like")} some information about hotels, please.`],
+['👕',`${o("I'd like")} this T-shirt in blue, please.`],['😴',`I'm tired. ${o("I'd like to")} stay at home tonight.`],
+['🍕',`${o("I'd like")} a pizza, please.`],['✈️',`${o("I'd like to")} visit London one day.`]],
+`In a shop or café: <span class="okw">I'd like a coffee, please.</span> (not "I want")`),
+[P(1)+`<h2>Mini review · how to use</h2>
+<div style="margin-top:.2em;line-height:1.55"><div class="h" id="a"><span class="o u">#1 have to</span> = necessary · We have to wear a uniform.</div>
+<div class="h" id="b"><span class="o u">#2 don't have to</span> = not necessary · It's Sunday. I don't have to get up early.</div>
+<div class="h" id="c"><span class="o u">#3 had to</span> = past · We had to walk home.</div>
+<div class="h" id="d"><span class="o u">#4 Would you like…?</span> = offer · Would you like some tea?</div>
+<div class="h" id="e"><span class="o u">#5 Would you like to…?</span> = invitation · Would you like to come?</div>
+<div class="h" id="f"><span class="o u">#6 I'd like…</span> = polite "I want" · I'd like a drink.</div></div>
+<div class="done h" id="g">✓ How to use: done. Let's practise.</div>`,[['#a'],['#b'],['#c'],['#d'],['#e'],['#f'],['#g']].map(x=>[[x[0],'on']])],
+GAPS(P(1),"Mini practice 2 · complete it",[
+["I can't come tomorrow. I",'have to','go to the dentist.'],["It's Sunday. I","don't have to",'get up early.'],
+['There were no buses, so we','had to','walk.'],['','Would you like','some tea? — Yes, please.'],
+["I'm thirsty.","I'd like",'a drink.'],['My dad','has to','work on Saturdays.'],
+['The museum is free. You',"don't have to",'pay.'],['','Would you like to','come to my party?']],
+'⏸ Say the answers first. Tap to check.',1,'1em'),
+[P(2)+N(7)+`<h2>mustn't or don't have to? must or have to?</h2><div class="mt" style="height:${5*1.45}em;width:28em">
+${col('be',0,'<span class="hb on2">word</span>',["mustn't","don't have to",'must','have to'])}
+${col('h',7.2,'meaning',["don't do it!",'not necessary','I think it is important','a rule / a fact'],'id="c2"')}
+${col('h',18.2,'example',["You mustn't eat in class.","You don't have to come.","You must see this film!","We have to wear a uniform."].map(a=>`<span class="small">${a}</span>`),'id="c3"')}</div>
+<div class="formula h" id="f"><span class="x">It's free. You mustn't pay.</span> → <span class="okw">It's free. You don't have to pay.</span></div>
+<p class="center small h" id="t">mustn't = нельзя · mumkin emas &nbsp;|&nbsp; don't have to = не обязательно · shart emas</p>`,
+[[['#c2','on']],[['#c3','on']],[['#f','on']],[['#t','on']]]],
+[P(2)+N(8)+`<h2>Would you like…? or Do you like…?</h2>
+<div class="band q"><span class="lab">Would you like some tea? = Do you want tea <u>now</u>?</span>— <span class="okw">Yes, please.</span> / <span class="red">No, thank you.</span> &nbsp;<span class="small">Хотите чаю? · Choy xohlaysizmi?</span></div>
+<div class="band g h" id="a"><span class="lab">Do you like tea? = Is tea nice for you <u>in general</u>?</span>— <span class="okw">Yes, I do.</span> / <span class="red">No, I don't.</span> &nbsp;<span class="small">Вам нравится чай? · Choy yoqadimi?</span></div>
+<div class="h" id="b" style="margin-top:.4em;line-height:1.6">💬 <b>Would you like</b> to go to the cinema tonight? — Yes, I'd love to.<br>💬 <b>Do you like</b> going to the cinema? — Yes, I go a lot.</div>`,
+[[['#a','on']],[['#b','on']]]],
+ARR(P(2),"Mini practice 3 · choose",[["It's free. You ___ pay.","don't have to"],["You ___ touch the oven. It's hot!","mustn't"],["___ you like tea? — Yes, I love it.","Do"],["___ you like some tea? — Yes, please.","Would"],["Tomorrow is Saturday. I ___ go to school.","don't have to"],["You ___ use your phone in the exam.","mustn't"]],'⏸ Say it first. Tap to check.'),
+[P(2)+`<h2>Mini practice 4 · about you</h2><div style="font-size:1.05em;line-height:1.65">
+${["What do you have to do at home?","Do you have to wear a uniform at school or work?","What did you have to do yesterday?","What don't you have to do at the weekend?","Would you like to visit London? Why?","What would you like to do this evening?"].map((q,i)=>`<div class="h" id="q${i+1}">${i+1}. ${q}</div>`).join('')}</div>
+<p class="small center">Answer in full sentences: <b>I have to…</b> / <b>I'd like to…</b> Then offer me something: <b>Would you like…?</b></p>`,[1,2,3,4,5,6].map(n=>[['#q'+n,'on']])],
+MIST(P(3)+N(9),[['He have to work.','He has to work.'],["She doesn't has to go.","She doesn't have to go."],['I must go to the dentist yesterday.','I had to go to the dentist yesterday.'],["It's free. You mustn't pay.","It's free. You don't have to pay."],['Would you like a tea? — Yes, I would like.','Yes, please.'],['I like a coffee, please.',"I'd like a coffee, please."],['Would you like go for a walk?','Would you like to go for a walk?']]),
+[P(3)+N(10)+`<h2>MINI REVIEW · copy this into your notes</h2><div class="cols" style="font-size:.92em;line-height:1.5">
+<div><b>HAVE TO</b><br>+ I / you / we / they <b class="o">have to</b> · he / she / it <b class="o">has to</b><br>− <b class="o">don't / doesn't have to</b> = not necessary<br>? <b class="o">Do / Does</b> … <b class="o">have to</b> …?<br>past: <b class="o">had to</b> · didn't have to · Did … have to?<br>mustn't = don't do it!</div>
+<div><b>WOULD LIKE</b><br><b class="o">I'd like</b> a tea. = I want (polite)<br><b class="o">Would you like</b> a tea? = offer<br><b class="o">Would you like to</b> come? = invitation<br>Yes, please. / No, thank you. / I'd love to.<br>Do you like…? = in general</div></div>`,[]]],
+
+"Day 1 · mini grammar: not as … as (Murphy 83)":[
+[N(11)+`<h2>Mini grammar · not as … as</h2><div class="mt" style="height:${5*1.45}em;width:23em">
+${col('sb',0,'A',['Bukhara','Tennis','My phone','I'])}
+${col('nt h',4.8,'',["isn't","isn't","isn't",'am not'],'id="c2"')}
+${col('be h',8.6,'<span class="hb ring on2">as</span>',['as','as','as','as'],'id="c3"')}
+${col('h',10.2,'',['big','popular','new','tall'],'id="c4"')}
+${col('be h',14.4,'<span class="hb ring on2">as</span>',['as','as','as','as'],'id="c5"')}
+${col('h',16,'B',['Tashkent.','football.','yours.','my brother.'],'id="c6"')}</div>
+<div class="formula h" id="f">A + isn't + <b>as</b> + adjective + <b>as</b> + B &nbsp; = B is more</div>
+<p class="center small h" id="t">не такой большой, как · Buxoro Toshkent<b>chalik</b> katta emas</p>`,[[['#c2','on']],[['#c3','on'],['#c5','on']],[['#c4','on'],['#c6','on']],[['#f','on']],[['#t','on']]]],
+[`<h2>not as … as = the other one is -er</h2><div style="font-size:1.05em;line-height:1.7">
+<div class="h" id="e1">Bukhara isn't ${o('as big as')} Tashkent. = Tashkent is ${o('bigger than')} Bukhara.</div>
+<div class="h" id="e2">Tennis isn't ${o('as popular as')} football. = Football is ${o('more popular than')} tennis.</div>
+<div class="h" id="e3">I'm not ${o('as tall as')} my brother. = My brother is ${o('taller than')} me.</div>
+<div class="h" id="e4">the same as: My bag is ${o('the same as')} yours.</div></div>
+<p class="center small h" id="e5">⚠ <span class="x">older as</span> → <span class="okw">older than</span> · <span class="okw">not as old as</span></p>`,seq(5)],
+ARR('',"Mini practice · say it with not as … as",[['Tashkent is bigger than Bukhara.',"Bukhara isn't as big as Tashkent."],['Football is more popular than tennis.',"Tennis isn't as popular as football."],['A bike is cheaper than a car.',"A car isn't as cheap as a bike."],['Summer is hotter than spring.',"Spring isn't as hot as summer."],['Your bag is heavier than mine.',"My bag isn't as heavy as yours."],['My brother is older than me.',"I'm not as old as my brother."]],'⏸ Say it first. Tap to check.','.95em')],
+
+"Day 2 · mini grammar: the oldest (Murphy 84)":[
+[N(12)+`<h2>Mini grammar · the -est / the most</h2><div class="mt" style="height:${6*1.45}em;width:29em">
+${col('sb',0,'<span class="hb on2">rule</span>',['the + est','double','y → iest','long → the most','different!'])}
+${col('h',7.4,'examples',['old → the old<b class="o">est</b> · cheap → the cheap<b class="o">est</b>','big → the bi<b class="o">ggest</b> · hot → the ho<b class="o">ttest</b>','easy → the eas<b class="o">iest</b> · heavy → the heav<b class="o">iest</b>','<b class="o">the most</b> expensive · <b class="o">the most</b> beautiful','good → <b class="o">the best</b> · bad → <b class="o">the worst</b>'],'id="c2"')}</div>
+<p class="center h" id="f">more than <b>all</b> the others → <b class="o">the</b> + -est / <b class="o">the most</b></p>
+<p class="center small h" id="t">самый большой · eng katta</p>`,[[['#c2','on']],[['#f','on']],[['#t','on']]]],
+[`<h2>Examples</h2><div class="ex">
+${[['🏙️',`Tashkent is ${o('the biggest')} city in Uzbekistan.`],['🌊',`What is ${o('the longest')} river in the world?`],['👴',`Grandpa is ${o('the oldest')} person in our family.`],['📱',`This is ${o('the most expensive')} phone in the shop.`],['☀️',`Summer is ${o('the hottest')} season here.`],['🎬',`It's ${o('the best')} film of the year.`]].map((x,k)=>`<div class="h" id="e${k+1}"><span class="ic">${x[0]}</span><span>${x[1]}</span></div>`).join('')}</div>
+<p class="center small h" id="e7">⚠ don't forget <b>the</b>: <span class="x">He is best player.</span> → <span class="okw">He is the best player.</span></p>`,seq(7)],
+ARR('',"Mini practice · the -est or the most?",[['Everest is ___ mountain in the world. (high)','the highest'],['Lola is ___ student in our class. (good)','the best'],['This is ___ hotel in the city. (expensive)','the most expensive'],['July is ___ month here. (hot)','the hottest'],['This is ___ exercise in the book. (easy)','the easiest'],['That was ___ day of my life! (bad)','the worst']],'⏸ Say it first. Tap to check.','1em')],
+
+"Day 2 · quick quiz: must + should":[
+ARR(`<div class="small">Week 11 · no theory, just answer</div>`,"Quick quiz 1–3",[['You look tired. You ___ go to bed.','should'],["It's a fantastic film. You ___ see it!",'must'],["You ___ touch the oven. It's hot!","mustn't"]],'Answer first, then tap.','1.2em'),
+ARR(`<div class="small">Week 11 · no theory, just answer</div>`,"Quick quiz 4–6",[['Correct it: He musts go now.','He must go now.'],['Make a question: I should call her.','Should I call her?'],["Correct it: I think you shouldn't buy it.","I don't think you should buy it."]],'Answer first, then tap.','1.2em')]};
+const css=document.createElement('style');css.textContent='.mvq{transform:translateX(-6em)}.mvq2{transform:translateX(3.4em)}.mvq3{transform:translateX(-2em)}';document.head.appendChild(css);
+for(const k of Object.keys(DECKS))if(!k.startsWith('Day 2'))delete DECKS[k];
+let dk=Object.keys(DECKS)[0],i=0,step=0;
+const bar=document.getElementById('bar');bar.innerHTML=Object.keys(DECKS).map(k=>`<button>${k}</button>`).join('');
+[...bar.children].forEach((b,n)=>b.onclick=e=>{e.stopPropagation();dk=Object.keys(DECKS)[n];i=0;show()});
+const q=new URLSearchParams(location.search).get('d');if(q!==null&&Object.keys(DECKS)[q])dk=Object.keys(DECKS)[q];
+function apply(n){const st=DECKS[dk][i][1][n];st.forEach(([sel,c])=>document.querySelectorAll('#s '+sel).forEach(e=>e.classList.add(c)))}
+function show(){step=0;const L=DECKS[dk];document.getElementById('s').innerHTML=L[i][0]+`<div class="num">${i+1}/${L.length}</div>`;document.getElementById('pos').textContent=`${i+1} / ${L.length}`;[...bar.children].forEach((b,n)=>b.classList.toggle('on',Object.keys(DECKS)[n]==dk))}
+function go(d){const S=DECKS[dk][i][1];if(d>0&&step<S.length){apply(step++);return}const ni=Math.max(0,Math.min(DECKS[dk].length-1,i+d));if(ni==i)return;i=ni;show();if(d<0){while(step<DECKS[dk][i][1].length)apply(step++)}}
+document.onkeydown=e=>{if(e.key=='ArrowRight'||e.key==' ')go(1);if(e.key=='ArrowLeft')go(-1)};show();
+</script><script id="autofit">(function(){const o=show;
+function space(s){s.querySelectorAll('.mt').forEach(mt=>{const fs=parseFloat(getComputedStyle(mt).fontSize);const cols=[...mt.querySelectorAll(':scope>.col')].sort((a,b)=>a.offsetLeft-b.offsetLeft);let shift=0;
+for(let k=1;k<cols.length;k++){const p=cols[k-1],c=cols[k];if(c.offsetLeft===p.offsetLeft)continue;const need=p.offsetLeft+p.scrollWidth+fs*0.7;const cur=c.offsetLeft+shift;if(cur<need)shift+=need-cur;if(shift>0)c.style.left=(c.offsetLeft+shift)/fs+'em'}
+const last=cols[cols.length-1];if(last){const w=(last.offsetLeft+last.scrollWidth)/fs+0.5;if(w*fs>mt.offsetWidth)mt.style.width=w+'em'}})}
+show=function(){o();const s=document.getElementById("s");s.style.fontSize="";let mv=false;try{mv=DECKS[dk][i][1].some(st=>st.some(x=>!/^(on|on2|on3|showq)$/.test(x[1])))}catch(e){}if(!mv)space(s);let f=parseFloat(getComputedStyle(s).fontSize),n=0;while((s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)&&n++<16){f*=0.94;s.style.fontSize=f+"px"}};show()})()</script></body></html>

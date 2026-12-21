@@ -4,17 +4,18 @@
    - The yellow box at the top of a lesson: what we cover today + the pages, and anything left from the last lesson.
    - After-lesson report: when a lesson is marked taught, a sheet asks done / part / not done for each item;
      anything not done (or only part done) is carried to that group's / student's next lesson (the fixed course itself does not change). */
-PK_KINDS.unshift(['lp', 'Lesson plan', 'Minute plan for today · tap the tabs for the whole week'], ['sl', 'Slides', 'For the TV: tap or → to show the next step · works offline'],
-  ['nn', 'Notes sheet', 'Guided notes for the student · A4 · print'], ['hw', 'Homework', 'What to do after each day']);
+// 21 Dec (user): only Slides (this day's own decks) + Notes sheet (PDF) per day; no lesson plan, no homework file
+PK_KINDS.unshift(['sl', 'Slides', 'Only today · tap or → for the next step'], ['nn', 'Notes sheet', 'PDF · A4 · the student fills it in']);
 const ladOn = (L) => !!(L && L.lad);
 const LAD_ST = [['done', 'Done', '#34C759'], ['part', 'Part', '#FF9500'], ['not', 'Not done', '#FF3B30']];
 const ladCarry = (g) => (g && S.carry && S.carry[g.id]) || [];
 
-// the yellow box (put right under the lesson title by scLesson)
+// the yellow box: today's pages, one row per book (21 Dec: short, the pages big on the right)
 function ladBox(L, u, l, g) {
-  if (!ladOn(L) || !l.pages) return '';
+  if (!ladOn(L) || !l.bk) return '';
   const left = ladCarry(g);
-  return `<div class="lad-box"><div class="lad-k">${ic('BookOpen')}Today · ${esc(l.subtopic)}</div><div class="lad-p">${esc(l.pages)}</div>`
+  return `<div class="lad-box"><div class="lad-k">${ic('BookOpen')}Today's pages</div>`
+    + l.bk.map(([b, c, t, p]) => `<div class="lad-r"><span class="lad-b" style="--c:${c}">${esc(b)}</span><span class="lad-t">${esc(t)}</span>${p ? `<b class="lad-pg">${esc(p)}</b>` : ''}</div>`).join('')
     + (left.length ? `<div class="lad-left"><b>${ic('RotateCcw')}Left from last lesson</b>${left.map((c) => `<span>${esc(c.t)}${c.st === 'part' ? ' (part)' : ''} · ${esc(c.from)}</span>`).join('')}</div>` : '')
     + (g ? `<button class="lad-rep" data-ladrep="${g.id}|${u.n}|${l.n}">${ic('ClipboardCheck')}Lesson report</button>` : '') + '</div>';
 }
@@ -58,11 +59,15 @@ document.addEventListener('click', (e) => { const b = e.target.closest('[data-la
 
 (function () {
   const st = document.createElement('style');
-  st.textContent = `.lad-box{background:linear-gradient(135deg,#FFF6CC,#FFE58A);border-radius:18px;padding:14px 16px;margin:10px 0 12px;color:#3a2f00;box-shadow:0 1px 0 #0000000d}
-.lad-k{display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px}.lad-k svg{width:17px;height:17px}
-.lad-p{font-size:17px;font-weight:600;margin-top:4px;line-height:1.35}
-.lad-left{margin-top:10px;padding-top:8px;border-top:1px solid #0000001a;font-size:14px;display:flex;flex-direction:column;gap:3px}.lad-left b{display:flex;align-items:center;gap:5px}.lad-left svg{width:14px;height:14px}
-.lad-rep{margin-top:10px;border:0;background:#ffffffb3;border-radius:12px;padding:8px 12px;font:600 14px -apple-system,system-ui,sans-serif;color:#7a5a00;display:inline-flex;align-items:center;gap:6px}.lad-rep svg{width:16px;height:16px}
+  st.textContent = `.lad-box{background:linear-gradient(160deg,#FFF8DC,#FFEFB3);border-radius:20px;padding:12px 12px 10px;margin:8px 0 14px;color:#3a2f00;box-shadow:0 1px 2px #0000000f}
+.lad-k{display:flex;align-items:center;gap:6px;font:700 13px -apple-system,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#9a6b00;margin:0 4px 8px}.lad-k svg{width:15px;height:15px}
+.lad-r{display:flex;align-items:center;gap:10px;background:#ffffffd9;border-radius:14px;padding:10px 12px;margin-top:6px}
+.lad-b{flex-shrink:0;min-width:58px;text-align:center;background:var(--c);color:#fff;border-radius:8px;padding:4px 6px;font:700 12px -apple-system,system-ui,sans-serif}
+.lad-t{flex:1;min-width:0;font-size:15px;font-weight:500;color:#1c1c1e;line-height:1.25}
+.lad-pg{flex-shrink:0;font-size:17px;font-weight:700;color:#1c1c1e;white-space:nowrap}
+.lad-left{margin:10px 4px 0;padding-top:8px;border-top:1px solid #0000001a;font-size:14px;display:flex;flex-direction:column;gap:3px}.lad-left b{display:flex;align-items:center;gap:5px}.lad-left svg{width:14px;height:14px}
+.lad-rep{margin:10px 2px 0;border:0;background:#ffffffb3;border-radius:12px;padding:8px 12px;font:600 14px -apple-system,system-ui,sans-serif;color:#7a5a00;display:inline-flex;align-items:center;gap:6px}.lad-rep svg{width:16px;height:16px}
+.lad-wk .tp-lesrow2 .tx>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lad-sheet{position:fixed;inset:0;z-index:9999;background:#0006;display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}.lad-sheet.in{opacity:1}
 .lad-card{background:#fff;color:#1c1c1e;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .25s}.lad-sheet.in .lad-card{transform:none}
 .lad-h{font-size:20px;font-weight:700;display:flex;flex-direction:column}.lad-h small{font-size:14px;color:#6e6e73;font-weight:500}.lad-s{color:#6e6e73;font-size:14px;margin:6px 0 10px}

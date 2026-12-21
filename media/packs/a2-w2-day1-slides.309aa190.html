@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elementary W2 slides · present continuous</title><style>@import url("https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap");
+:root{--o:#e8833a;--pu:#a855c7;--g:#dff3e2;--pk:#fbe1e6;--bl:#e1ecfb;--t:#1c1c1e;--red:#d33;--ok:#1f8a3b}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#e9e9ee;font-family:Andika,"Comic Sans MS",system-ui,sans-serif;color:var(--t)}
+.bar{display:flex;gap:6px;padding:8px;justify-content:center;flex-wrap:wrap;font-family:system-ui;font-size:14px}
+.bar button{border:0;background:#fff;padding:7px 12px;border-radius:16px;font:inherit;cursor:pointer}.bar button.on{background:#0a84ff;color:#fff}
+.stage{display:flex;align-items:center;justify-content:center;height:calc(100% - 100px)}
+.slide{background:#fff;width:min(96vw,calc((100vh - 116px)*16/9));aspect-ratio:16/9;border-radius:10px;box-shadow:0 4px 20px #0002;padding:3% 5%;position:relative;overflow:hidden;font-size:clamp(13px,2.15vw,28px);display:flex;flex-direction:column;cursor:pointer}
+.slide h2{margin:0 0 .45em;font-size:1.45em;color:var(--o);font-weight:700}
+.o{color:var(--o)}.p{color:var(--pu)}.b{font-weight:700}.u{text-decoration:underline;text-decoration-color:var(--o);text-underline-offset:4px}
+.big{font-size:2.3em;text-align:center;margin:auto;line-height:1.2}.small{font-size:.72em;color:#666}.center{text-align:center}
+table.f{border-collapse:collapse;margin:0 auto}table.f td{padding:.12em .7em}table.f td.s{color:var(--o);font-weight:700}
+.box{outline:3px solid var(--o);border-radius:4px;padding:0 .15em}
+.band{border-radius:6px;padding:.25em .7em;margin:.2em 0}.band.g{background:var(--g)}.band.k{background:var(--pk)}.band.q{background:var(--bl)}
+.band .lab{font-size:.8em;font-weight:700;color:#555;display:block;margin-bottom:.1em}
+.w{display:inline-flex;flex-direction:column;align-items:center;margin-right:.35em;vertical-align:bottom}.w i{font-style:normal;font-size:.5em;color:var(--o);font-weight:700;line-height:1}
+.x{color:var(--red);text-decoration:line-through}.okw{color:var(--ok);font-weight:700}
+.mist{display:grid;grid-template-columns:1fr 1fr;gap:.4em 1.2em;margin-top:.3em}.mist div:nth-child(odd){color:var(--red);text-decoration:line-through}.mist div:nth-child(even){color:var(--ok);font-weight:700}
+.tl{position:relative;height:2.6em;margin:.5em 0 1.4em;border-bottom:3px solid #333}.tl span{position:absolute;bottom:-1.5em;font-size:.65em;color:var(--o);font-weight:700}
+.chk{list-style:none;padding:0;margin:.2em 0;columns:2}.chk li:before{content:"✓ ";color:var(--ok);font-weight:700}
+.note{position:absolute;right:3%;top:3%;background:#fff3cd;border:2px dashed #e0a800;border-radius:10px;padding:.1em .5em;font-size:.7em;font-weight:700}
+.try{background:#f4f4f6;border-radius:8px;padding:.15em .6em;margin:.15em 0;min-height:1.5em}
+.f{visibility:hidden}.f.on{visibility:visible;animation:fi .35s}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+table.f{visibility:visible}
+.num{position:absolute;right:2%;bottom:2%;font-size:.5em;color:#aaa;font-family:system-ui}
+.nav{display:flex;justify-content:center;gap:10px;padding:6px;font-family:system-ui;font-size:14px}.nav button{border:0;background:#fff;border-radius:16px;padding:7px 16px;font:inherit;cursor:pointer}
+.row{display:flex;gap:1.1em;align-items:flex-start;justify-content:center;flex-wrap:wrap}.row>div{text-align:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+</style>
+<style>
+.h{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}.h.on{opacity:1;transform:none}
+.parts{display:flex;gap:.4em;font-size:.6em;font-family:system-ui;margin-bottom:.6em}.parts span{padding:.15em .6em;border-radius:1em;background:#f0f0f3;color:#999}.parts span.cur{background:#e8833a;color:#fff}
+.mt{position:relative;margin:.2em auto 0;font-size:1.05em}.mt .col{position:absolute;top:0;transition:transform .7s ease,opacity .6s}
+.mt .col div{height:1.45em;line-height:1.45em;white-space:nowrap}.mt .hd{font-weight:700;font-size:.85em;color:#333}
+.mt .be div:not(.hd){color:var(--o);font-weight:700}.mt .nt div:not(.hd){color:var(--red);font-weight:700}
+.hb{display:inline-block;padding:0 .3em;border:2.5px solid transparent;border-radius:6px;transition:border-color .5s}.hb.ring{border-radius:50%}.hb.on2{border-color:var(--o)}
+.ct{color:var(--o);font-weight:700;opacity:0;transition:opacity .6s .3s}.on3 .ct{opacity:1}
+.fade{opacity:0}
+.qm{opacity:0;transition:opacity .5s}.showq .qm{opacity:1}.showq .dot{display:none}
+.formula{text-align:center;font-size:.95em;margin-top:.3em}.formula b{color:var(--o)}
+.done{position:absolute;left:5%;bottom:5%;color:var(--ok);font-weight:700;font-size:.8em}
+.ex{display:grid;grid-template-columns:repeat(2,1fr);gap:.35em 1.4em;margin-top:.3em}.ex div{display:flex;gap:.45em;align-items:center}.ex .ic{font-size:1.25em}
+.use{font-size:1.25em;color:var(--o);text-decoration:underline;text-underline-offset:4px;margin:0 0 .3em}
+.gap{display:inline-block;min-width:2.6em;border-bottom:2px solid #333;text-align:center}.gap .h{color:var(--o);font-weight:700}
+.rv{line-height:1.5}.rv .h{display:inline}
+/* week 2 additions */
+.ml{transform:translateX(-3.4em)}.mr{transform:translateX(2.6em)}
+.qa{transform:translateX(-5em)}.qb{transform:translateX(3em)}.qc{transform:translateX(-2em)}
+.tl2{position:relative;height:2.2em;margin:.2em 1.5em 1.5em;border-bottom:3px solid #333}
+.tl2 .lb{position:absolute;bottom:-1.5em;font-size:.6em;color:#666;font-weight:700}
+.tl2 .nw{position:absolute;bottom:-.5em;width:.75em;height:.75em;margin-left:-.37em;border-radius:50%;background:var(--red)}
+.tl2 .bx{position:absolute;bottom:.2em;height:1.5em;border:3px solid var(--o);border-radius:8px;background:#fff3e6;display:flex;align-items:center;justify-content:center;font-size:.7em;color:var(--o);font-weight:700}
+.sa{border-collapse:collapse;margin:0 auto}.sa td{padding:.15em .7em}
+.red{color:var(--red);font-weight:700}.grey{color:#999}
+.qz{font-size:1.02em;line-height:1.55}.qz b.h{display:inline-block}
+</style></head><body>
+<div class="bar" id="bar"></div>
+<div class="stage"><div class="slide" id="s" onclick="go(1)"></div></div>
+<div class="nav"><button onclick="go(-1)">◀</button><span id="pos" style="padding-top:7px"></span><button onclick="go(1)">▶</button></div>
+<script>
+const P=n=>`<div class="parts">${['1 FORM','2 HOW TO USE','3 QUESTIONS & ANSWERS','4 CHECK'].map((p,i)=>`<span class="${i==n?'cur':''}">${p}</span>`).join('')}</div>`;
+const N=n=>`<div class="note">✍ Notes box ${n}</div>`;
+const col=(cls,left,head,cells,extra='')=>`<div class="col ${cls}" style="left:${left}em" ${extra}><div class="hd">${head}</div>${cells.map(c=>`<div>${c}</div>`).join('')}</div>`;
+const H8=8*1.45;
+const SUB=['I','You','He','She','It','We','They'],QS=['I','you','he','she','it','we','they'],BE=['am','are','is','is','is','are','are'],CT=["'m","'re","'s","'s","'s","'re","'re"];
+const VB=['work','read','play','sleep','rain','eat','watch'],REST=['at home','a book','football','now','today','plov','TV'];
+const ING=VB.map(v=>v+'<span class="ct">ing</span>'),INGV=VB.map(v=>v+'<b class="o">ing</b>');
+const steps=(pre,n)=>Array.from({length:n},(_,k)=>[['#'+pre+(k+1),'on']]);
+const DECKS={
+"Day 1 · present continuous (Murphy 3–4)":[
+[`<div class="big">present <span class="o">continuous</span><br><span class="o">I am doing</span><div class="small">Murphy units 3–4 · Elementary · Week 2 · Day 1</div><div class="small" style="margin-top:.8em">📱 "What are you doing?" — "I'm walking home." = it is happening <b>now</b> · сейчас · hozir</div><div class="small" style="margin-top:.6em">1 Form → 2 How to use → 3 Questions & answers → 4 Check</div></div>`,[]],
+// 1 FORM
+[P(0)+N(1)+`<h2>Grammar basics</h2><div class="mt" id="mt" style="height:${H8}em;width:20em">
+${col('sb',0,'<span class="hb" id="h1">subject</span>',SUB)}
+${col('be h',5,'<span class="hb ring" id="h2">BE</span>',BE,'id="c2"')}
+${col('h',8.3,'<span class="hb" id="h3">verb + <span class="o">ing</span></span>',ING,'id="c3"')}
+${col('h',13.8,'',REST.map(r=>r+'.'),'id="c4"')}</div>
+<div class="formula h" id="f">subject + <b>am / is / are</b> + verb<b>-ing</b> + …</div>
+<p class="center small h" id="m">= it is happening <b>now</b> (сейчас · hozir). We need <b>two</b> parts: BE + verb-ing.</p>`,
+[[['#c2','on']],[['#c3','on']],[['#mt','on3']],[['#c4','on']],[['#h1','on2'],['#h2','on2'],['#h3','on2'],['#f','on']],[['#m','on']]]],
+[P(0)+N(2)+`<h2>Sound natural! Contractions</h2><div class="mt" id="mt" style="height:${H8}em;width:20em">
+${col('sb',0,'subject',SUB.map((s,i)=>s+`<span class="ct">${CT[i]}</span>`))}
+${col('be',5,'BE',BE,'id="c2"')}
+${col('',8.3,'verb + ing',INGV,'id="c3"')}
+${col('',13.8,'',REST.map(r=>r+'.'),'id="c4"')}</div>
+<div class="formula h" id="f">Say it fast, 3 times: <b>I'm working · she's sleeping · they're watching</b></div>`,
+[[['#c2','fade'],['#mt','on3']],[['#c3','ml'],['#c4','ml']],[['#f','on']]]],
+[P(0)+N(3)+`<h2>Negative: add <span style="color:var(--red)">not</span></h2><div class="mt" style="height:${H8}em;width:24em">
+${col('sb',0,'subject',SUB)}${col('be',5,'BE',BE)}
+${col('nt h',8.3,'',SUB.map(()=>'not'),'id="c5"')}
+${col('',8.3,'verb + ing',INGV,'id="c3"')}
+${col('',13.8,'',REST.map(r=>r+'.'),'id="c4"')}</div>
+<div class="formula h" id="f">subject + BE + <b style="color:var(--red)">not</b> + verb-ing · short: <b>I'm not · he isn't · they aren't</b> working</div>`,
+[[['#c3','mr'],['#c4','mr']],[['#c5','on']],[['#f','on']]]],
+[P(0)+N(4)+`<h2>Question: BE goes first</h2><div class="mt" id="mt" style="height:${H8}em;width:20em">
+${col('sb',0,'subject',QS,'id="c1"')}${col('be',5,'BE',BE.map(b=>b[0].toUpperCase()+b.slice(1)),'id="c2"')}
+${col('',8.3,'verb + ing',INGV,'id="c3"')}
+${col('',13.8,'',REST.map(r=>r+'<span class="dot">.</span><span class="qm">?</span>'),'id="c4"')}</div>
+<div class="formula h" id="f"><b>Am / Is / Are</b> + subject + verb-ing … <b>?</b></div>`,
+[[['#c2','qa'],['#c1','qb'],['#c3','qc'],['#c4','qc']],[['#mt','showq']],[['#f','on']]]],
+[P(0)+N(5)+`<h2>Spelling: verb + ing</h2><div class="mt" style="height:${5*1.45}em;width:29em">
+${col('sb',0,'<span class="hb on2">rule</span>',['most verbs: + ing','e → ing','short verb: double','ie → ying'])}
+${col('h',10.5,'examples',['work → work<b class="o">ing</b> · play → play<b class="o">ing</b>','make → mak<b class="o">ing</b> · write → writ<b class="o">ing</b>','sit → sit<b class="o">ting</b> · swim → swim<b class="o">ming</b>','lie → l<b class="o">ying</b> · die → d<b class="o">ying</b>'],'id="c2"')}</div>
+<p class="center small h" id="f">Double = a short verb that ends in <b>one</b> vowel + <b>one</b> consonant: s-<b class="o">i-t</b>, r-<b class="o">u-n</b> → run<b class="o">ning</b>.<br>But: rain → raining (two vowels) · play → playing (y).</p>`,[[['#c2','on']],[['#f','on']]]],
+[P(0)+`<h2>Grammar basics: the 3 forms</h2>
+<div class="band g"><span class="lab">+ positive</span>subject + <b class="o">am / is / are</b> + verb<b class="o">-ing</b> &nbsp; <span class="small">Dad is cooking.</span></div>
+<div class="band k h" id="a"><span class="lab">− negative</span>subject + <b class="o">am / is / are</b> + <b style="color:var(--red)">not</b> + verb<b class="o">-ing</b> &nbsp; <span class="small">Dad isn't cooking.</span></div>
+<div class="band q h" id="b"><span class="lab">? question</span><b class="o">Am / Is / Are</b> + subject + verb<b class="o">-ing</b> ? &nbsp; <span class="small">Is Dad cooking?</span></div>
+<div class="done h" id="d">✓ Form: done. Let's practise.</div>`,[[['#a','on']],[['#b','on']],[['#d','on']]]],
+[P(0)+`<h2>Mini practice 1 · the first one together</h2>
+<div class="band g">1. Dad is cooking plov.</div><div class="band k h" id="a">Dad isn't cooking plov.</div><div class="band q h" id="b">Is Dad cooking plov?</div>
+<div class="try h" id="c">2. We are watching a film. &nbsp; 3. It is snowing. &nbsp; 4. I am doing my homework.</div>
+<p class="small center h" id="d">⏸ Your turn: make − and ? for 2, 3 and 4.</p>`,[[['#a','on']],[['#b','on']],[['#c','on']],[['#d','on']]]],
+[P(0)+`<h2>Answers · let's read them together</h2>
+<div class="band g">2. We are watching a film.</div><div class="band k h" id="a1">We aren't watching a film.</div><div class="band q h" id="a2">Are we watching a film?</div>
+<div class="band g h" id="a3">3. It is snowing.</div><div class="band k h" id="a4">It isn't snowing.</div><div class="band q h" id="a5">Is it snowing?</div>
+<div class="band g h" id="a6">4. I am doing my homework.</div><div class="band k h" id="a7">I'm not doing my homework.</div><div class="band q h" id="a8">Am I doing my homework?</div>`,steps('a',8)],
+[P(0)+`<h2>Mini practice 1 · write the -ing form</h2><div style="columns:2;font-size:1.1em;line-height:1.75">
+${[['come','com','ing'],['swim','swim','ming'],['read','read','ing'],['write','writ','ing'],['sit','sit','ting'],['play','play','ing'],['lie','l','ying'],['dance','danc','ing']].map((w,i)=>`<div>${i+1}. ${w[0]} → <span class="h" id="g${i+1}">${w[1]}<b class="o">${w[2]}</b></span></div>`).join('')}</div>
+<p class="small center">⏸ Say and spell it first. Tap to check.</p>`,steps('g',8)],
+// 2 HOW TO USE
+[P(1)+N(6)+`<h2>How to use the present continuous</h2><div class="use">#1 right now</div>
+<div class="tl2"><span class="lb" style="left:0">past</span><span class="lb" style="left:46%">NOW</span><span class="lb" style="right:0">future</span><div class="bx" style="left:41%;width:18%">…ing</div><div class="nw" style="left:50%"></div></div><div class="ex">
+<div class="h" id="e1"><span class="ic">👀</span>Look! It<b class="o">'s snowing</b>.</div><div class="h" id="e2"><span class="ic">🤫</span>Shh! The baby <b class="o">is sleeping</b>.</div>
+<div class="h" id="e3"><span class="ic">🍳</span>Mum <b class="o">is cooking</b> plov.</div><div class="h" id="e4"><span class="ic">🚌</span>We<b class="o">'re waiting</b> for the bus.</div>
+<div class="h" id="e5"><span class="ic">📺</span>Dad <b class="o">is watching</b> football.</div><div class="h" id="e6"><span class="ic">🎧</span>I<b class="o">'m listening</b> to music.</div></div>
+<p class="center small h" id="e7">It started, it is not finished: I'm in the middle of it. Words: <b>now · at the moment · Look! · Listen!</b></p>`,steps('e',7)],
+[P(1)+`<h2>How to use the present continuous</h2><div class="use">#2 around now (this week, these days)</div>
+<div class="tl2"><span class="lb" style="left:0">past</span><span class="lb" style="left:46%">NOW</span><span class="lb" style="right:0">future</span><div class="bx" style="left:22%;width:56%">this week · this month · this year</div><div class="nw" style="left:50%"></div></div><div class="ex">
+<div class="h" id="e1"><span class="ic">📖</span>I<b class="o">'m reading</b> a good book this week.</div><div class="h" id="e2"><span class="ic">🚗</span>My brother <b class="o">is learning</b> to drive.</div>
+<div class="h" id="e3"><span class="ic">🏗️</span>They<b class="o">'re building</b> a new school in our street.</div><div class="h" id="e4"><span class="ic">📚</span>We<b class="o">'re studying</b> for exams this month.</div>
+<div class="h" id="e5"><span class="ic">🧳</span>Dad <b class="o">is working</b> in Samarkand this week.</div><div class="h" id="e6"><span class="ic">🇬🇧</span>I<b class="o">'m learning</b> English this year.</div></div>
+<p class="center small h" id="e7">Maybe I'm not reading at this second, but I started the book and I'm not finished yet.</p>`,steps('e',7)],
+[P(1)+`<h2>How to use the present continuous</h2><div class="use">#3 telling what you see (a photo, a cartoon)</div>
+<p class="center" style="margin:.1em 0 .2em;font-size:1.6em">🖼️ <span class="small">In the picture…</span></p><div class="ex">
+<div class="h" id="e1"><span class="ic">🍦</span>A girl <b class="o">is eating</b> an ice cream.</div><div class="h" id="e2"><span class="ic">🐕</span>A dog <b class="o">is running</b> after a ball.</div>
+<div class="h" id="e3"><span class="ic">👵</span>Grandma <b class="o">is sitting</b> on a bench.</div><div class="h" id="e4"><span class="ic">⚽</span>Two boys <b class="o">are playing</b> football.</div>
+<div class="h" id="e5"><span class="ic">🌧️</span>It<b class="o">'s raining</b>, and people <b class="o">are running</b>.</div><div class="h" id="e6"><span class="ic">😂</span>Everybody <b class="o">is laughing</b>.</div></div>
+<p class="center small h" id="e7">Use it for every picture in the book and for the cartoon: "In the picture, a girl is…"</p>`,steps('e',7)],
+[P(1)+`<h2>Mini review · how to use it</h2><div class="formula">subject + <b>am / is / are</b> + verb<b>-ing</b></div>
+<div style="margin-top:.4em;line-height:1.6"><div class="h" id="a"><span class="o u">#1 right now</span> · Shh! The baby is sleeping.</div>
+<div class="h" id="b"><span class="o u">#2 around now</span> · I'm reading a good book this week.</div>
+<div class="h" id="c"><span class="o u">#3 telling what you see</span> · In the picture, two boys are playing football.</div>
+<div class="h" id="d"><span class="small">words:</span> <b>now · at the moment · today · this week · Look! · Listen!</b></div></div>
+<div class="done h" id="e">✓ How to use: done. Let's practise.</div>`,[['#a'],['#b'],['#c'],['#d'],['#e']].map(x=>[[x[0],'on']])],
+[P(1)+`<h2>Mini practice 2 · put the verb in the right form</h2><div class="rv" style="font-size:1em;line-height:1.55">
+${[['Mum','is cooking','(cook)','dinner now.'],['Look! The children','are playing','(play)','in the snow.'],['I','am reading','(read)','a good book this week.'],['Shh! Grandpa','is sleeping','(sleep)','.'],['We','are waiting','(wait)','for the bus.'],['It','is raining','(rain)','in Tashkent today.'],['My brother','is learning','(learn)','to drive.'],['Listen! Someone','is singing','(sing)','.']].map((x,i)=>`<div>${i+1}. ${x[0]} <span class="gap"><span class="h" id="g${i+1}">${x[1]}</span></span> <span class="small">${x[2]}</span> ${x[3]}</div>`).join('')}</div>
+<p class="small center">⏸ Say the answers first. Tap to check.</p>`,steps('g',8)],
+// 3 QUESTIONS & ANSWERS
+[P(2)+N(7)+`<h2>Short answers</h2><table class="sa" style="font-size:1.05em">
+<tr><td>Are you working?</td><td class="h okw" id="a1">Yes, I am.</td><td class="h red" id="a2">No, I'm not.</td></tr>
+<tr><td>Is she sleeping?</td><td class="h okw" id="a3">Yes, she is.</td><td class="h red" id="a4">No, she isn't.</td></tr>
+<tr><td>Is it raining?</td><td class="h okw" id="a5">Yes, it is.</td><td class="h red" id="a6">No, it isn't.</td></tr>
+<tr><td>Are they playing?</td><td class="h okw" id="a7">Yes, they are.</td><td class="h red" id="a8">No, they aren't.</td></tr></table>
+<p class="center h" id="a9">⚠ Short answers use only BE, no -ing: <span class="okw">Yes, I am.</span> <span class="x">Yes, I'm.</span> <span class="x">Yes, I am working.</span></p>`,steps('a',9)],
+[P(2)+N(8)+`<h2>Question words + present continuous</h2><div class="mt" style="height:${6*1.45}em;width:27em">
+${col('sb',0,'<span class="hb on2">question word</span>',['What','Where','Why','Who','What'])}
+${col('be h',3.8,'<span class="hb ring on2">BE</span>',['are','is','are','is','is'],'id="c2"')}
+${col('h',6.3,'subject',['you','she','you','he','Dad'],'id="c3"')}
+${col('h',8.9,'verb + ing',['do<b class="o">ing</b>?','go<b class="o">ing</b>?','laugh<b class="o">ing</b>?','talk<b class="o">ing</b> to?','cook<b class="o">ing</b>?'],'id="c4"')}
+${col('h',15.8,'answer',["I'm doing my homework.","She's going to school.","Because the film is funny.","He's talking to his friend.","He's cooking plov."].map(a=>`<span class="small">${a}</span>`),'id="c5"')}</div>
+<div class="formula h" id="f">question word + <b>am / is / are</b> + subject + verb<b>-ing</b> ?</div>`,[[['#c2','on']],[['#c3','on']],[['#c4','on']],[['#c5','on']],[['#f','on']]]],
+[P(2)+`<h2>Mini practice 3 · about you</h2><div style="font-size:1.1em;line-height:1.7">
+${['What are you doing now?','What are you wearing today?','Is it raining in Tashkent today?','What is your mum doing now, do you think?','Are you reading a book this week?','What are you learning at school this month?'].map((q,i)=>`<div class="h" id="q${i+1}">${i+1}. ${q}</div>`).join('')}</div>
+<p class="small center">Answer in full sentences: <b>I'm…</b> / <b>She's…</b> / <b>No, it isn't.</b> Then ask me the same questions.</p>`,steps('q',6)],
+// 4 CHECK
+[P(3)+N(9)+`<h2>🚨 Common mistakes</h2><div style="font-size:1.08em;line-height:1.5">
+${[['I working now.',"I'm working now."],['She is play football.','She is playing football.'],['Are you work today?','Are you working today?'],['He is siting on the bench.','He is sitting on the bench.'],['What you are doing?','What are you doing?'],['Is raining.','It is raining.']].map((m,i)=>`<div class="h" id="m${i+1}"><span class="x">${m[0]}</span> → <span class="okw h" id="k${i+1}">${m[1]}</span></div>`).join('')}</div>`,
+[1,2,3,4,5,6].flatMap(n=>[[['#m'+n,'on']],[['#k'+n,'on']]])],
+[P(3)+N(10)+`<h2>MINI REVIEW · copy this into your notes</h2><div class="cols" style="font-size:.95em;line-height:1.5">
+<div><b>FORM</b><br>+ subject + <b class="o">am / is / are</b> + verb<b class="o">-ing</b><br>− subject + BE + <b style="color:var(--red)">not</b> + verb-ing<br>? BE + subject + verb-ing ?<br>work<b class="o">ing</b> · mak<b class="o">ing</b> · sit<b class="o">ting</b> · l<b class="o">ying</b></div>
+<div><b>HOW TO USE</b><br>#1 right now · #2 around now<br>#3 telling what you see<br>now · at the moment · Look! · Listen!<br><b>ANSWERS</b><br>Yes, I am. / No, she isn't.<br>What are you doing?</div></div>`,[]]],
+
+"Day 1 · mini grammar: my / his / their (Murphy 54)":[
+[N(11)+`<h2>Mini grammar · whose is it? my, his, her…</h2>
+<div class="band g" style="font-size:1.1em">I have a phone. → It's <b class="o">my</b> phone.</div>
+<div class="band q h" id="a" style="font-size:1.1em">Timur has a car. → It's <b class="o">his</b> car.</div>
+<div class="band k h" id="b" style="font-size:1.1em">Lola has a cat. → It's <b class="o">her</b> cat.</div>
+<div class="h" id="c" style="line-height:1.55;margin-top:.3em">my / his / her / their <b>+ a noun</b> = who has it (who it belongs to).<br><span class="small">Last week: I → <b>me</b> (the object). Now: I → <b class="o">my</b> (it belongs to me).</span></div>
+<p class="center small h" id="d">⚠ <b>his</b> = a man's · <b>her</b> = a woman's (in Uzbek both are <b>uning</b>!) · Russian <b>свой</b> → my / his / her / their: Timur loves <b class="o">his</b> mum.</p>`,[[['#a','on']],[['#b','on']],[['#c','on']],[['#d','on']]]],
+[`<h2>The table: subject → object → my…</h2><div class="mt" style="height:${8*1.45}em;width:27em">
+${col('sb',0,'<span class="hb">subject</span>',['I','you','he','she','it','we','they'])}
+${col('h',3.3,'<span class="small">object</span>',['me','you','him','her','it','us','them'].map(t=>`<span class="grey">${t}</span>`),'id="c2"')}
+${col('be h',6.6,'<span class="hb on2">my…</span>',['my','your','his','her','its','our','their'],'id="c3"')}
+${col('h',10.2,'<span class="small">русский · o‘zbekcha</span>',['мой · mening','твой, ваш · sening, sizning','его · uning','её · uning','его, её · uning','наш · bizning','их · ularning'].map(t=>`<span class="small">${t}</span>`),'id="c4"')}
+${col('h',21.5,'example',['<b class="o">my</b> phone','<b class="o">your</b> bag','<b class="o">his</b> car','<b class="o">her</b> cat','<b class="o">its</b> tail','<b class="o">our</b> flat','<b class="o">their</b> house'],'id="c5"')}</div>
+<p class="center small h" id="f">⚠ <b class="o">its</b> tail (whose) ≠ <b>it's</b> = it is</p>`,[[['#c2','on']],[['#c3','on']],[['#c4','on']],[['#c5','on']],[['#f','on']]]],
+[`<h2>Mini practice · choose the right word</h2><div style="font-size:1.08em;line-height:1.7">
+<div>1. This is Timur and (he / his) sister. → <b class="o h" id="a">his</b></div>
+<div>2. Lola is with (her / his) brother. → <b class="o h" id="b">her</b></div>
+<div>3. We love (our / us) teacher. → <b class="o h" id="c">our</b></div>
+<div>4. The dog is eating (it's / its) food. → <b class="o h" id="d">its</b></div>
+<div>5. Are these (you / your) keys? → <b class="o h" id="e">your</b></div>
+<div>6. They live in a village. (They / Their) house is big. → <b class="o h" id="g">Their</b></div></div>`,[['#a'],['#b'],['#c'],['#d'],['#e'],['#g']].map(x=>[[x[0],'on']])]],
+
+"Day 2 · quick quiz: am / is / are (Week 1)":[
+[`<h2>Quick quiz · am / is / are</h2><div class="qz">
+<div>1. My sister ___ ten. → <b class="o h" id="a1">is</b></div>
+<div>2. Make it negative: We are late. → <b class="o h" id="a2">We aren't late.</b></div>
+<div>3. Make a question: He is from Bukhara. → <b class="o h" id="a3">Is he from Bukhara?</b></div>
+<div>4. "Are you hungry?" "Yes, ___." → <b class="o h" id="a4">I am</b></div>
+<div>5. Correct it: I have 15 years. → <b class="o h" id="a5">I'm 15.</b></div>
+<div>6. "___ are you from?" "Samarkand." → <b class="o h" id="a6">Where</b></div></div>
+<p class="small center">⏸ Say the answer first, then tap to check.</p>`,steps('a',6)]],
+
+"Day 2 · mini grammar: this / that / these / those (Murphy 68)":[
+[N(12)+`<h2>Mini grammar · this, that, these, those</h2><div class="mt" style="height:${3*1.45}em;width:26em">
+${col('sb',0,'',['👇 near · here','👉 far · there'])}
+${col('be h',7.5,'<span class="hb on2">one</span>',['this <span class="small">этот, эта · bu</span>','that <span class="small">тот, та · u</span>'],'id="c2"')}
+${col('be h',17,'<span class="hb on2">many</span>',['these <span class="small">эти · bular</span>','those <span class="small">те · ular</span>'],'id="c3"')}</div>
+<div class="h" id="f" style="line-height:1.6;margin-top:.5em">near me 👇: <b class="o">This</b> is my phone. · <b class="o">These</b> are my books.<br>far from me 👉: <b class="o">That</b>'s our school. · <b class="o">Those</b> are my friends.</div>
+<p class="center small h" id="g">On the phone: "Hello, <b class="o">this</b> is Timur."</p>`,[[['#c2','on']],[['#c3','on']],[['#f','on']],[['#g','on']]]],
+[`<h2>Examples</h2><div class="ex">
+<div class="h" id="e1"><span class="ic">📱</span><b class="o">This</b> is my new phone.</div><div class="h" id="e2"><span class="ic">🍉</span><b class="o">This</b> watermelon is sweet.</div>
+<div class="h" id="e3"><span class="ic">👟</span><b class="o">These</b> shoes are new.</div><div class="h" id="e4"><span class="ic">🏫</span><b class="o">That</b>'s my school over there.</div>
+<div class="h" id="e5"><span class="ic">🐦</span>Look at <b class="o">those</b> birds!</div><div class="h" id="e6"><span class="ic">🏘️</span><b class="o">Those</b> people are our neighbours.</div></div>`,steps('e',6)],
+[`<h2>Mini practice · this, that, these or those?</h2><div style="font-size:1.08em;line-height:1.7">
+${[['👇','___ is my bag.','This'],['👉','___ are my friends over there.','Those'],['👇','___ books are very heavy.','These'],['👉','Who is ___ man?','that'],['👇','___ plov is delicious!','This'],['👉','___ cars are expensive.','Those']].map((x,i)=>`<div>${x[0]} ${i+1}. ${x[1]} → <b class="o h" id="g${i+1}">${x[2]}</b></div>`).join('')}</div>`,steps('g',6)]]};
+for(const k of Object.keys(DECKS))if(!k.startsWith('Day 1'))delete DECKS[k];
+let dk=Object.keys(DECKS)[0],i=0,step=0;
+const bar=document.getElementById('bar');bar.innerHTML=Object.keys(DECKS).map(k=>`<button>${k}</button>`).join('');
+[...bar.children].forEach((b,n)=>b.onclick=e=>{e.stopPropagation();dk=Object.keys(DECKS)[n];i=0;show()});
+const q=new URLSearchParams(location.search).get('d');if(q!==null&&Object.keys(DECKS)[q])dk=Object.keys(DECKS)[q];
+function apply(n){const st=DECKS[dk][i][1][n];st.forEach(([sel,c])=>document.querySelectorAll('#s '+sel).forEach(e=>e.classList.add(c)))}
+function show(){step=0;const L=DECKS[dk];document.getElementById('s').innerHTML=L[i][0]+`<div class="num">${i+1}/${L.length}</div>`;document.getElementById('pos').textContent=`${i+1} / ${L.length}`;[...bar.children].forEach((b,n)=>b.classList.toggle('on',Object.keys(DECKS)[n]==dk))}
+function go(d){const S=DECKS[dk][i][1];if(d>0&&step<S.length){apply(step++);return}const ni=Math.max(0,Math.min(DECKS[dk].length-1,i+d));if(ni==i)return;i=ni;show();if(d<0){while(step<DECKS[dk][i][1].length)apply(step++)}}
+document.onkeydown=e=>{if(e.key=='ArrowRight'||e.key==' ')go(1);if(e.key=='ArrowLeft')go(-1)};show();
+</script><script id="autofit">(function(){const o=show;
+function space(s){s.querySelectorAll('.mt').forEach(mt=>{const fs=parseFloat(getComputedStyle(mt).fontSize);const cols=[...mt.querySelectorAll(':scope>.col')].sort((a,b)=>a.offsetLeft-b.offsetLeft);let shift=0;
+for(let k=1;k<cols.length;k++){const p=cols[k-1],c=cols[k];if(c.offsetLeft===p.offsetLeft)continue;const need=p.offsetLeft+p.scrollWidth+fs*0.7;const cur=c.offsetLeft+shift;if(cur<need)shift+=need-cur;if(shift>0)c.style.left=(c.offsetLeft+shift)/fs+'em'}
+const last=cols[cols.length-1];if(last){const w=(last.offsetLeft+last.scrollWidth)/fs+0.5;if(w*fs>mt.offsetWidth)mt.style.width=w+'em'}})}
+show=function(){o();const s=document.getElementById("s");s.style.fontSize="";let mv=false;try{mv=DECKS[dk][i][1].some(st=>st.some(x=>!/^(on|on2|on3|showq)$/.test(x[1])))}catch(e){}if(!mv)space(s);let f=parseFloat(getComputedStyle(s).fontSize),n=0;while((s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1)&&n++<16){f*=0.94;s.style.fontSize=f+"px"}};show()})()</script></body></html>

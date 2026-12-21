@@ -2,7 +2,7 @@
 /* The teacher app: Home (group tiles) · Units (the course) · Attendance ("everyone is here, tap who isn't") · Books.
    Built from the model the user approved in the Teen Course Plan page. C = the course (data/course.js), S = your data (store.js). */
 
-const VERSION_LABEL = 'Teacher 10.49';
+const VERSION_LABEL = 'Teacher 10.50';
 const GRAD = { A1: ['#34C759', '#248A3D'], A2: ['#32ADE6', '#007AFF'], B1: ['#5856D6', '#5856D6'], 'B1+': ['#5856D6', '#5856D6'], B2: ['#AF52DE', '#8944AB'], I1: ['#FF2D55', '#FF2D55'], I2: ['#FF9500', '#FF3B30'], IT: ['#FF3B30', '#D30F45'], K2: ['#FF9500', '#FF2D55'], K3: ['#00C7BE', '#0C817B'], K4: ['#32ADE6', '#0071A4'], K5: ['#AF52DE', '#8944AB'], own: ['#FF9500', '#FF9500'] };
 const TOPIC = ['#34C759', '#248A3D', '#FF9500', '#FF2D55', '#32ADE6', '#007AFF', '#5856D6', '#5856D6', '#FF9500', '#FF3B30', '#5856D6', '#5856D6', '#00C7BE', '#0C817B', '#32ADE6', '#0071A4', '#FF9500', '#FF9500'];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -311,7 +311,7 @@ function pgUnits() {
   const state = (u) => (!g0 || u.final ? '' : u.n < g0.week ? 'done' : u.n === g0.week ? 'now' : '');
   const body = !planned(L.id) ? `<div class="tp-empty2">${ic('Hammer')}<b>${esc(LVNAME(L.id))} comes next</b><span>The course is planned one level at a time; the IELTS levels are next.</span></div>`
     : `<div class="tp-sec"><h4>${wkN} weeks</h4></div><div class="un-list">${L.units.map((u, i) => { const grp = here.filter((g) => g.week === u.n).map((g) => g.name), st = state(u);
-      const title = kids && !L.weekTitles ? u.lessons.map((l) => l.subtopic.split(' · ')[0]).join(' · ') : u.title, sub = kids ? u.lessons.map((l) => esc(l.subtopic.split(' · ')[1] || '')).filter(Boolean).join(' · ') : u.lessons.map((l) => esc(l.subtopic)).join(' · ');
+      const title = kids && !L.weekTitles ? u.lessons.map((l) => l.subtopic.split(' · ')[0]).join(' · ') : u.title, sub = kids ? u.lessons.map((l) => esc(l.subtopic.split(' · ')[1] || '')).filter(Boolean).join(' · ') : L.lad ? esc(u.sub || '') : u.lessons.map((l) => esc(l.subtopic)).join(' · ');
       return `<button class="un-row2 ${st}" data-push="week" data-lvl="${L.id}" data-w="${u.n}"${g0 ? ` data-g="${g0.id}"` : ''}><span class="un-ic ${st}">${u.final ? `<span class="tp-tile" style="--t1:#FF9500;--t2:#FF9500">${ic('Trophy')}</span>` : unitTile(u, i)}${st === 'done' ? `<i class="un-b ok">${ic('Check')}</i>` : st === 'now' ? `<i class="un-b now">${g0.les}</i>` : ''}</span>
         <span class="tx"><span class="k">${u.final ? 'One lesson' : 'Week ' + u.n}${st === 'done' ? ' · done' : st === 'now' ? ` · ${dayWord(L.id)} ${g0.les} next` : ''}</span><b>${esc(title)}${grp.length ? ` <em class="un-here">${esc(grp.join(', '))} ${grp.length > 1 ? 'are' : 'is'} here</em>` : ''}</b><span>${sub}</span>${st === 'now' ? `<span class="un-dots">${u.lessons.map((l) => `<i class="${l.n < g0.les ? 'd' : l.n === g0.les ? 'n' : ''}"></i>`).join('')}</span>` : ''}</span>${ic('ChevronRight')}</button>`; }).join('')}</div>`;
   return `<div class="tp-hdr"><div><div class="tp-eyebrow">${kids ? 'Kids course' : 'Teen course'}</div><div class="tp-lt">Units</div></div><div class="hdr-btns">${lightsHtml('tabs')}</div></div>
@@ -321,6 +321,12 @@ function pgUnits() {
 }
 function scWeek(f) {
   const L = lv(f.lvl), u = weekOf(f.lvl, f.w), i = f.w - 1, g = f.g && gById(f.g), gd = g ? ` data-g="${g.id}"` : '';
+  if (L.lad) { const when = (l) => { const w = whenOf(g, u.n, l.n); return w ? `${w} · ` : ''; }; // 21 Dec (user): short — title, then Day 1 / 2 / 3 with their pages
+    return `<div class="tp-pushbar"><button class="tp-back" data-pop>${ic('ChevronLeft')} Units</button></div>
+    <div class="tp-inner lad-wk" style="${gv(L.id)}">
+      <div class="tp-whead">${unitTile(u, i, true)}<div><div class="tp-eyebrow">${g ? esc(g.name) + ' · ' : ''}${esc(LVNAME(L.id))} · Week ${u.n}</div><div class="tp-lt" style="font-size:26px">${esc(u.title)}</div></div></div>
+      <div class="tp-list">${u.lessons.map((l) => `<button class="tp-lesrow2" data-push="lesson" data-lvl="${L.id}" data-w="${u.n}" data-l="${l.n}"${gd}><span class="num">${l.n}</span><span class="tx"><b>Day ${l.n} · ${esc(l.focus)}</b><span>${when(l)}${esc(l.pages)}</span></span><span class="tp-chev">${ic('ChevronRight')}</span></button>`).join('')}</div>
+    </div>`; }
   const when = (l) => { const w = whenOf(g, u.n, l.n); return w ? `${w} · ` : ''; }; // 11 Nov (user): the date each waiting lesson is now expected
   return `<div class="tp-pushbar"><button class="tp-back" data-pop>${ic('ChevronLeft')} Units</button></div>
     <div class="tp-inner" style="${gv(L.id)}">
@@ -340,7 +346,7 @@ function scLesson(f) {
   const books = l.vocabBook && !hasPack ? `<p class="sub" style="margin-top:8px">Practice: ${l.vocabBook.map((b) => esc(b.book + ', unit ' + b.unit + (b.title ? ' (' + b.title + ')' : ''))).join('; ')}</p>` : '';
   return `<div class="tp-pushbar"><button class="tp-back" data-pop>${ic('ChevronLeft')} Back</button><button class="tp-pill" data-sheet="lesson" data-key="${key}">${ic('Pencil')} Edit</button></div>
     <div class="tp-inner" style="${gv(L.id)}">
-      <div class="tp-whead">${u.final ? `<span class="tp-tile big" style="--t1:#FF9500;--t2:#FF9500">${ic('Trophy')}</span>` : unitTile(u, f.w - 1, true)}<div><div class="tp-eyebrow">${g ? esc(g.name) + ' · ' : ''}${u.final ? '' : 'Week ' + u.n + ' · '}${dayWord(L.id)} ${l.n} · ${esc(u.title)}${whenOf(g, f.w, f.l) ? ' · ' + whenOf(g, f.w, f.l) : ''}</div><div class="tp-lt" style="font-size:26px">${esc(l.subtopic)}</div></div></div>
+      <div class="tp-whead">${u.final ? `<span class="tp-tile big" style="--t1:#FF9500;--t2:#FF9500">${ic('Trophy')}</span>` : unitTile(u, f.w - 1, true)}<div><div class="tp-eyebrow">${g ? esc(g.name) + ' · ' : ''}${L.lad ? esc(LVNAME(L.id)) + ' · Week ' + u.n + ' · Day ' + l.n : (u.final ? '' : 'Week ' + u.n + ' · ') + dayWord(L.id) + ' ' + l.n + ' · ' + esc(u.title)}${whenOf(g, f.w, f.l) ? ' · ' + whenOf(g, f.w, f.l) : ''}</div><div class="tp-lt" style="font-size:26px">${L.lad ? esc(l.focus) + ' day' : esc(l.subtopic)}</div></div></div>
       ${typeof ladBox === 'function' ? ladBox(L, u, l, g) : ''}
       ${ed.notes ? `<div class="tp-card2 note">${ic('StickyNote')}<p>${esc(ed.notes)}</p></div>` : ''}
       ${l.skill ? `<div class="tp-card2"><div class="h" style="color:#FF3B30">${ic(/^Reading/.test(l.skill) ? 'BookOpenCheck' : /^Listening/.test(l.skill) ? 'Headphones' : 'PenLine')}Skill</div><p class="big">${esc(l.skill)}</p><p class="ex">${esc(l.how)}</p><p class="sub">Source: ${esc(l.source)}</p></div>` : ''}
