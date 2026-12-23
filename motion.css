@@ -34,7 +34,8 @@ html body .sheet .sheet-body, html body .tp-sheet .panel { -webkit-overflow-scro
    "html:root:root body" so these win over the older glass rules (html.glass:root ...) ---------- */
 html:root:root body .sheet { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: #F4F4F8 !important; }
 html:root:root body :is(.overlay, .scrim, .dlg, .dlg-back, .g2-edge) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-html:root:root body .tp-toast { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(44, 46, 54, .95) !important; }
+html:root:root body .tp-toast { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(44, 46, 54, .95) !important; color: #fff !important; }
+html:root:root body .tp-toast .tp-undo { color: #6CB6FF !important; } /* 23 Dec: the words were black on the dark bar */
 html:root:root body :is(.toast, .dlg-box, .fm-menu, .dp-card) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--mo-frost) !important; }
 
 /* ---------- the tab bar: the glass bends (his pick) but nothing on the bar is re-styled while the page scrolls ---------- */

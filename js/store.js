@@ -22,11 +22,11 @@ function normalize(d) {
   if (!Array.isArray(out.groups)) out.groups = [];
   out.groups = out.groups.filter((g) => g && typeof g === 'object').map((g, i) => ({
     ci: Number.isInteger(g.ci) && g.ci >= 0 ? g.ci : i, // 10 Nov: the group's own color number, kept from when it was made (a group from before keeps its place)
-    id: String(g.id || uid()), name: String(g.name || 'Group'), lvl: String(g.lvl || 'A1'), book: String(g.book || ''),
+    id: String(g.id || uid()), name: String(g.name || 'Group'), lvl: !g.lvl || g.lvl === 'A1' ? 'A2' : String(g.lvl) /* 23 Dec: Beginner was removed (21 Dec); such a group starts Elementary */, book: String(g.book || ''),
     days: Array.isArray(g.days) ? g.days.map(Number).filter((x) => x >= 0 && x <= 6) : [],
     time: /^\d\d:\d\d$/.test(g.time) ? g.time : '15:00', len: Math.min(240, Math.max(20, +g.len || 80)),
     ...(g.lens && typeof g.lens === 'object' ? { lens: Object.fromEntries(Object.entries(g.lens).filter(([k, v]) => /^[0-6]$/.test(k) && +v >= 5 && +v <= 600).map(([k, v]) => [k, Math.round(+v)])) } : {}),
-    ...(g.times && typeof g.times === 'object' ? { times: Object.fromEntries(Object.entries(g.times).filter(([k, v]) => /^[0-6]$/.test(k) && /^\d\d:\d\d$/.test(v))) } : {}), week: Math.max(1, +g.week || 1), les: Math.min(8, Math.max(1, +g.les || 1)) /* 4 Nov 2026: IELTS Turbo weeks have 4 lessons; advance() keeps it in range */,
+    ...(g.times && typeof g.times === 'object' ? { times: Object.fromEntries(Object.entries(g.times).filter(([k, v]) => /^[0-6]$/.test(k) && /^\d\d:\d\d$/.test(v))) } : {}), week: g.lvl === 'A1' ? 1 : Math.max(1, +g.week || 1), les: g.lvl === 'A1' ? 1 : Math.min(8, Math.max(1, +g.les || 1)) /* 4 Nov 2026: IELTS Turbo weeks have 4 lessons; advance() keeps it in range */,
     students: (Array.isArray(g.students) ? g.students : []).map((s) => (typeof s === 'string' ? { id: uid(), name: s } : { id: String(s.id || uid()), name: String(s.name || ''), ...(s.added ? { added: +s.added } : {}), ...(/^\d{4}-\d\d$/.test(s.until || '') ? { until: s.until } : {}) })).filter((s) => s.name),
     left: (Array.isArray(g.left) ? g.left : []).filter((s) => s && s.id && s.name && /^\d{4}-\d\d$/.test(s.until || '')).map((s) => ({ id: String(s.id), name: String(s.name), until: s.until, ...(s.added ? { added: +s.added } : {}) })), // students who stopped coming: their old months stay on the books
     color: String(g.color || ''), gone: Array.isArray(g.gone) ? g.gone : [], created: g.created || Date.now(), ...(g.solo ? { solo: true } : {}),

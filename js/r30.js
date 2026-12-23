@@ -39,8 +39,10 @@ function billOf(g, st, ym) {
     }
   }
   if (run !== charge) lines.push({ t: 'Other change', v: charge - run }); // never hide a difference
-  const paid = paidIn(st.id, ym);
-  return { ym, single, price, charge, lines, changed: lines.length > 1, paid };
+  const paid = paidIn(st.id, ym), mv = single || typeof crMoves !== 'function' ? { in: [], out: [] } : crMoves(g, st, ym); // 23 Dec: overpaid money moved between months
+  mv.in.forEach((x) => lines.push({ t: `Paid too much in ${MONTHS[+x.m.slice(5) - 1]}`, v: -x.amt }));
+  const come = mv.in.reduce((a, x) => a + x.amt, 0);
+  return { ym, single, price, charge: charge - come, lines, changed: lines.length > 1 || mv.out.length > 0, paid, out: mv.out };
 }
 
 /* ---------- 2. student page ---------- */
@@ -48,7 +50,7 @@ function billOf(g, st, ym) {
   const mName = (m) => MONTHS[+m.slice(5) - 1];
   const row = (l, b, sid, gid) => `<div class="r30-l${l.v < 0 ? ' neg' : ''}"><span>${esc(l.t)}${l.rm ? ` <button class="r30-rm" data-r30rm="${l.rm}|${sid}|${gid}|${b.ym}">Remove</button>` : ''}</span><b>${l.base ? '' : l.v < 0 ? '− ' : '+ '}${fmtSum(Math.abs(l.v))}</b></div>`;
   const billHtml = (b, sid, gid) => `<div class="r30-bill"><div class="r30-h">${mName(b.ym)} ${b.ym.slice(0, 4)}</div>${b.lines.map((l) => row(l, b, sid, gid)).join('')}
-    <div class="r30-l tot"><span>To pay</span><b>${fmtSum(b.charge)} so'm</b></div>${b.paid ? `<div class="r30-l pd"><span>Paid</span><b>${fmtSum(b.paid)}</b></div>` : ''}</div>`;
+    <div class="r30-l tot"><span>To pay</span><b>${fmtSum(b.charge)} so'm</b></div>${b.paid ? `<div class="r30-l pd"><span>Paid</span><b>${fmtSum(b.paid)}</b></div>` : ''}${(b.out || []).map((x) => `<div class="r30-l cr-out"><span>${x.m ? `Moved to ${mName(x.m)}` : 'Extra, for the next months'}</span><b>${fmtSum(x.amt)}</b></div>`).join('')}</div>`;
   const sp = PUSH.sprof;
   PUSH.sprof = function (f) {
     let h = sp.apply(this, arguments);
@@ -118,8 +120,8 @@ payMonth = function (ym) { // eslint-disable-line no-global-assign
       const L = s.L || ledger(g, st, ym), c = L.cur, owedMs = L.rows.filter((r) => r.charge - r.covered > 0);
       const last = S.pay.pays.filter((p) => p.sid === st.id && p.m === ym).sort((a, b) => (a.date || '').localeCompare(b.date || '')).pop();
       let sub;
-      if (s.k === 'paid') { nPaid++; sub = last ? `Paid ${+last.date.slice(8, 10)} ${mon(last.date.slice(0, 7))}${last.by ? ' · ' + (last.by === 'card' ? 'Card' : 'Cash') : ''}` : L.credit > 0 ? `Paid ahead · ${fmtSum(L.credit)} extra` : 'Paid'; }
-      else { nDue++; toGet += Math.max(0, c.charge - c.covered); /* 3 Dec 2026 (user): only this month, not older debts carried in */ sub = owedMs.length >= 2 ? `Owes ${fmtSum(L.debt)} · ${owedMs.map((r) => mon(r.m)).join(', ')}` : c.covered > 0 ? `Owes ${fmtSum(L.debt)} · paid ${fmtSum(c.covered)}` : `Owes ${fmtSum(L.debt)} · ${mon(ym)}`; }
+      if (s.k === 'paid') { nPaid++; sub = last ? `Paid ${+last.date.slice(8, 10)} ${mon(last.date.slice(0, 7))}${last.by ? ' · ' + (last.by === 'card' ? 'Card' : 'Cash') : ''}${crOutText(g, st, ym)}` : L.credit > 0 ? `Paid ahead · ${fmtSum(L.credit)} extra` : 'Paid'; }
+      else { nDue++; toGet += Math.max(0, c.charge - c.covered); /* 3 Dec 2026 (user): only this month, not older debts carried in */ sub = owedMs.length >= 2 ? `Owes ${fmtSum(L.debt)} · ${owedMs.map((r) => mon(r.m)).join(', ')}` : owedMs.length === 1 && owedMs[0].m !== ym ? `Owes ${fmtSum(L.debt)} · ${mon(owedMs[0].m)}` : c.carry > 0 ? `Owes ${fmtSum(L.debt)} · ${fmtSum(c.carry)} moved from ${c.from.map((x) => mon(x.m)).join(', ')}` : c.covered > 0 ? `Owes ${fmtSum(L.debt)} · paid ${fmtSum(c.covered)}` : `Owes ${fmtSum(L.debt)} · ${mon(ym)}`; }
       got += paidIn(st.id, ym);
       return { g, st, k: s.k === 'paid' ? 'paid' : s.k, sub, left: st.until && st.until < ym ? ' <span class="r30-left">left</span>' : '' };
     }).filter(Boolean);
@@ -171,7 +173,7 @@ document.addEventListener('click', (e) => {
         const L = ledger(x, s, cur), owed = L.rows.filter((r) => r.charge - r.covered > 0), single = x.solo ? isSingle(x, cur) : isSingle(x);
         const price = typeof f19PriceAt === 'function' ? f19PriceAt(x, s, cur) : 0, last = L.mine && L.mine.length ? L.mine[L.mine.length - 1] : null;
         const name = x.solo ? 'Individual · ' + LVNAME(x.lvl) : x.name, col = x.solo ? ((S.wcol && S.wcol.solo) || '#A2845E') : gColor(x);
-        const big = L.debt > 0 ? `<em class="d1-cap">Owes</em>${fmtSum(L.debt)}<u> so'm</u>` : L.credit > 0 ? `<em class="d1-cap">Paid ahead</em>${fmtSum(L.credit)}<u> so'm</u>` : 'All paid';
+        const big = L.debt > 0 ? `<em class="d1-cap">Owes</em>${fmtSum(L.debt)}<u> so'm</u>` : L.credit > 0 ? !single && L.credit < price ? `<em class="d1-cap">Paid · extra money</em>${fmtSum(L.credit)}<u> so'm</u>` : `<em class="d1-cap">Paid ahead</em>${fmtSum(L.credit)}<u> so'm</u>` : 'All paid';
         const small = L.debt > 0 ? `${owed.map((r) => mon(r.m)).join(', ')} · ${fmtSum(price)} a ${single ? 'lesson' : 'month'}` : `${single && L.credit > 0 && price > 0 && L.credit + 1 >= price ? Math.floor((L.credit + 1) / price) + (Math.floor((L.credit + 1) / price) > 1 ? ' lessons' : ' lesson') + ' ahead · ' : ''}${fmtSum(price)} a ${single ? 'lesson' : 'month'}${last && last.date ? ' · last paid ' + +last.date.slice(8, 10) + ' ' + mon(last.date.slice(0, 7)) : ''}`;
         // the class card gives its bills to the money card and loses its own owe line + Pay button
         const card = [...inner.querySelectorAll('.nx-card')].find((c) => c.querySelector(`[data-nxpay="${x.id}|${s.id}"]`));

@@ -32,16 +32,27 @@
     t.content.querySelectorAll('.tp-f').forEach((f) => { const sp = f.querySelector(':scope>span'); if (sp && /Who paid/i.test(sp.textContent)) f.remove(); }); return t.innerHTML; };
   // 21 Dec (user: "I said someone paid, but it wasn't in Budget"): a paid extra charge now goes to Budget's "From Teacher" list too,
   // marked as an extra (what), so Budget books it as plain income, not as a month's fee
-  const toBudget = (op, x, sid, date) => { const g = gById(x.gid), st = g && stuOf(g, sid); let l = tbRead(); const id = 'x-' + x.id + '-' + sid;
-    if (op === 'del' && l.some((y) => y.op === 'add' && y.id === id)) l = l.filter((y) => y.id !== id);
-    else l.push({ op, id, what: x.name, person: st ? st.name : '', group: g ? g.name : '', gid: g ? g.id : '', sid, m: (date || iso(TODAY)).slice(0, 7), amount: +x.amount, date: date || iso(TODAY), at: Date.now() });
-    try { if (l.length) localStorage.setItem(TB_KEY, JSON.stringify(l)); else localStorage.removeItem(TB_KEY); } catch (e) { toast('Could not tell Budget. Add it there by hand.'); } };
+  // 23 Dec: every way a paid charge can change is compared before / after the tap (paid, not paid, charge removed, price or
+  // students changed), so Budget always hears about it. Each payment has its own number (v): paid again = a new entry.
+  const paidNow = () => { const m = new Map(); S.pay.extras.forEach((x) => (x.sids || []).forEach((sid) => { const p = S.pay.xpaid[x.id + '|' + sid]; if (!p) return; const g = gById(x.gid), st = g && stuOf(g, sid);
+    m.set('x-' + x.id + '-' + sid + (p.v ? '-' + p.v : ''), { p, what: x.name, person: st ? st.name : '', group: g ? g.name : '', gid: g ? g.id : '', sid, m: (p.date || iso(TODAY)).slice(0, 7), amount: +x.amount, date: p.date || iso(TODAY) }); })); return m; };
+  const toBudget = (op, id, e) => { let l = tbRead(); const { p, ...o } = e;
+    if (op === 'del' && l.some((y) => y.op === 'add' && y.id === id)) l = l.filter((y) => y.id !== id); // Budget never saw it: just drop it
+    else l.push({ op, id, ...o, at: Date.now() });
+    try { if (l.length) localStorage.setItem(TB_KEY, JSON.stringify(l)); else localStorage.removeItem(TB_KEY); } catch (er) { toast('Could not tell Budget. Add it there by hand.'); } };
   const _hc = home2Click;
   home2Click = function (b, d) {
-    const isSave = d.xsave !== undefined, before = S.pay.extras.length, sh = T.sheet;
-    const x = sh && (d.xpgo !== undefined || d.xpundo !== undefined) ? S.pay.extras.find((e) => e.id === sh.key) : null, k = x && x.id + '|' + sh.sid, had = k && !!S.pay.xpaid[k];
+    const isSave = d.xsave !== undefined, before = S.pay.extras.length, was = paidNow();
     const r = _hc.apply(this, arguments);
-    if (x) { const now = S.pay.xpaid[k]; if (!had && now) toBudget('add', x, sh.sid, now.date); else if (had && !now) toBudget('del', x, sh.sid); }
+    if (r && (isSave || d.xpgo !== undefined || d.xpundo !== undefined || d.xdel)) {
+      let ch = false;
+      S.pay.extras.forEach((x) => Object.keys(S.pay.xpaid).forEach((k) => { if (k.startsWith(x.id + '|') && !(x.sids || []).includes(k.slice(x.id.length + 1))) { delete S.pay.xpaid[k]; ch = true; } }));
+      paidNow().forEach((e, id) => { const o = was.get(id); if (!o || o.amount !== e.amount) { e.p.v = uid(); ch = true; } }); // new, or its price changed
+      const now = paidNow();
+      was.forEach((e, id) => { if (!now.has(id)) toBudget('del', id, e); });
+      now.forEach((e, id) => { if (!was.has(id)) toBudget('add', id, e); });
+      if (ch) save();
+    }
     if (isSave && S.pay.extras.length > before) setTimeout(() => toast('Saved · see it in Payments and on the student’s page'), 60);
     return r;
   };

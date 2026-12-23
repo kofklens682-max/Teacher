@@ -38,32 +38,41 @@ function payRows(sid) {
 const paidIn = (sid, m) => S.pay.pays.filter((p) => p.sid === sid && p.m === m).reduce((a, p) => a + +p.amount, 0);
 
 /* ---------- the rule: what covers what ----------
-   A payment pays the month it was marked for. More than that month's fee is credit (it is used for the oldest unpaid month). */
+   A payment pays the month it was marked for. More than that month's fee is credit (it is used for the oldest unpaid month).
+   23 Dec 2026 (user: paid 200 000 ahead, then a discount made the month 150 000 -> the 50 000 goes to the next month, which then costs
+   150 000): each month's row also says where moved money came from (r.from = [{ m, amt }], r.carry = the sum), and money paid for a
+   LATER month above its price is free money at once. Screens: js/carry.js. */
+const byLesson = (g, s, m) => { try { return f19Mode(g, s, m) === 'single'; } catch (e) { return isSingle(g); } };
 function ledger(g, s, ym) {
   const all = payRows(s.id), end = ymAdd(ym, 1) + '-01', first = firstMonth(g, s);
-  const cov = {}; let money = 0, future = 0;
+  const cov = {}, src = [], fut = {}; let future = 0;
+  const free = (m, amt) => { if (amt > 0) src.push({ m, amt }); };
   all.forEach((p) => {
-    if (p.alloc) p.alloc.forEach((a) => { if (a.m > ym) future += a.amount; else if (a.m < first) money += a.amount; else cov[a.m] = (cov[a.m] || 0) + a.amount; });
-    else money += p.amount;
+    if (p.alloc) p.alloc.forEach((a) => { if (a.m > ym) fut[a.m] = (fut[a.m] || 0) + a.amount; else if (a.m < first) free(null, a.amount); else cov[a.m] = (cov[a.m] || 0) + a.amount; });
+    else free(null, p.amount);
   });
   const rows = [];
   for (let m = first; m <= ym; m = ymAdd(m, 1)) {
     const charge = chargeOf(g, s, m), have = cov[m] || 0;
-    let covered = Math.min(have, charge); money += have - covered;
-    rows.push({ m, charge, covered });
+    const covered = Math.min(have, charge); free(m, have - covered);
+    rows.push({ m, charge, covered, carry: 0, from: [] });
   }
-  rows.forEach((r) => { const use = Math.min(money, r.charge - r.covered); money -= use; r.covered += use; }); // credit pays the oldest month first
+  Object.keys(fut).sort().forEach((m) => { // paid ahead: only what is above that month's price is free (by the lesson: the price is not known yet)
+    const c = byLesson(g, s, m) ? 0 : chargeOf(g, s, m), over = c > 0 ? Math.max(0, fut[m] - c) : 0; future += fut[m] - over; free(m, over); });
+  rows.forEach((r) => { while (src.length && r.charge - r.covered > 0) { // credit pays the oldest month first
+    const x = src[0], use = Math.min(x.amt, r.charge - r.covered); x.amt -= use; r.covered += use; if (x.m) { r.carry += use; r.from.push({ m: x.m, amt: use }); } if (x.amt <= 0) src.shift(); } });
+  const money = src.reduce((a, x) => a + x.amt, 0);
   const c = rows.length ? rows[rows.length - 1] : { m: ym, charge: 0, covered: 0 };
   const debt = rows.reduce((a, r) => a + r.charge - r.covered, 0), older = debt - (c.charge - c.covered);
   const credit = money + future, nextFee = isSingle(g) ? c.charge : chargeOf(g, s, ymAdd(ym, 1));
   let st;
-  if (debt > 0) st = c.covered > 0 ? 'part' : 'unpaid';
+  if (debt > 0) st = c.covered - (byLesson(g, s, ym) ? 0 : c.carry) > 0 ? 'part' : 'unpaid'; // money moved from another month is not a part payment
   else if (credit >= nextFee && credit > 0) st = 'prepaid';
   else if (credit > 0) st = 'credit';
   else st = c.charge === 0 ? 'free' : 'paid';
   const mine = all.filter((p) => p.date < end || (p.alloc && p.alloc.some((a) => a.m <= ym)));
   const last = mine.filter((p) => p.date.slice(0, 7) === ym).pop();
-  return { rows, cur: c, debt, older, credit, st, last, mine };
+  return { rows, cur: c, debt, older, credit, st, last, mine, extra: src.filter((x) => x.m).map((x) => ({ ...x })) };
 }
 
 /* ---------- Teacher -> Budget ---------- */
@@ -79,7 +88,7 @@ const f18Roster = (g) => g.students.concat((g.left || []).filter((s) => { try { 
 function publishRoster() {
   clearTimeout(rosterT); rosterT = 0;
   try {
-    const cur = ymOf(TODAY), to = ymAdd(cur, FUTURE), near = ymAdd(cur, 3), groups = [], charges = {}, cov = {}, paid = {}, st = {}, mem = {}, pm = {}, seen = new Set();
+    const cur = ymOf(TODAY), to = ymAdd(cur, FUTURE), near = ymAdd(cur, 3), groups = [], charges = {}, cov = {}, paid = {}, st = {}, mem = {}, pm = {}, mv = {}, seen = new Set();
     S.groups.forEach((g) => {
       const p = planOf(g) || {};
       groups.push({ id: g.id, name: typeof f19Label === 'function' ? f19Label(g) : g.name, color: grpColor(g), kind: p.kind === 'single' ? 'single' : 'group', fee: p.kind === 'single' ? 0 : p.fee || 0, rate: p.kind === 'single' ? p.rate || 0 : 0, students: f18Roster(g).map((s) => ({ id: s.id, name: s.name, ...(s.until ? { left: 1 } : {}) })),
@@ -96,19 +105,19 @@ function publishRoster() {
         const sig = JSON.stringify([cur, first, isSingle(g), (S.pay.smode || {})[s.id] || '', o, rows.map((x) => [x.id, x.m || '', +x.amount, x.date])]);
         let k = rosterMemo.get(s.id);
         if (!k || k.sig !== sig) {
-          const t = {}, c = {};
+          const t = {}, c = {}, n = {};
           for (let m = first; m <= near; m = ymAdd(m, 1)) t[m] = ledger(g, s, m).st;
-          ledger(g, s, to).rows.forEach((r) => { if (r.covered) c[r.m] = r.covered; });
-          k = { sig, t, c }; rosterMemo.set(s.id, k);
+          ledger(g, s, to).rows.forEach((r) => { if (r.covered) c[r.m] = r.covered; if (!byLesson(g, s, r.m)) r.from.forEach((x) => { n[r.m] = (n[r.m] || 0) - x.amt; n[x.m] = (n[x.m] || 0) + x.amt; }); }); // 23 Dec: money moved between months (− came in, + went out)
+          k = { sig, t, c, n }; rosterMemo.set(s.id, k);
         }
-        st[s.id] = k.t; cov[s.id] = k.c; seen.add(s.id);
+        st[s.id] = k.t; cov[s.id] = k.c; if (Object.keys(k.n).length) mv[s.id] = k.n; seen.add(s.id);
       });
     });
     rosterMemo.forEach((_, id) => { if (!seen.has(id)) rosterMemo.delete(id); });
     // st = Teacher's own answer for each month (paid / part / unpaid / free, as on Home: a month counts as paid only when
     // nothing is owed up to it); cov = how much of each month is covered; paid = the money marked for each month.
     // Budget shows these, so both apps always say the same thing.
-    const json = JSON.stringify({ v: 2, at: Date.now(), start: S.pay.start, groups, charges, cov, paid, st, mem, pm });
+    const json = JSON.stringify({ v: 2, at: Date.now(), start: S.pay.start, groups, charges, cov, paid, st, mem, pm, mv });
     if (json !== localStorage.getItem(RS_KEY)) localStorage.setItem(RS_KEY, json);
   } catch (e) { /* the app still works; Budget keeps the last list */ }
 }

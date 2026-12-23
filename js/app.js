@@ -2,7 +2,7 @@
 /* The teacher app: Home (group tiles) · Units (the course) · Attendance ("everyone is here, tap who isn't") · Books.
    Built from the model the user approved in the Teen Course Plan page. C = the course (data/course.js), S = your data (store.js). */
 
-const VERSION_LABEL = 'Teacher 10.51';
+const VERSION_LABEL = 'Teacher 10.52';
 const GRAD = { A1: ['#34C759', '#248A3D'], A2: ['#32ADE6', '#007AFF'], B1: ['#5856D6', '#5856D6'], 'B1+': ['#5856D6', '#5856D6'], B2: ['#AF52DE', '#8944AB'], I1: ['#FF2D55', '#FF2D55'], I2: ['#FF9500', '#FF3B30'], IT: ['#FF3B30', '#D30F45'], K2: ['#FF9500', '#FF2D55'], K3: ['#00C7BE', '#0C817B'], K4: ['#32ADE6', '#0071A4'], K5: ['#AF52DE', '#8944AB'], own: ['#FF9500', '#FF9500'] };
 const TOPIC = ['#34C759', '#248A3D', '#FF9500', '#FF2D55', '#32ADE6', '#007AFF', '#5856D6', '#5856D6', '#FF9500', '#FF3B30', '#5856D6', '#5856D6', '#00C7BE', '#0C817B', '#32ADE6', '#0071A4', '#FF9500', '#FF9500'];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -263,7 +263,7 @@ function lessonDay(g, from, dir) { // the group's lesson before (-1) / after (+1
 function lastLesson(g) { return hasLesson(g, TODAY) || kept(g, TODAY) ?new Date(TODAY) : lessonDay(g, TODAY, -1) || lessonDay(g, TODAY, 1); } // else the first lesson coming
 
 // ---------- UI state ----------
-const T = { tab: 0, push: [], sheet: null, open: {}, unitLvl: 'A1', bookLvl: 0, bookSeg: 'books', aud: 'teens', kidLvl: KIDLV.length ? KIDLV[0].id : '', big: {} };
+const T = { tab: 0, push: [], sheet: null, open: {}, unitLvl: 'A2', bookLvl: 0, bookSeg: 'books', aud: 'teens', kidLvl: KIDLV.length ? KIDLV[0].id : '', big: {} };
 try { const u = JSON.parse(localStorage.getItem('teacher-ui') || '{}'); if (u.unitLvl && lv(u.unitLvl)) T.unitLvl = u.unitLvl; if (u.bookLvl >= 0 && u.bookLvl < C.levels.length) T.bookLvl = u.bookLvl; if (u.aud === 'kids' && KIDLV.length) T.aud = 'kids'; if (u.kidLvl && KIDLV.some((l) => l.id === u.kidLvl)) T.kidLvl = u.kidLvl; } catch (e) { /* defaults */ }
 const keepUi = () => { try { localStorage.setItem('teacher-ui', JSON.stringify({ unitLvl: T.unitLvl, bookLvl: T.bookLvl, aud: T.aud, kidLvl: T.kidLvl })); } catch (e) { /* not needed */ } };
 
@@ -607,7 +607,7 @@ function sheetGroup(s) {
   const g = s.g ? gById(s.g) : null;
   const pl = g && S.pay.plan[g.id];
   if (!s.form) s.form = g ? { name: g.name, lvl: g.lvl, book: g.book || '', days: [...g.days], time: g.time, times: { ...(g.times || {}) }, len: g.len || 80, len0: g.len || 80, color: g.color || '', week: g.week, les: g.les, students: g.students.map((x) => ({ ...x })), solo: !!g.solo, feeKind: pl ? pl.kind : 'group', fee: pl ? (pl.kind === 'single' ? pl.rate : pl.fee) : '', step: 1 }
-    : { name: '', lvl: 'A1', book: '', days: [0, 2, 4], time: '15:00', times: {}, len: 80, color: '', week: 1, les: 1, students: [], feeKind: s.kind === 'solo' ? 'single' : 'group', fee: '', step: 1, ...(s.kind === 'solo' ? { solo: true } : {}) }; // 4 Dec: 'One-to-one student' opens as Individual
+    : { name: '', lvl: 'A2', book: '', days: [0, 2, 4], time: '15:00', times: {}, len: 80, color: '', week: 1, les: 1, students: [], feeKind: s.kind === 'solo' ? 'single' : 'group', fee: '', step: 1, ...(s.kind === 'solo' ? { solo: true } : {}) }; // 4 Dec: 'One-to-one student' opens as Individual
   const F = s.form, L = F.lvl !== 'own' ? lv(F.lvl) : null, step = F.step || 1, fresh = !g; // 1 Nov: a new group is two short pages (the group, then the people and money)
   const head = `<div class="tp-sh-h">${fresh && step === 2 ? '<button class="tp-back" data-f-step="1">Back</button>' : '<button class="tp-back" data-closesheet>Cancel</button>'}<b>${g ? 'Edit group' : 'New group'}</b>${fresh && step === 1 ? '<button class="tp-back strong" data-f-step="2">Next</button>' : '<button class="tp-back strong" data-savegroup>Save</button>'}</div>
     <div class="tp-chips2 f-steps"><button class="${step === 1 ? 'on' : ''}" data-f-step="1"><b>1</b>The group</button><button class="${step === 2 ? 'on' : ''}" data-f-step="2"><b>2</b>Students and fee</button></div>`;

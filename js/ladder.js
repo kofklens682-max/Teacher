@@ -26,7 +26,9 @@ function ladSync(g) {
   const L = lv(g.lvl); if (!ladOn(L)) return; const R = ladRecs(g), p = ladProg(g), tg = S.taught[g.id] || {}; let ch = false;
   for (const k of Object.keys(R)) { const r = R[k]; if (!r.k || tg[r.k] || r.lvl && r.lvl !== g.lvl) continue;
     p.rd = Math.max(0, p.rd - (r.rd || 0)); p.ew = Math.max(0, p.ew - (r.ew || 0)); delete R[k]; ch = true;
-    const [w, n] = k.split('-'); if (S.carry && S.carry[g.id]) S.carry[g.id] = S.carry[g.id].filter((c) => c.from !== `W${w} D${n}`); }
+    const [w, n] = k.split('-'), cur = ((S.carry && S.carry[g.id]) || []).filter((c) => c.from !== `W${w} D${n}`);
+    const back = (r.cb || []).filter((c) => r.items && r.items[c.t] && !cur.some((x) => x.t === c.t && x.from === c.from)); // 23 Dec: ticked in the lesson that was undone = not done again
+    if (S.carry && (S.carry[g.id] || back.length)) S.carry[g.id] = [...back, ...cur]; }
   if (ch) save();
 }
 const ladTextRow = (t) => [t[0], LAD_RC[t[0]] || '#30A46C', `${t[1]} · ${t[2]}`, `p.${t[3]}–${t[4]}`];
@@ -67,25 +69,34 @@ function ladSub(L, u, l, g) {
   return e.length && e[0][3] ? `Words · EEW ${e[0][2].toLowerCase()}` : 'Words';
 }
 
+// 23 Dec: two short lines so the repetition and the homework are never forgotten (from the course plans + this group's own pages)
+function ladHome(rows, l) {
+  const u = rows.filter((r) => r[0] === 'Murphy' || r[0] === 'Mini').map((r) => r[3].replace('Unit ', '')).filter(Boolean), e = rows.find((r) => ladIsEew(r) && r[3]);
+  return [u.length ? `Murphy ${u.join(', ')}` : '', e ? `EEW ${e[2].replace('Unit ', '')}` : '', l.old ? `1 old: ${l.old}` : ''].filter(Boolean).join(' · ');
+}
+const ladLines = (rows, l) => { const h = ladHome(rows, l); return (l.back ? `<div class="lad-ln"><b>${ic('RotateCcw')}Bring back</b><span>${esc(l.back)}</span></div>` : '') + (h ? `<div class="lad-ln"><b>${ic('House')}Homework</b><span>${esc(h)}</span></div>` : ''); };
 // the yellow box
 function ladBox(L, u, l, g) {
   if (!ladOn(L) || !l.bk) return '';
   const rows = ladRows(L, u, l, g), left = ladCarry(g);
   return `<div class="lad-box"><div class="lad-k">${ic('BookOpen')}Today's pages</div>`
     + rows.map(([b, c, t, p]) => `<div class="lad-r"><span class="lad-b" style="--c:${c}">${esc(b)}</span><span class="lad-t">${esc(t)}</span>${p ? `<b class="lad-pg">${esc(p)}</b>` : ''}</div>`).join('')
-    + (left.length ? `<div class="lad-left"><b>${ic('RotateCcw')}Not done last time</b>${left.map((c) => `<span>${esc(c.t)}</span>`).join('')}</div>` : '')
+    + ladLines(rows, l)
+    + (left.length ? `<div class="lad-left"><b>${ic('RotateCcw')}Not done yet</b>${left.map((c) => `<span>${esc(c.t)} · from ${esc(c.from || '')}</span>`).join('')}</div>` : '')
     + (g ? `<div class="lad-acts"><button class="lad-rep" data-ladrep="${g.id}|${u.n}|${l.n}">${ic('ClipboardCheck')}Lesson report</button><button class="lad-rep" data-ladprog="${g.id}">${ic('BookOpen')}Reading progress</button></div>` : '') + '</div>';
 }
 
 /* ---------- the report: a sheet ---------- */
 function ladForm(g, w, n, rows) {
   const o0 = ladRecs(g)[`${w}-${n}`], old = o0 && o0.rows ? o0 : null; // a 10.49/10.50 report (done / part / not) is not read back
-  const items = [...ladCarry(g).filter((c) => c.from !== `W${w} D${n}`).map((c) => ({ t: c.t, old: 1 })),
+  const here = `W${w} D${n}`, was = (old && old.cb) || ladCarry(g).filter((c) => c.from !== here); // 23 Dec: what was open when this lesson was taught
+  const items = [...was.map((c) => ({ t: c.t, from: c.from, old: 1 })),
     ...rows.filter((r) => r[0] === 'Murphy' || r[0] === 'Mini').map((r) => ({ t: `${r[0] === 'Mini' ? 'Mini · ' : 'Murphy '}${r[3].replace('Unit ', 'unit ')}`, sub: r[2] }))];
-  items.forEach((it) => { it.ok = old && old.items && it.t in old.items ? !!old.items[it.t] : true; });
+  // 23 Dec: an old "not done" thing stays not done until YOU tick it (before, marking the next lesson taught counted it as done)
+  items.forEach((it) => { it.ok = it.old ? !ladCarry(g).some((c) => c.t === it.t && c.from === it.from) : old && old.items && it.t in old.items ? !!old.items[it.t] : true; });
   const texts = rows.filter(ladIsText), eew = rows.find((r) => ladIsEew(r) && r[3]);
   const L = lv(g.lvl), t0 = texts[0], at = t0 ? (L.rd || []).findIndex((x) => x[0] === t0[0] && x[1] === +t0[2].split(' · ')[0]) : -1;
-  return { g: g.id, w, n, rows, items, rd: old ? old.rd || 0 : texts.length, ew: old ? !!old.ew : !!eew, hasEew: !!eew, start: old && old.start !== undefined ? old.start : at >= 0 ? at : ladProg(g).rd };
+  return { g: g.id, w, n, rows, items, cb: was.map((c) => ({ t: c.t, from: c.from })), rd: old ? old.rd || 0 : texts.length, ew: old ? !!old.ew : !!eew, hasEew: !!eew, start: old && old.start !== undefined ? old.start : at >= 0 ? at : ladProg(g).rd };
 }
 function sheetLadRep(s) {
   const g = gById(s.g); if (!g) return '<p class="tp-small">Not found.</p>';
@@ -97,7 +108,7 @@ function sheetLadRep(s) {
   return `<div class="tp-sh-h"><button class="tp-back" data-closesheet>Later</button><b>Day ${F.n} report</b><button class="tp-back strong" data-ladsave>Save</button></div>
     <p class="lr-sub">${esc(name)} · Week ${F.w} · tap or swipe a line</p>
     <div class="lr-list">
-      ${F.items.map((it, i) => `<div class="lr-t${it.ok ? ' on' : ''}" data-lrt="${i}">${ck(it.ok)}<span><b>${esc(it.t)}</b>${it.sub ? `<small>${esc(it.sub)}</small>` : it.old ? '<small>from last time</small>' : ''}</span><em>${it.ok ? 'Done' : 'Not done'}</em></div>`).join('')}
+      ${F.items.map((it, i) => `<div class="lr-t${it.ok ? ' on' : ''}" data-lrt="${i}">${ck(it.ok)}<span><b>${esc(it.t)}</b>${it.sub ? `<small>${esc(it.sub)}</small>` : it.old ? `<small>left from ${esc(it.from || 'last time')}</small>` : ''}</span><em>${it.ok ? 'Done' : 'Not done'}</em></div>`).join('')}
       ${F.hasEew ? `<div class="lr-t${F.ew ? ' on' : ''}" data-lrt="ew">${ck(F.ew)}<span><b>EEW unit</b><small>${esc((F.rows.find((r) => ladIsEew(r)) || [])[2] || '')}</small></span><em>${F.ew ? 'Done' : 'Not done'}</em></div>` : ''}
       ${hasTexts ? `<div class="lr-n"><span><b>Texts read</b><small id="lr-range">${esc(range)}</small></span><div class="lr-step"><button data-lrd="-1" aria-label="One less">−</button><b id="lr-num">${F.rd}</b><button data-lrd="1" aria-label="One more">+</button></div></div>` : ''}
     </div>
@@ -112,8 +123,9 @@ function ladSave(F, quiet) {
   const rdMax = Math.max(0, (L.rd || []).length - F.start); F.rd = Math.max(0, Math.min(F.rd, rdMax));
   p.rd = Math.max(0, p.rd - (old ? old.rd || 0 : 0) + F.rd); p.ew = Math.max(0, p.ew - (old && old.ew ? 1 : 0) + (F.hasEew && F.ew ? 1 : 0));
   const rows = [...(L.rd || []).slice(F.start, F.start + F.rd).map(ladTextRow), ...F.rows.filter((r) => !ladIsText(r))];
-  R[k] = { date: iso(TODAY), k: F.k || R[k] && R[k].k, lvl: g.lvl, rows, rd: F.rd, ew: F.hasEew && F.ew ? 1 : 0, start: F.start, items: Object.fromEntries(F.items.map((it) => [it.t, it.ok])) };
-  S.carry = S.carry || {}; S.carry[g.id] = F.items.filter((it) => !it.ok).map((it) => ({ t: it.t, from: it.old ? (ladCarry(g).find((c) => c.t === it.t) || {}).from || `W${F.w} D${F.n}` : `W${F.w} D${F.n}` }));
+  R[k] = { date: iso(TODAY), k: F.k || R[k] && R[k].k, lvl: g.lvl, rows, rd: F.rd, ew: F.hasEew && F.ew ? 1 : 0, start: F.start, items: Object.fromEntries(F.items.map((it) => [it.t, it.ok])), cb: F.cb || [] };
+  const from = (it) => (it.old ? it.from : `W${F.w} D${F.n}`), mine = new Set(F.items.map((it) => it.t + '|' + from(it)));
+  S.carry = S.carry || {}; S.carry[g.id] = [...F.items.filter((it) => !it.ok).map((it) => ({ t: it.t, from: from(it) })), ...ladCarry(g).filter((c) => !mine.has(c.t + '|' + c.from))]; // what other lessons left open is kept
   save(); if (!quiet) toast(S.carry[g.id].length ? `Saved · ${S.carry[g.id].length} moved to next time` : 'Saved ✓');
 }
 SHEETS.ladrep = (s) => sheetLadRep(s);
@@ -233,6 +245,7 @@ document.addEventListener('click', (e) => {
 .lad-t{flex:1;min-width:0;padding-right:4px;font-size:15px;font-weight:500;color:#1c1c1e;line-height:1.25}
 .lad-pg{flex-shrink:0;font-size:17px;font-weight:700;color:#1c1c1e;white-space:nowrap}
 .lad-left{margin:10px 4px 0;padding-top:8px;border-top:1px solid #0000001a;font-size:14px;display:flex;flex-direction:column;gap:3px}.lad-left b{display:flex;align-items:center;gap:5px}.lad-left svg{width:14px;height:14px}
+.lad-ln{display:flex;gap:10px;margin:9px 4px 0;font-size:14px;line-height:1.3}.lad-ln b{display:flex;align-items:center;gap:5px;flex:0 0 104px;height:18px;color:#7a5a00}.lad-ln svg{width:14px;height:14px}.lad-ln span{flex:1;color:#1c1c1e}
 .lad-acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 2px 0}
 .lad-rep{border:0;background:#ffffffb3;border-radius:12px;padding:8px 12px;font:600 14px -apple-system,system-ui,sans-serif;color:#7a5a00;display:inline-flex;align-items:center;gap:6px}.lad-rep svg{width:16px;height:16px}
 .lad-wk .tp-lesrow2 .tx>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

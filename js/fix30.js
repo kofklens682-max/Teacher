@@ -27,7 +27,9 @@ approvePay = function () { // eslint-disable-line no-global-assign
       undo.push(() => { if (was == null) delete S.pay.sdisc[k]; else S.pay.sdisc[k] = was; }); });
   }
   let rest = amt; // each chosen month gets what it still needs; anything left goes on the last one
-  if (rest > 0) sel.forEach((x, i) => { const need = Math.max(0, chargeOf(g, st, x.m) - paidIn(st.id, x.m)), put = i === sel.length - 1 ? rest : Math.min(rest, need); if (put > 0) { const p = addPay(st.id, x.m, put); p.by = s.by === 'cash' ? 'cash' : 'card'; made.push(p); rest -= put; } });
+  if (window.T13) T13.clear();
+  const needs = {}; payMonthsOf(g, st).forEach((x) => { needs[x.m] = x.left; }); // 23 Dec: after the discount and the money moved from other months
+  if (rest > 0) sel.forEach((x, i) => { const need = needs[x.m] || 0, put = i === sel.length - 1 ? rest : Math.min(rest, need); if (put > 0) { const p = addPay(st.id, x.m, put); p.by = s.by === 'cash' ? 'cash' : 'card'; made.push(p); rest -= put; } });
   try { const l = tbRead(); l.forEach((e) => { const p = made.find((q) => q.id === e.id); if (p) e.by = p.by; }); localStorage.setItem(TB_KEY, JSON.stringify(l)); } catch (e) { /* Budget asks anyway */ }
   save(); closeSheetNow();
   const what = free ? `${sel.map((x) => SHORT(x.m)).join(' + ')} · free (discount ${fmtSum(disc)} so'm)` : `${sel.map((x) => SHORT(x.m)).join(' + ')} · ${fmtSum(amt)} so'm${disc ? ` · ${fmtSum(disc)} off` : ''}`;

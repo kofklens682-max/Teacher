@@ -45,6 +45,7 @@ function nxSt(g, st, ym) {
   if (L.st === 'free') return { k: 'free', t: 'Nothing to pay', p: 1, L };
   if (L.debt <= 0) return { k: 'paid', t: L.credit > 0 ? 'Paid ahead' : 'Paid', p: 1, L };
   if (owedMonths >= 2) return { k: 'no', t: `Owes ${owedMonths} months`, p: c.charge ? c.covered / c.charge : 0, L, many: true };
+  if (c.carry > 0 && L.st === 'unpaid') return { k: 'no', t: `Not paid · ${fmtSum(left)}`, p: 0, L }; // 23 Dec: only moved money, nothing paid for this month yet
   if (c.covered > 0 && left > 0) return { k: 'part', t: `${fmtSum(c.covered)} of ${fmtSum(c.charge)}`, p: c.covered / c.charge, L };
   return { k: 'no', t: 'Not paid', p: 0, L };
 }
@@ -91,7 +92,7 @@ function scSGrp(f) {
     <p class="nx-sub">${solo ? 'One-to-one lessons' : `${esc(LVNAME(g.lvl))} · ${g.days.map((d) => DAYS[d]).join(', ')} · ${g.time}`}</p>
     ${solo ? '' : `<div class="nx-tiles"><div><span>Price</span><b>${p && p.fee ? fmtSum(p.fee) : '—'}</b><small>a month</small></div><div><span>Now teaching</span><b>${cl ? `Week ${cl.w} · ${dayWord(g.lvl)} ${cl.l}` : '—'}</b><small>${cl ? esc((weekOf(g.lvl, cl.w).lessons[cl.l - 1] || {}).subtopic || '') : ''}</small></div></div>`}
     <div class="nx-sec">Students · A–Z</div><div class="nx-list">${rows || '<p class="nx-empty">No students yet</p>'}</div>
-    ${solo ? '<button class="nx-btn soft" data-sheet="group">' + ic('Plus') + ' New individual student</button>' : `<button class="nx-btn soft" data-sheet="group" data-g="${g.id}">${ic('UserPlus')} Add a student to ${esc(g.name)}</button>`}</div>`;
+    ${solo ? '<button class="nx-btn soft" data-sheet="group">' + ic('Plus') + ' New individual student</button>' : `<button class="nx-btn soft" data-sheet="group" data-g="${g.id}">${ic('UserPlus')} Add a student to ${esc(g.name)}</button>${hasFee(g) ? `<button class="nx-btn soft" data-sheet="disc" data-g="${g.id}">${ic('Percent')} Discount for the group</button>` : '' /* 23 Dec: it was hidden inside one student's Edit */}`}</div>`;
 }
 function scSArch() {
   const rows = []; S.groups.forEach((g) => (g.left || []).forEach((st) => rows.push({ g, st })));
