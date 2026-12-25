@@ -5675,7 +5675,7 @@ document.addEventListener('DOMContentLoaded', () => { if (typeof SHEETS !== 'und
 /* The teacher app: Home (group tiles) · Units (the course) · Attendance ("everyone is here, tap who isn't") · Books.
    Built from the model the user approved in the Teen Course Plan page. C = the course (data/course.js), S = your data (store.js). */
 
-const VERSION_LABEL = 'Teacher 10.53';
+const VERSION_LABEL = 'Teacher 10.54';
 const GRAD = { A1: ['#34C759', '#248A3D'], A2: ['#32ADE6', '#007AFF'], B1: ['#5856D6', '#5856D6'], 'B1+': ['#5856D6', '#5856D6'], B2: ['#AF52DE', '#8944AB'], I1: ['#FF2D55', '#FF2D55'], I2: ['#FF9500', '#FF3B30'], IT: ['#FF3B30', '#D30F45'], K2: ['#FF9500', '#FF2D55'], K3: ['#00C7BE', '#0C817B'], K4: ['#32ADE6', '#0071A4'], K5: ['#AF52DE', '#8944AB'], own: ['#FF9500', '#FF9500'] };
 const TOPIC = ['#34C759', '#248A3D', '#FF9500', '#FF2D55', '#32ADE6', '#007AFF', '#5856D6', '#5856D6', '#FF9500', '#FF3B30', '#5856D6', '#5856D6', '#00C7BE', '#0C817B', '#32ADE6', '#0071A4', '#FF9500', '#FF9500'];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -9625,14 +9625,25 @@ function ladHome(rows, l) {
   return [u.length ? `Murphy ${u.join(', ')}` : '', e ? `EEW ${e[2].replace('Unit ', '')}` : '', l.old ? `1 old: ${l.old}` : ''].filter(Boolean).join(' · ');
 }
 const ladLines = (rows, l) => { const h = ladHome(rows, l); return (l.back ? `<div class="lad-ln"><b>${ic('RotateCcw')}Bring back</b><span>${esc(l.back)}</span></div>` : '') + (h ? `<div class="lad-ln"><b>${ic('House')}Homework</b><span>${esc(h)}</span></div>` : ''); };
+// 25 Dec: a long name may break after "/" ("Countable/uncountable 1" ran into "Unit 61")
+const ladT = (t) => esc(t).replace(/\//g, '/<wbr>');
+// 25 Dec: missed topics = ONE quiet row, only on the lesson this group is on now: the earliest missed unit that is not in today's pages anyway
+const ladUnitNo = (t) => +((/unit (\d+)/i.exec(t || '') || [])[1] || 0);
+function ladMissed(L, u, l, g, rows) {
+  if (!g || ladIdx(L, u.n, l.n) !== ladIdx(L, g.week, g.les)) return '';
+  const today = new Set(rows.map((r) => ladUnitNo(r[3])).filter(Boolean)), at = (c) => { const m = /W(\d+) D(\d)/.exec(c.from || ''); return m ? m[1] * 3 + +m[2] : 0; };
+  const left = ladCarry(g).filter((c) => !today.has(ladUnitNo(c.t))).sort((a, b) => at(a) - at(b)), c = left[0]; if (!c) return '';
+  const n = ladUnitNo(c.t), row = n && ladSeq(L).flatMap((x) => x.les.bk || []).find((r) => r[3] === 'Unit ' + n);
+  return `<div class="lad-r lad-miss"><span class="lad-b">Missed</span><span class="lad-t">${ladT(row ? row[2] : c.t.replace(/^(Mini|Unit \d+) · /, ''))}<small>Catch up today</small></span>${n ? `<b class="lad-pg">Unit ${n}</b>` : ''}</div>`;
+}
 // the yellow box
 function ladBox(L, u, l, g) {
   if (!ladOn(L) || !l.bk) return '';
-  const rows = ladRows(L, u, l, g), left = ladCarry(g);
+  const rows = ladRows(L, u, l, g);
   return `<div class="lad-box"><div class="lad-k">${ic('BookOpen')}Today's pages</div>`
-    + rows.map(([b, c, t, p]) => `<div class="lad-r"><span class="lad-b" style="--c:${c}">${esc(b)}</span><span class="lad-t">${esc(t)}</span>${p ? `<b class="lad-pg">${esc(p)}</b>` : ''}</div>`).join('')
+    + rows.map(([b, c, t, p]) => `<div class="lad-r"><span class="lad-b" style="--c:${c}">${esc(b)}</span><span class="lad-t">${ladT(t)}</span>${p ? `<b class="lad-pg">${esc(p)}</b>` : ''}</div>`).join('')
+    + ladMissed(L, u, l, g, rows)
     + ladLines(rows, l)
-    + (left.length ? `<div class="lad-left"><b>${ic('RotateCcw')}Not done yet</b>${left.map((c) => `<span>${esc(c.t)} · from ${esc(c.from || '')}</span>`).join('')}</div>` : '')
     + (g ? `<div class="lad-acts"><button class="lad-rep" data-ladrep="${g.id}|${u.n}|${l.n}">${ic('ClipboardCheck')}Lesson report</button><button class="lad-rep" data-ladprog="${g.id}">${ic('BookOpen')}Reading progress</button></div>` : '') + '</div>';
 }
 
@@ -9792,9 +9803,9 @@ document.addEventListener('click', (e) => {
 .lad-k{display:flex;align-items:center;gap:6px;font:700 13px -apple-system,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#9a6b00;margin:0 4px 8px}.lad-k svg{width:15px;height:15px}
 .lad-r{display:flex;align-items:center;gap:10px;background:#ffffffd9;border-radius:14px;padding:10px 12px;margin-top:6px}
 .lad-b{flex-shrink:0;min-width:58px;text-align:center;background:var(--c);color:#fff;border-radius:8px;padding:4px 6px;font:700 12px -apple-system,system-ui,sans-serif}
-.lad-t{flex:1;min-width:0;padding-right:4px;font-size:15px;font-weight:500;color:#1c1c1e;line-height:1.25}
+.lad-t{flex:1;min-width:0;overflow-wrap:anywhere;padding-right:4px;font-size:15px;font-weight:500;color:#1c1c1e;line-height:1.25}
 .lad-pg{flex-shrink:0;font-size:17px;font-weight:700;color:#1c1c1e;white-space:nowrap}
-.lad-left{margin:10px 4px 0;padding-top:8px;border-top:1px solid #0000001a;font-size:14px;display:flex;flex-direction:column;gap:3px}.lad-left b{display:flex;align-items:center;gap:5px}.lad-left svg{width:14px;height:14px}
+.lad-miss{background:#ffffff80}.lad-miss .lad-b{background:#FFDD80;color:#6b4a00}.lad-miss small{display:block;margin-top:2px;font-size:13px;font-weight:500;color:#7a5a00}
 .lad-ln{display:flex;gap:10px;margin:9px 4px 0;font-size:14px;line-height:1.3}.lad-ln b{display:flex;align-items:center;gap:5px;flex:0 0 104px;height:18px;color:#7a5a00}.lad-ln svg{width:14px;height:14px}.lad-ln span{flex:1;color:#1c1c1e}
 .lad-acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 2px 0}
 .lad-rep{border:0;background:#ffffffb3;border-radius:12px;padding:8px 12px;font:600 14px -apple-system,system-ui,sans-serif;color:#7a5a00;display:inline-flex;align-items:center;gap:6px}.lad-rep svg{width:16px;height:16px}
@@ -9836,7 +9847,7 @@ function ladTune(key, gid) {
 }
 
 // 2) groups that were already in Elementary move to the new grammar plan: same week, same day, nothing taught is changed.
-//    What the new plan taught before this day and the old plan did not = "missed" (goes to the group's "Not done yet" lines);
+//    What the new plan taught before this day and the old plan did not = "missed" (goes to the group's missed topics (ladMissed));
 //    what they already did and the new plan has later = "repeat" (quick review only).
 const LAD_OLD = [[1,2,53],[59],[60],[3,4,54],[68],[],[5,6,7,31],[88],[],[8,25,55],[58],[],[11,9,36],[91],[],[10,12,94],[95],[],[13,35,61],[62],[],[21,22,70],[77],[],[23,24,63],[64],[],[14,26,79],[80],[],[27,28,81],[82],[],[29,30,83],[84],[],[15,89,85],[86],[65],[16,17,66],[92],[],[18,19,96],[99],[]], LAD_NEW = [[1,2],[59],[60],[5,6,7],[53],[54],[3,4],[68],[88],[8,25],[14],[31,96],[11,9],[91],[55,58],[10,103],[94],[95],[61,62,70,77],[30],[78],[12],[13],[],[21,22],[63],[64],[23,24],[26],[79],[27,29],[28],[80],[81,82,83,84],[85],[86],[15,36],[89],[65],[16,17],[66],[56],[18,19],[92],[]], LAD_T = {"1":"Am/is/are","2":"Am/is/are questions","3":"Present continuous","4":"Present continuous questions","5":"Present simple","6":"Present simple negative","7":"Present simple questions","8":"Present continuous and simple","9":"Past simple (watched/went)","10":"Past simple negative + questions","11":"Was/were","12":"Past continuous","13":"Past continuous and past simple","14":"Have / has (got)","15":"Present perfect 1","16":"Have you ever…?","17":"How long have you…?","18":"For / since / ago","19":"Present perfect and past simple","21":"Present for the future","22":"Going to","23":"Will/shall 1","24":"Will/shall 2","25":"Can and could","26":"May and might","27":"Must","28":"Should","29":"Have to","30":"Would you like…?","31":"There is / there are","35":"Be/have/do in present + past","36":"Regular / irregular verbs","53":"I/me he/him","54":"My/his/their","55":"Whose is this? It's mine","56":"I/me/my/mine","58":"-'s (Ann's camera)","59":"A/an","60":"Plurals","61":"Countable/uncountable 1","62":"Countable/uncountable 2","63":"A/an and the","64":"The","65":"Go home / go to work","66":"I like music (no the)","68":"This/that/these/those","70":"Some / any","77":"A lot / much / many","78":"(a) little / (a) few","79":"Adjectives","80":"Adverbs","81":"Old/older, more expensive","82":"Older than…","83":"Not as … as","84":"The oldest","85":"Enough","86":"Too","88":"Word order 2","89":"Still / yet","91":"At / on / in (time)","92":"From…to, until, since, for","94":"In / at (places)","95":"To / in / at (places)","96":"On / under / behind","99":"Afraid of, on holiday","103":"And / but / or / so / because"}, LAD_AT = 1798126619663;
 const ladWD = (i) => `W${Math.floor(i / 3) + 1} D${i % 3 + 1}`;
@@ -9855,9 +9866,9 @@ function ladMove() {
 }
 SHEETS.ladmove = function (s) {
   const M = (S.ladmove && S.ladmove.g) || {}, ids = Object.keys(M).filter((id) => gById(id) && (!s.g || s.g === id)), { at } = ladMoveList(0);
-  const line = (a) => a.map((n) => `<div class="lm-r"><b>${n}</b><span>${esc(LAD_T[n])}</span><em>${ladWD(at[n])}</em></div>`).join('');
+  const line = (a) => a.map((n) => `<div class="lm-r"><b>${n}</b><span>${ladT(LAD_T[n])}</span><em>${ladWD(at[n])}</em></div>`).join('');
   return `<div class="tp-sh-h"><span></span><b>New Elementary plan</b><button class="tp-back strong" data-closesheet>Done</button></div>
-    <p class="lr-sub">Every group stays on its week and day. Missed topics are now in "Not done yet".</p>
+    <p class="lr-sub">Every group stays on its week and day. Missed topics come back one at a time, in the next lessons.</p>
     ${ids.map((id) => { const g = gById(id), m = M[id], name = g.solo && g.students[0] ? g.students[0].name : g.name; return `<div class="lm-g"><h4>${esc(name)} <small>moved on ${ladWD(Math.min(m.i, 44))}</small></h4>
       ${m.miss.length ? `<p class="lm-h mi">Missed: teach these</p>${line(m.miss)}` : '<p class="lm-h ok">Nothing missed ✓</p>'}
       ${m.rep.length ? `<p class="lm-h re">Will repeat: quick review only</p>${line(m.rep)}` : ''}</div>`; }).join('') || '<p class="tp-small">No groups were moved.</p>'}
@@ -9875,7 +9886,7 @@ SHEETS.ladmove = function (s) {
     S.ladmove.seen = 1; save(); openSheet({ s: 'ladmove' }); } catch (e) { console.warn('ladmove', e); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mv); else mv();
   setTimeout(run, 2500);
-  const st = document.createElement('style'); st.textContent = `.lm-g{background:#fff;border-radius:16px;padding:12px 14px;margin:0 0 10px}.lm-g h4{margin:0 0 4px;font-size:17px;color:#1c1c1e}.lm-g h4 small{font-weight:500;font-size:13px;color:#6e6e73}.lm-h{margin:8px 0 2px;font-size:13px;font-weight:700}.lm-h.mi{color:#C4271B}.lm-h.re{color:#9A6B00}.lm-h.ok{color:#17713A}.lm-r{display:flex;gap:10px;align-items:baseline;padding:4px 0;font-size:15px;color:#1c1c1e}.lm-r b{flex:0 0 32px}.lm-r span{flex:1;min-width:0}.lm-r em{font-style:normal;font-size:13px;color:#6e6e73}`; document.head.appendChild(st);
+  const st = document.createElement('style'); st.textContent = `.lm-g{background:#fff;border-radius:16px;padding:12px 14px;margin:0 0 10px}.lm-g h4{margin:0 0 4px;font-size:17px;color:#1c1c1e}.lm-g h4 small{font-weight:500;font-size:13px;color:#6e6e73}.lm-h{margin:8px 0 2px;font-size:13px;font-weight:700}.lm-h.mi{color:#C4271B}.lm-h.re{color:#9A6B00}.lm-h.ok{color:#17713A}.lm-r{display:flex;gap:10px;align-items:baseline;padding:4px 0;font-size:15px;color:#1c1c1e}.lm-r b{flex:0 0 32px}.lm-r span{flex:1;min-width:0;overflow-wrap:anywhere}.lm-r em{font-style:normal;font-size:13px;color:#6e6e73}`; document.head.appendChild(st);
 }
 
 </script>
