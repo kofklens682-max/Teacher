@@ -2,7 +2,7 @@
 /* The teacher app: Home (group tiles) · Units (the course) · Attendance ("everyone is here, tap who isn't") · Books.
    Built from the model the user approved in the Teen Course Plan page. C = the course (data/course.js), S = your data (store.js). */
 
-const VERSION_LABEL = 'Teacher 10.54';
+const VERSION_LABEL = 'Teacher 10.55';
 const GRAD = { A1: ['#34C759', '#248A3D'], A2: ['#32ADE6', '#007AFF'], B1: ['#5856D6', '#5856D6'], 'B1+': ['#5856D6', '#5856D6'], B2: ['#AF52DE', '#8944AB'], I1: ['#FF2D55', '#FF2D55'], I2: ['#FF9500', '#FF3B30'], IT: ['#FF3B30', '#D30F45'], K2: ['#FF9500', '#FF2D55'], K3: ['#00C7BE', '#0C817B'], K4: ['#32ADE6', '#0071A4'], K5: ['#AF52DE', '#8944AB'], own: ['#FF9500', '#FF9500'] };
 const TOPIC = ['#34C759', '#248A3D', '#FF9500', '#FF2D55', '#32ADE6', '#007AFF', '#5856D6', '#5856D6', '#FF9500', '#FF3B30', '#5856D6', '#5856D6', '#00C7BE', '#0C817B', '#32ADE6', '#0071A4', '#FF9500', '#FF9500'];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -40,7 +40,11 @@ const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); r
 const dayName = (d) => (iso(d) === iso(TODAY) ? 'Today' : iso(d) === iso(addDays(TODAY, -1)) ? 'Yesterday' : `${DAYS[wd(d)]} ${d.getDate()} ${MONTHS[d.getMonth()]}`);
 
 // ---------- groups ----------
-const onWeekday = (g, d) => g.days.includes(wd(d));
+// 25 Dec 2026 (user): Budget's schedule can change ONE date of a group or an individual ("Only once", "Delete only on 23 Dec").
+// S.once[group] = { off: [dates without the usual lesson], add: { date: [start, minutes] } }, taken in from Budget by bridge.js.
+const onceOf = (g) => (S.once && S.once[g.id]) || null;
+const onceAt = (g, d) => { const o = onceOf(g); return (o && o.add && o.add[iso(d)]) || null; };
+const onWeekday = (g, d) => { const o = onceOf(g); if (o) { const k = iso(d); if (o.add[k]) return true; if (o.off.includes(k)) return false; } return g.days.includes(wd(d)); };
 // an individual student's calendar wins: a day taken away, or a lesson canceled / postponed, is not a lesson today; an added day is
 // a break (holiday, trip...) takes the lessons away for its days; the plan simply waits
 const pausedOn = (g, d) => { const k = iso(d); return (S.pauses || []).some((p) => k >= p.from && k <= p.to && (!p.gids.length || p.gids.includes(g.id))); };
@@ -225,10 +229,10 @@ function rec(g, d, create) {
 }
 const nowMin = () => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); };
 // 30 Oct (user): each lesson day can have its own time (g.times = { 0: '14:00', 3: '18:00' }); g.time is the first day's time
-const timeOn = (g, d) => (g.times && g.times[wd(d)]) || g.time;
+const timeOn = (g, d) => { const o = onceAt(g, d); return o ? hhmm(o[0]) : (g.times && g.times[wd(d)]) || g.time; };
 const toMin = (t) => { const [h, m] = String(t || '15:00').split(':').map(Number); return h * 60 + (m || 0); };
 const startMin = (g, d) => toMin(d ? timeOn(g, d) : g.time);
-const lenOn = (g, d) => (d && g.lens && g.lens[wd(d)]) || g.len || 80; // a lesson day made in Budget can have its own length
+const lenOn = (g, d) => (d && (onceAt(g, d) || [])[1]) || (d && g.lens && g.lens[wd(d)]) || g.len || 80; // a lesson day made in Budget can have its own length
 const endMin = (g, d) => startMin(g, d) + lenOn(g, d);
 function timesText(g) { // "Mon, Wed, Fri · 15:00", or "Tue 14:00 · Thu 18:00" when the times differ
   const ds = [...g.days].sort((a, b) => a - b), ts = ds.map((d) => (g.times && g.times[d]) || g.time);

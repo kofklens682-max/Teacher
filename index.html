@@ -3927,6 +3927,7 @@ let S = blank(), topRev = 0, quickFailed = false;
 function normalize(d) {
   const out = Object.assign(blank(), d && typeof d === 'object' ? d : {});
   for (const k of ['rec', 'hw', 'saved', 'taught', 'edits', 'links', 'audio', 'files', 'mats', 'ownDone', 'rep', 'pend']) if (!out[k] || typeof out[k] !== 'object' || Array.isArray(out[k])) out[k] = {};
+  { const o = out.once && typeof out.once === 'object' && !Array.isArray(out.once) ? out.once : {}, w = {}; Object.keys(o).forEach((id) => { const x = o[id]; if (x && Array.isArray(x.off) && x.add && typeof x.add === 'object') w[id] = { off: x.off.map(String), add: x.add }; }); out.once = w; } // one-date changes from Budget's schedule
   out.pauses = (Array.isArray(out.pauses) ? out.pauses : []).filter((x) => x && /^\d{4}-\d\d-\d\d$/.test(x.from) && /^\d{4}-\d\d-\d\d$/.test(x.to) && x.from <= x.to).map((x) => ({ id: String(x.id || uid()), from: x.from, to: x.to, label: String(x.label || '').slice(0, 40), gids: Array.isArray(x.gids) ? x.gids.map(String) : [], disc: (Array.isArray(x.disc) ? x.disc : []).filter((d) => d && d.gid && /^\d{4}-\d\d$/.test(d.ym) && +d.amount > 0).map((d) => ({ gid: String(d.gid), ym: d.ym, amount: +d.amount })) })); // breaks: no lessons from..to (gids empty = every group)
   if (!Array.isArray(out.groups)) out.groups = [];
   out.groups = out.groups.filter((g) => g && typeof g === 'object').map((g, i) => ({
@@ -4997,14 +4998,46 @@ function lessonPull(quiet) { // Budget -> Teacher: what changed there (quiet = t
     }
     if (!g) { if (m) { S.lsm[id] = { at: e.at, sig: '' }; return; } // removed here earlier
       g = { id, name: String(e.name || 'Group').slice(0, 60), lvl: 'own', book: 'Own book', days: [], time: '15:00', len: 80, week: 1, les: 1, students: [], color: '', gone: [], created: Date.now(), ci: newCi() };
+      if (e.solo) { g.solo = true; g.students = [{ id: uid(), name: g.name }]; } // 25 Dec: an individual made in Budget's schedule
       S.groups.push(g); ch = true; }
     if ((JSON.stringify([e.name || g.name, e.slots]) !== lsSig(g) || !m) && (lsLive(g) || (e.slots || []).length)) { lsApply(g, e); ch = true; }
     S.lsm[id] = { at: e.at, sig: lsSig(g) };
   });
+  if (oncePull()) ch = true;
+  if (colorPull()) ch = true;
   if (ch) { save(); if (!quiet && typeof draw === 'function') draw(); }
   return ch;
 }
-window.addEventListener('storage', (e) => { if (e.key === LS_KEY) lessonPull(); });
+// 25 Dec 2026: changes for one date only, made in Budget ("lesson-once"). Budget owns the dates from o.from on; older ones stay here as
+// they were, so past lessons never change. Nothing goes back: a lesson added here on a random day stays in Teacher.
+// 25 Dec 2026: a color picked for a lesson in Budget: the nearest color of Teacher's own list (js/ucolors.js keeps every class different)
+const BCOL = { Blue: '#007AFF', Sky: '#32ADE6', Ocean: '#0071A4', Indigo: '#5856D6', Turquoise: '#30B0C7', Mint: '#00C7BE', Green: '#34C759', Lime: '#30DB5B', Olive: '#248A3D', Yellow: '#FFCC00', Gold: '#B25000', Orange: '#FF9500', Peach: '#FFB340', Coral: '#FF6961', Red: '#FF3B30', Pink: '#FF2D55', Purple: '#AF52DE', Sand: '#B59469', Brown: '#A2845E', Gray: '#7F6545' };
+function colorPull() {
+  let o; try { o = JSON.parse(localStorage.getItem('lesson-color') || ''); } catch (e) { return false; }
+  if (!o || typeof o !== 'object') return false; let ch = false; S.lcol = S.lcol || {};
+  Object.entries(o).forEach(([id, x]) => {
+    const g = S.groups.find((y) => y.id === id); if (!g || !x || !(x.at > (S.lcol[id] || 0))) return;
+    S.lcol[id] = x.at; ch = true; const s = IOS.indexOf(BCOL[x.c], 200); if (s < 0) return;
+    if (!S.wcol || typeof S.wcol !== 'object') S.wcol = {}; const w = S.wcol.orig = S.wcol.orig || {}; if (!(id in w)) w[id] = g.ci; // the old one is kept for "Original color"
+    if (window.ucSwap) window.ucSwap(g, BCOL[x.c]); g.ci = s;
+  });
+  return ch;
+}
+function oncePull() {
+  let o; try { o = JSON.parse(localStorage.getItem('lesson-once') || ''); } catch (e) { return false; }
+  if (!o || !o.g || typeof o.from !== 'string') return false;
+  const was = S.once || {}, out = {}, DK = /^\d{4}-\d\d-\d\d$/;
+  new Set([...Object.keys(was), ...Object.keys(o.g)]).forEach((id) => {
+    const a = was[id] || { off: [], add: {} }, b = o.g[id] || {}, add = {};
+    const off = [...a.off.filter((k) => k < o.from), ...(b.off || []).filter((k) => DK.test(k) && k >= o.from)].sort();
+    Object.entries(a.add).forEach(([k, v]) => { if (k < o.from) add[k] = v; });
+    Object.entries(b.add || {}).sort().forEach(([k, v]) => { if (DK.test(k) && k >= o.from && Array.isArray(v) && v[0] >= 0 && v[0] < 1440 && v[1] > 0) add[k] = [Math.round(v[0]), Math.round(v[1])]; });
+    if (off.length || Object.keys(add).length) out[id] = { off, add };
+  });
+  if (JSON.stringify(out) === JSON.stringify(was)) return false;
+  S.once = out; return true;
+}
+window.addEventListener('storage', (e) => { if (e.key === LS_KEY || e.key === 'lesson-once' || e.key === 'lesson-color') lessonPull(); });
 // coming back to the app (lessonPull) and leaving it (publishRoster at once): app.js has the one visibilitychange handler (10 Nov, audit T50)
 
 { const _save = save; save = function () { lessonPush(); _save(); rosterSoon(); }; } // Budget's list waits for an idle second (T1)
@@ -5675,7 +5708,7 @@ document.addEventListener('DOMContentLoaded', () => { if (typeof SHEETS !== 'und
 /* The teacher app: Home (group tiles) · Units (the course) · Attendance ("everyone is here, tap who isn't") · Books.
    Built from the model the user approved in the Teen Course Plan page. C = the course (data/course.js), S = your data (store.js). */
 
-const VERSION_LABEL = 'Teacher 10.54';
+const VERSION_LABEL = 'Teacher 10.55';
 const GRAD = { A1: ['#34C759', '#248A3D'], A2: ['#32ADE6', '#007AFF'], B1: ['#5856D6', '#5856D6'], 'B1+': ['#5856D6', '#5856D6'], B2: ['#AF52DE', '#8944AB'], I1: ['#FF2D55', '#FF2D55'], I2: ['#FF9500', '#FF3B30'], IT: ['#FF3B30', '#D30F45'], K2: ['#FF9500', '#FF2D55'], K3: ['#00C7BE', '#0C817B'], K4: ['#32ADE6', '#0071A4'], K5: ['#AF52DE', '#8944AB'], own: ['#FF9500', '#FF9500'] };
 const TOPIC = ['#34C759', '#248A3D', '#FF9500', '#FF2D55', '#32ADE6', '#007AFF', '#5856D6', '#5856D6', '#FF9500', '#FF3B30', '#5856D6', '#5856D6', '#00C7BE', '#0C817B', '#32ADE6', '#0071A4', '#FF9500', '#FF9500'];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -5713,7 +5746,11 @@ const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); r
 const dayName = (d) => (iso(d) === iso(TODAY) ? 'Today' : iso(d) === iso(addDays(TODAY, -1)) ? 'Yesterday' : `${DAYS[wd(d)]} ${d.getDate()} ${MONTHS[d.getMonth()]}`);
 
 // ---------- groups ----------
-const onWeekday = (g, d) => g.days.includes(wd(d));
+// 25 Dec 2026 (user): Budget's schedule can change ONE date of a group or an individual ("Only once", "Delete only on 23 Dec").
+// S.once[group] = { off: [dates without the usual lesson], add: { date: [start, minutes] } }, taken in from Budget by bridge.js.
+const onceOf = (g) => (S.once && S.once[g.id]) || null;
+const onceAt = (g, d) => { const o = onceOf(g); return (o && o.add && o.add[iso(d)]) || null; };
+const onWeekday = (g, d) => { const o = onceOf(g); if (o) { const k = iso(d); if (o.add[k]) return true; if (o.off.includes(k)) return false; } return g.days.includes(wd(d)); };
 // an individual student's calendar wins: a day taken away, or a lesson canceled / postponed, is not a lesson today; an added day is
 // a break (holiday, trip...) takes the lessons away for its days; the plan simply waits
 const pausedOn = (g, d) => { const k = iso(d); return (S.pauses || []).some((p) => k >= p.from && k <= p.to && (!p.gids.length || p.gids.includes(g.id))); };
@@ -5898,10 +5935,10 @@ function rec(g, d, create) {
 }
 const nowMin = () => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); };
 // 30 Oct (user): each lesson day can have its own time (g.times = { 0: '14:00', 3: '18:00' }); g.time is the first day's time
-const timeOn = (g, d) => (g.times && g.times[wd(d)]) || g.time;
+const timeOn = (g, d) => { const o = onceAt(g, d); return o ? hhmm(o[0]) : (g.times && g.times[wd(d)]) || g.time; };
 const toMin = (t) => { const [h, m] = String(t || '15:00').split(':').map(Number); return h * 60 + (m || 0); };
 const startMin = (g, d) => toMin(d ? timeOn(g, d) : g.time);
-const lenOn = (g, d) => (d && g.lens && g.lens[wd(d)]) || g.len || 80; // a lesson day made in Budget can have its own length
+const lenOn = (g, d) => (d && (onceAt(g, d) || [])[1]) || (d && g.lens && g.lens[wd(d)]) || g.len || 80; // a lesson day made in Budget can have its own length
 const endMin = (g, d) => startMin(g, d) + lenOn(g, d);
 function timesText(g) { // "Mon, Wed, Fri · 15:00", or "Tue 14:00 · Thu 18:00" when the times differ
   const ds = [...g.days].sort((a, b) => a - b), ts = ds.map((d) => (g.times && g.times[d]) || g.time);
@@ -13484,6 +13521,7 @@ try { document.documentElement.classList.remove('b2old'); localStorage.removeIte
     return changed;
   }
   window.ucUnique = uniqueColors;
+  window.ucSwap = (g, c) => { const o = S.groups.find((x) => x !== g && fam(hc(x)) === fam(c)), s = slotOf(hc(g)); if (o && s >= 0 && fam(hc(g)) !== fam(c)) o.ci = s; }; // the class that has this color takes the old one
   // Budget's schedule reads the same color as Teacher
   { const _save = save; save = function () { try { uniqueColors(); } catch (e) { /* colors stay */ } return _save.apply(this, arguments); }; } // eslint-disable-line no-global-assign
   // picking a color another class already has: that class takes your old color (a swap)

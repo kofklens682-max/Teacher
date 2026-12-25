@@ -32,6 +32,7 @@
     return changed;
   }
   window.ucUnique = uniqueColors;
+  window.ucSwap = (g, c) => { const o = S.groups.find((x) => x !== g && fam(hc(x)) === fam(c)), s = slotOf(hc(g)); if (o && s >= 0 && fam(hc(g)) !== fam(c)) o.ci = s; }; // the class that has this color takes the old one
   // Budget's schedule reads the same color as Teacher
   { const _save = save; save = function () { try { uniqueColors(); } catch (e) { /* colors stay */ } return _save.apply(this, arguments); }; } // eslint-disable-line no-global-assign
   // picking a color another class already has: that class takes your old color (a swap)

@@ -18,6 +18,7 @@ let S = blank(), topRev = 0, quickFailed = false;
 function normalize(d) {
   const out = Object.assign(blank(), d && typeof d === 'object' ? d : {});
   for (const k of ['rec', 'hw', 'saved', 'taught', 'edits', 'links', 'audio', 'files', 'mats', 'ownDone', 'rep', 'pend']) if (!out[k] || typeof out[k] !== 'object' || Array.isArray(out[k])) out[k] = {};
+  { const o = out.once && typeof out.once === 'object' && !Array.isArray(out.once) ? out.once : {}, w = {}; Object.keys(o).forEach((id) => { const x = o[id]; if (x && Array.isArray(x.off) && x.add && typeof x.add === 'object') w[id] = { off: x.off.map(String), add: x.add }; }); out.once = w; } // one-date changes from Budget's schedule
   out.pauses = (Array.isArray(out.pauses) ? out.pauses : []).filter((x) => x && /^\d{4}-\d\d-\d\d$/.test(x.from) && /^\d{4}-\d\d-\d\d$/.test(x.to) && x.from <= x.to).map((x) => ({ id: String(x.id || uid()), from: x.from, to: x.to, label: String(x.label || '').slice(0, 40), gids: Array.isArray(x.gids) ? x.gids.map(String) : [], disc: (Array.isArray(x.disc) ? x.disc : []).filter((d) => d && d.gid && /^\d{4}-\d\d$/.test(d.ym) && +d.amount > 0).map((d) => ({ gid: String(d.gid), ym: d.ym, amount: +d.amount })) })); // breaks: no lessons from..to (gids empty = every group)
   if (!Array.isArray(out.groups)) out.groups = [];
   out.groups = out.groups.filter((g) => g && typeof g === 'object').map((g, i) => ({

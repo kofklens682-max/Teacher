@@ -176,14 +176,46 @@ function lessonPull(quiet) { // Budget -> Teacher: what changed there (quiet = t
     }
     if (!g) { if (m) { S.lsm[id] = { at: e.at, sig: '' }; return; } // removed here earlier
       g = { id, name: String(e.name || 'Group').slice(0, 60), lvl: 'own', book: 'Own book', days: [], time: '15:00', len: 80, week: 1, les: 1, students: [], color: '', gone: [], created: Date.now(), ci: newCi() };
+      if (e.solo) { g.solo = true; g.students = [{ id: uid(), name: g.name }]; } // 25 Dec: an individual made in Budget's schedule
       S.groups.push(g); ch = true; }
     if ((JSON.stringify([e.name || g.name, e.slots]) !== lsSig(g) || !m) && (lsLive(g) || (e.slots || []).length)) { lsApply(g, e); ch = true; }
     S.lsm[id] = { at: e.at, sig: lsSig(g) };
   });
+  if (oncePull()) ch = true;
+  if (colorPull()) ch = true;
   if (ch) { save(); if (!quiet && typeof draw === 'function') draw(); }
   return ch;
 }
-window.addEventListener('storage', (e) => { if (e.key === LS_KEY) lessonPull(); });
+// 25 Dec 2026: changes for one date only, made in Budget ("lesson-once"). Budget owns the dates from o.from on; older ones stay here as
+// they were, so past lessons never change. Nothing goes back: a lesson added here on a random day stays in Teacher.
+// 25 Dec 2026: a color picked for a lesson in Budget: the nearest color of Teacher's own list (js/ucolors.js keeps every class different)
+const BCOL = { Blue: '#007AFF', Sky: '#32ADE6', Ocean: '#0071A4', Indigo: '#5856D6', Turquoise: '#30B0C7', Mint: '#00C7BE', Green: '#34C759', Lime: '#30DB5B', Olive: '#248A3D', Yellow: '#FFCC00', Gold: '#B25000', Orange: '#FF9500', Peach: '#FFB340', Coral: '#FF6961', Red: '#FF3B30', Pink: '#FF2D55', Purple: '#AF52DE', Sand: '#B59469', Brown: '#A2845E', Gray: '#7F6545' };
+function colorPull() {
+  let o; try { o = JSON.parse(localStorage.getItem('lesson-color') || ''); } catch (e) { return false; }
+  if (!o || typeof o !== 'object') return false; let ch = false; S.lcol = S.lcol || {};
+  Object.entries(o).forEach(([id, x]) => {
+    const g = S.groups.find((y) => y.id === id); if (!g || !x || !(x.at > (S.lcol[id] || 0))) return;
+    S.lcol[id] = x.at; ch = true; const s = IOS.indexOf(BCOL[x.c], 200); if (s < 0) return;
+    if (!S.wcol || typeof S.wcol !== 'object') S.wcol = {}; const w = S.wcol.orig = S.wcol.orig || {}; if (!(id in w)) w[id] = g.ci; // the old one is kept for "Original color"
+    if (window.ucSwap) window.ucSwap(g, BCOL[x.c]); g.ci = s;
+  });
+  return ch;
+}
+function oncePull() {
+  let o; try { o = JSON.parse(localStorage.getItem('lesson-once') || ''); } catch (e) { return false; }
+  if (!o || !o.g || typeof o.from !== 'string') return false;
+  const was = S.once || {}, out = {}, DK = /^\d{4}-\d\d-\d\d$/;
+  new Set([...Object.keys(was), ...Object.keys(o.g)]).forEach((id) => {
+    const a = was[id] || { off: [], add: {} }, b = o.g[id] || {}, add = {};
+    const off = [...a.off.filter((k) => k < o.from), ...(b.off || []).filter((k) => DK.test(k) && k >= o.from)].sort();
+    Object.entries(a.add).forEach(([k, v]) => { if (k < o.from) add[k] = v; });
+    Object.entries(b.add || {}).sort().forEach(([k, v]) => { if (DK.test(k) && k >= o.from && Array.isArray(v) && v[0] >= 0 && v[0] < 1440 && v[1] > 0) add[k] = [Math.round(v[0]), Math.round(v[1])]; });
+    if (off.length || Object.keys(add).length) out[id] = { off, add };
+  });
+  if (JSON.stringify(out) === JSON.stringify(was)) return false;
+  S.once = out; return true;
+}
+window.addEventListener('storage', (e) => { if (e.key === LS_KEY || e.key === 'lesson-once' || e.key === 'lesson-color') lessonPull(); });
 // coming back to the app (lessonPull) and leaving it (publishRoster at once): app.js has the one visibilitychange handler (10 Nov, audit T50)
 
 { const _save = save; save = function () { lessonPush(); _save(); rosterSoon(); }; } // Budget's list waits for an idle second (T1)
